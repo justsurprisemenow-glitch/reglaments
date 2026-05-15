@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>⚖️ 4.1 Договоры с клиентами (аренда и услуги) — требует уточнения у юриста</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="32fbeaa8-6364-813d-8c90-cb79a10cae07" class="page sans"><header><h1 class="page-title" dir="auto">⚖️ 4.1 Договоры с клиентами (аренда и услуги) — требует уточнения у юриста</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><blockquote id="9edcde6f-6df8-42ea-94d4-8b71ed1ec367" class="">💡 Шаблоны-рыбы договоров с клиентами. Структура и логика разработаны операционной командой. <strong>Перед использованием обязательна проверка юристом.</strong></blockquote></div><div style="display:contents" dir="auto"><p id="5319e8e4-11f9-4f05-86eb-59ffa5e8c3bd" class=""><strong>Версия:</strong> 1.0 (рыба) | <strong>Статус:</strong> Требует проверки юриста | <strong>Ответственный:</strong> Юрист / Управляющий</p></div><div style="display:contents" dir="auto"><hr id="fdb9efd7-9b1d-4bd0-a2b4-9ff87f122448"/></div><div style="display:contents" dir="auto"><p id="2423b96b-e36b-4d6d-b3ab-3ff5d94c0bd9" class="block-color-red">⚠️ <strong>ВСЕ ФОРМУЛИРОВКИ В КРАСНЫХ БЛОКАХ ТРЕБУЮТ ПРОВЕРКИ И УТОЧНЕНИЯ У ЮРИСТА ПЕРЕД ИСПОЛЬЗОВАНИЕМ</strong></p></div><div style="display:contents" dir="auto"><hr id="03eff0cf-793e-42b3-a0e7-4781db76fa20"/></div><div style="display:contents" dir="auto"><h2 id="828d72d5-d4cf-40fe-9216-ee20caa36b47" class="">ОГЛАВЛЕНИЕ</h2></div><div style="display:contents" dir="auto"><ol type="1" id="68af743b-4f86-45ff-bad3-98c99c3ddafa" class="numbered-list" start="1"><li><a href="https://www.notion.so#договор-разовой-аренды">Договор разовой аренды поля</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="ec92df51-6530-4a25-a648-382d73f885d9" class="numbered-list" start="2"><li><a href="https://www.notion.so#договор-регулярной-аренды">Договор регулярной аренды</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="c4faf57b-ba53-4045-a0b4-25f3c718d538" class="numbered-list" start="3"><li><a href="https://www.notion.so#договор-на-турнир">Договор на турнир</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="aa677d22-a3c7-4f41-84cf-cf73b1c246f6" class="numbered-list" start="4"><li><a href="https://www.notion.so#договор-на-корпоратив">Договор на корпоративное мероприятие</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="80c09c24-7257-42d0-a6bd-754af6cbcf1f" class="numbered-list" start="5"><li><a href="https://www.notion.so#упрощённая-форма">Упрощённая форма / оферта для физлиц</a></li></ol></div><div style="display:contents" dir="auto"><hr id="1b332170-9724-4cc3-acdb-c997616207c1"/></div><div style="display:contents" dir="auto"><h1 id="7d1ed580-3bbe-4bd0-9778-7479222a62a2" class="">ДОГОВОР РАЗОВОЙ АРЕНДЫ ПОЛЯ</h1></div><div style="display:contents" dir="auto"><h2 id="2b4ce5bc-38eb-488d-9650-8f4295605b1b" class="">Шаблон</h2></div><div style="display:contents" dir="auto"><hr id="84cd5931-d2c7-4cad-8eeb-1cd017e76fcf"/></div><div style="display:contents" dir="auto"><p id="b3d3b426-166c-4a30-b72b-88214b58999b" class=""><strong>ДОГОВОР АРЕНДЫ СПОРТИВНОГО ОБЪЕКТА № </strong></p></div><div style="display:contents" dir="auto"><p id="4567c29f-dc7e-4700-9cc7-dea50137f7b8" class="">г. Москва «<em><strong>_» </strong></em>_ 202__ г.</p></div><div style="display:contents" dir="auto"><p id="4212d91f-7c81-422d-a0bb-1f05fe50a531" class="block-color-red"><strong>[УТОЧНИТЬ: полное юридическое наименование стадиона, ИНН, ОГРН, юридический адрес]</strong> , именуемое в дальнейшем <strong>«Арендодатель»</strong>, в лице <strong>[УТОЧНИТЬ: должность, ФИО, основание действия]</strong> {color=&quot;red&quot;}, с одной стороны, и</p></div><div style="display:contents" dir="auto"><p id="760ef580-1281-4476-aada-4009618885a4" class="">Гражданин(ка)  (паспорт: серия <em><strong>_ № </strong></em><em>, выдан _</em>), именуемый(ая) в дальнейшем <strong>«Арендатор»</strong>, с другой стороны,</p></div><div style="display:contents" dir="auto"><p id="4c181ca5-6b9b-44f0-88d9-1e883d5e14ae" class="">заключили настоящий договор о нижеследующем:</p></div><div style="display:contents" dir="auto"><h3 id="8ef784a9-ee4a-4c95-b1ee-301c52a1c7d3" class="">1. ПРЕДМЕТ ДОГОВОРА</h3></div><div style="display:contents" dir="auto"><p id="d5d801a9-0bde-430d-863f-d430c8b3871d" class="block-color-red">1.1. Арендодатель предоставляет Арендатору во временное пользование футбольное поле стандарта 8×8 (далее — «Объект»), расположенное по адресу: <strong>[УТОЧНИТЬ: точный адрес]</strong> , для проведения футбольной тренировки / игры.</p></div><div style="display:contents" dir="auto"><p id="3c805e7b-2d9b-497c-b656-54c60e3fb8cb" class="">1.2. Срок аренды: «<em><strong>_» </strong></em>_ 202__ г. с <strong>:</strong> до <strong>:</strong> (_ час.).</p></div><div style="display:contents" dir="auto"><h3 id="485b8857-ce51-4ec7-8062-9142bda4f95b" class="">2. СТОИМОСТЬ И ПОРЯДОК ОПЛАТЫ</h3></div><div style="display:contents" dir="auto"><p id="1a967650-cfbe-4458-98e5-75e5646ce706" class="">2.1. Стоимость аренды составляет <strong> руб.</strong> за час.</p></div><div style="display:contents" dir="auto"><p id="eb13eff1-0437-4641-a64d-6792e4bbd950" class="block-color-red">2.2. Оплата производится: <strong>[УТОЧНИТЬ: порядок — предоплата 100% / предоплата 50% + остаток на месте / полная оплата на месте]</strong></p></div><div style="display:contents" dir="auto"><p id="a997783d-9490-4d57-9cc8-d04d510b488a" class="">2.3. Оплата осуществляется наличными / безналичным переводом на реквизиты Арендодателя.</p></div><div style="display:contents" dir="auto"><h3 id="92663764-f3ef-4b59-921e-e015ed58cc83" class="">3. ПРАВА И ОБЯЗАННОСТИ СТОРОН</h3></div><div style="display:contents" dir="auto"><p id="6e78c48a-a48e-4c91-8bee-8fdd831e1448" class="">3.1. Арендодатель обязуется:</p></div><div style="display:contents" dir="auto"><ul id="3166f647-19d5-4890-9b84-44ab028e980f" class="bulleted-list"><li style="list-style-type:disc">Предоставить Объект в надлежащем состоянии в согласованное время;</li></ul></div><div style="display:contents" dir="auto"><ul id="f9a90e54-9b56-4bdd-bb37-fc7cba69fcc2" class="bulleted-list"><li style="list-style-type:disc">Обеспечить функционирование освещения, раздевалок и душевых;</li></ul></div><div style="display:contents" dir="auto"><ul id="279c2c5c-483b-433b-bbf4-efed91efce5c" class="bulleted-list"><li style="list-style-type:disc">Поддерживать чистоту в общих зонах.</li></ul></div><div style="display:contents" dir="auto"><p id="8de7f7cd-646a-441c-bf0f-2c358fad9db0" class="">3.2. Арендатор обязуется:</p></div><div style="display:contents" dir="auto"><ul id="d9d3d089-d2ed-4598-b936-d0d56f7a2f88" class="bulleted-list"><li style="list-style-type:disc">Соблюдать Правила поведения на стадионе «Арена»;</li></ul></div><div style="display:contents" dir="auto"><ul id="27333f61-afc8-4e97-bac6-950799673b14" class="bulleted-list"><li style="list-style-type:disc">Бережно относиться к имуществу Арендодателя;</li></ul></div><div style="display:contents" dir="auto"><ul id="3041424e-28bc-4c2f-a0ae-f205a97097a0" class="bulleted-list"><li style="list-style-type:disc">Освободить Объект по истечении срока аренды;</li></ul></div><div style="display:contents" dir="auto"><ul id="d07ab9ef-cb1b-4ac4-8ce3-0c67cf7127ac" class="block-color-red bulleted-list"><li style="list-style-type:disc"><strong>[УТОЧНИТЬ: ответственность за несовершеннолетних участников]</strong></li></ul></div><div style="display:contents" dir="auto"><h3 id="fa3b117b-7536-404e-ad1c-b442e0953729" class="">4. ОТВЕТСТВЕННОСТЬ СТОРОН</h3></div><div style="display:contents" dir="auto"><blockquote id="049b486a-865c-440d-bcb4-f0207c74a664" class="block-color-red">⚠️ Весь раздел 4 требует проверки юриста. Формулировки об ответственности и ограничении претензий — зона повышенного правового риска.</blockquote></div><div style="display:contents" dir="auto"><p id="1bdc1c64-98c1-4ebf-9494-a8c3aea54ebb" class="">4.1. Арендатор несёт ответственность за вред, причинённый имуществу Арендодателя по вине Арендатора и/или участников мероприятия.</p></div><div style="display:contents" dir="auto"><p id="49dab9fb-12a7-4e72-9b15-8d0bcb0cdd7a" class="block-color-red">4.2. <strong>[УТОЧНИТЬ: формулировка об освобождении от ответственности за травмы участников — должна соответствовать ГК РФ и закону о защите прав потребителей]</strong></p></div><div style="display:contents" dir="auto"><p id="01371a65-c442-4e90-8c80-cd50cc3eb503" class="">4.3. Арендатор подтверждает, что ознакомлен с Правилами поведения и принимает их условия.</p></div><div style="display:contents" dir="auto"><h3 id="323249ff-562f-4bb8-8e49-094993823775" class="">5. ОТМЕНА И ВОЗВРАТ</h3></div><div style="display:contents" dir="auto"><p id="1419ca08-da70-4459-9f56-e4232a032894" class="">5.1. Условия отмены — согласно Регламенту бронирования, оплаты и отмен (документ 3.2).</p></div><div style="display:contents" dir="auto"><p id="b99c2168-366a-4ae2-a6ac-474708c97691" class="block-color-red">5.2. <strong>[УТОЧНИТЬ: соответствие условий отмены закону о защите прав потребителей (ст. 32 ЗОЗПП)]</strong></p></div><div style="display:contents" dir="auto"><h3 id="c885610c-5350-4212-a334-fdf2a89aab9a" class="">6. ОБРАБОТКА ПЕРСОНАЛЬНЫХ ДАННЫХ</h3></div><div style="display:contents" dir="auto"><p id="71e703f9-aebc-486f-8b99-a9f2c9a9d454" class="block-color-red">6.1. <strong>[УТОЧНИТЬ: включить согласие на обработку ПД согласно 152-ФЗ или сделать отдельным документом]</strong></p></div><div style="display:contents" dir="auto"><h3 id="2253b2a3-404f-4d06-93c2-18b04f1b5797" class="">7. ПРОЧИЕ УСЛОВИЯ</h3></div><div style="display:contents" dir="auto"><p id="0b9a5328-ee62-4823-936b-6123dcf4a69e" class="">7.1. Договор составлен в электронном виде / на бумажном носителе и подписан Сторонами.</p></div><div style="display:contents" dir="auto"><p id="cbfbdeab-a3d1-42a2-9535-dd2c0e2261da" class="block-color-red">7.2. <strong>[УТОЧНИТЬ: применимое право, порядок разрешения споров — досудебный претензионный порядок]</strong></p></div><div style="display:contents" dir="auto"><h3 id="3098a6ae-3f6f-4a45-8e0c-f346509e6225" class="">РЕКВИЗИТЫ СТОРОН</h3></div><div style="display:contents" dir="ltr"><table id="fad89294-92a7-4906-ba98-c5dd3f4a43a6" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="151ca9ad-2c98-4e41-84d4-8e80905ee3b4"><th id="KIO&lt;" class="simple-table-header-color simple-table-header">Арендодатель</th><th id="rT|Q" class="simple-table-header-color simple-table-header">Арендатор</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="b3709dfd-72de-4018-a748-c1a582e24ecd"><td id="KIO&lt;" class=""><strong>[реквизиты организации]</strong></td><td id="rT|Q" class="">ФИО: _</td></tr></div><div style="display:contents" dir="ltr"><tr id="65855fd4-5a48-41b0-8343-1573e516713f"><td id="KIO&lt;" class=""></td><td id="rT|Q" class="">Паспорт: ___</td></tr></div><div style="display:contents" dir="ltr"><tr id="d130bef4-9b32-4eb1-ba28-9afd123e804c"><td id="KIO&lt;" class="">Подпись: ___</td><td id="rT|Q" class="">Подпись: ___</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="c34d28e9-33fb-45fc-9ff3-9587bdaa1126"/></div><div style="display:contents" dir="auto"><h1 id="dd2d3ba9-9415-4f25-96b8-31733bad9fc1" class="">ДОГОВОР РЕГУЛЯРНОЙ АРЕНДЫ</h1></div><div style="display:contents" dir="auto"><blockquote id="f5a334bc-3d1d-45e5-8719-c0cc60e86652" class="block-color-red">Отличается от разового договора следующим:</blockquote></div><div style="display:contents" dir="auto"><ul id="048b6955-220d-4a5c-ac2c-4f1bf1760894" class="block-color-red bulleted-list"><li style="list-style-type:disc">Срок действия: <strong>[УТОЧНИТЬ: сезон / квартал / год]</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2ca64347-6a27-4999-91e1-4b31df19657a" class="bulleted-list"><li style="list-style-type:disc">Фиксация конкретного слота в расписании</li></ul></div><div style="display:contents" dir="auto"><ul id="8b3ead47-afc6-489a-a90c-64a22a6b2299" class="bulleted-list"><li style="list-style-type:disc">Порядок пролонгации</li></ul></div><div style="display:contents" dir="auto"><ul id="c722a117-8345-4987-8f96-96206990413e" class="block-color-red bulleted-list"><li style="list-style-type:disc"><strong>[УТОЧНИТЬ: условия изменения цены в течение срока договора]</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="91d0373e-fd7e-4989-939e-94a85ee6796c" class="bulleted-list"><li style="list-style-type:disc">Условия досрочного расторжения по инициативе каждой из сторон</li></ul></div><div style="display:contents" dir="auto"><ul id="601d0b1d-d9eb-455f-835e-cd4d99d5c670" class="block-color-red bulleted-list"><li style="list-style-type:disc"><strong>[УТОЧНИТЬ: штрафные санкции за досрочный отказ — соответствие ЗОЗПП]</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="3e47344a-452e-496a-b2e9-2017ca5be5df"/></div><div style="display:contents" dir="auto"><h1 id="c9516809-d028-4f0f-87de-cbc079e59f85" class="">ДОГОВОР НА ТУРНИР</h1></div><div style="display:contents" dir="auto"><p id="443e8d1e-e830-4339-b45f-6e85f2147615" class="">Дополнительно к разовому договору включает:</p></div><div style="display:contents" dir="auto"><ul id="3ac36ff5-150a-4d5b-9bd3-63282bbca807" class="bulleted-list"><li style="list-style-type:disc">Программу турнира и расписание</li></ul></div><div style="display:contents" dir="auto"><ul id="00d9e798-e0e6-4513-9de5-8a07516ac922" class="bulleted-list"><li style="list-style-type:disc">Количество команд / участников</li></ul></div><div style="display:contents" dir="auto"><ul id="adcb3159-df80-486f-b1b1-02dafb169511" class="block-color-red bulleted-list"><li style="list-style-type:disc"><strong>[УТОЧНИТЬ: ответственность организатора турнира перед участниками]</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="234f56f9-f0bc-4678-8371-520bbceb74b4" class="bulleted-list"><li style="list-style-type:disc">Порядок использования инвентаря</li></ul></div><div style="display:contents" dir="auto"><ul id="2d67c9d4-dae6-465a-9dce-0036593192e8" class="bulleted-list"><li style="list-style-type:disc">Условия трансляции (ссылка на медиа-регламент 3.5)</li></ul></div><div style="display:contents" dir="auto"><ul id="caea317f-bff2-41c5-be9f-1cdf4dacc58b" class="block-color-red bulleted-list"><li style="list-style-type:disc"><strong>[УТОЧНИТЬ: страхование участников на время турнира]</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="b332578d-7a95-4bb2-8372-a7b7235413ca"/></div><div style="display:contents" dir="auto"><h1 id="68a913d2-3ed0-4ea2-874b-244f6be6a12f" class="">ДОГОВОР НА КОРПОРАТИВНОЕ МЕРОПРИЯТИЕ</h1></div><div style="display:contents" dir="auto"><p id="b4eb48e0-62f7-4188-ba8d-c5db0bd325be" class="">Дополнительно включает:</p></div><div style="display:contents" dir="auto"><ul id="4ae55be8-b736-4953-abf6-99370a897ac0" class="bulleted-list"><li style="list-style-type:disc">Полную программу мероприятия</li></ul></div><div style="display:contents" dir="auto"><ul id="113199af-7476-4809-8dd8-4033beb83dca" class="bulleted-list"><li style="list-style-type:disc">Список дополнительных услуг и их стоимость</li></ul></div><div style="display:contents" dir="auto"><ul id="f66601ce-3486-49bc-b6bf-70e24b24f00a" class="bulleted-list"><li style="list-style-type:disc">Ответственное лицо от организации-заказчика</li></ul></div><div style="display:contents" dir="auto"><ul id="b1a805d6-e90b-4161-9518-87e5cd37ad98" class="block-color-red bulleted-list"><li style="list-style-type:disc"><strong>[УТОЧНИТЬ: порядок оформления при наличии несовершеннолетних участников]</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="324146a4-e37a-4700-9b7b-84e81694f49a" class="block-color-red bulleted-list"><li style="list-style-type:disc">Схема оплаты: <strong>[УТОЧНИТЬ: 50% предоплата + 50% по факту или иное]</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="fa1513a9-e8b3-4eb9-a11d-3d5cd2a5c6f0" class="block-color-red bulleted-list"><li style="list-style-type:disc"><strong>[УТОЧНИТЬ: НДС, если заказчик — юридическое лицо на ОСНО]</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="ef6f1252-3324-4540-b85b-5e9dca82fe33"/></div><div style="display:contents" dir="auto"><h1 id="c713d989-4364-4a96-aeb4-a879b11f58f9" class="">УПРОЩЁННАЯ ФОРМА / ОФЕРТА ДЛЯ ФИЗЛИЦ</h1></div><div style="display:contents" dir="auto"><blockquote id="4dbd1a17-5dd7-4d4c-b1c6-7cac3309f6f1" class="block-color-red"><strong>[УТОЧНИТЬ: возможность использования публичной оферты вместо подписного договора для разовых физлиц — юрист определяет допустимость и форму]</strong></blockquote></div><div style="display:contents" dir="auto"><p id="7ce5c536-02c6-46c1-a0b5-69ab9b3d8a55" class="">Минимальная информация для упрощённой формы:</p></div><div style="display:contents" dir="auto"><ul id="106106b1-0a81-4489-8687-d3f579d65ab6" class="bulleted-list"><li style="list-style-type:disc">Имя, телефон</li></ul></div><div style="display:contents" dir="auto"><ul id="1ce4e008-f13f-481c-8291-25f49f24dee3" class="bulleted-list"><li style="list-style-type:disc">Дата, время, стоимость</li></ul></div><div style="display:contents" dir="auto"><ul id="39962a9a-fd06-4133-b883-f2a601160107" class="bulleted-list"><li style="list-style-type:disc">Галочка «ознакомлен с правилами» (физическая или цифровая)</li></ul></div><div style="display:contents" dir="auto"><ul id="6cb4a675-53c4-4b19-baf8-64c2e45a0c57" class="block-color-red bulleted-list"><li style="list-style-type:disc"><strong>[УТОЧНИТЬ: форма согласия на ПД]</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="03c3b6fb-f7e5-4373-b950-fa273b080185"/></div><div style="display:contents" dir="auto"><h1 id="1145bb59-24e5-4dad-ab5c-1ce8a6a051ea" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="3b463810-c30e-434d-a598-7d94624bc534" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="56894891-361c-4f73-a914-e12506bbb531"><th id="JtHP" class="simple-table-header-color simple-table-header">Дата</th><th id="U&gt;;j" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="=:@U" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="e8158f9e-8814-4adb-9d7e-a0492aa33da8"><td id="JtHP" class="">26.03.2026</td><td id="U&gt;;j" class="">Создание документа (рыба)</td><td id="=:@U" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

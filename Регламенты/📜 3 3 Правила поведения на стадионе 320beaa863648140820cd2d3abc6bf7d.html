@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>📜 3.3 Правила поведения на стадионе</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="320beaa8-6364-8140-820c-d2d3abc6bf7d" class="page sans"><header><h1 class="page-title" dir="auto">📜 3.3 Правила поведения на стадионе</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="c58e556a-24a3-4a84-ac57-be93a6d2e945" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="b27644fd-312c-407d-a79a-f501d6656c52" class="">💡 Этот документ содержит правила для всех, кто находится на территории стадиона «Арена». Правила обязательны к соблюдению игроками, зрителями, родителями и организаторами.</blockquote></div><div style="display:contents" dir="auto"><p id="80e599de-5fd9-4db7-83c8-d5c537629303" class=""><strong>Версия:</strong> 1.0  </p></div><div style="display:contents" dir="auto"><p id="94d3cb10-3a0e-415f-91a3-288d447bb0e3" class=""><strong>Статус:</strong> Действующий  </p></div><div style="display:contents" dir="auto"><p id="0126077f-368d-4adb-b428-0b8bd3229058" class=""><strong>Ответственный:</strong> Управляющий</p></div><div style="display:contents" dir="auto"><hr id="b8c83c87-23c4-4334-a1f8-731b42b4665c"/></div><div style="display:contents" dir="auto"><h1 id="85b817f2-1959-4db4-a76d-f0c55f5f3fff" class="">ЧАСТЬ 1. ОБЩИЕ ПРАВИЛА ДЛЯ ВСЕХ</h1></div><div style="display:contents" dir="auto"><p id="774b1c94-e7d5-4a24-8ddb-cef32089288b" class="">На территории стадиона «Арена» запрещено:</p></div><div style="display:contents" dir="auto"><ul id="c8e11e33-e041-4e96-8112-807599015ef5" class="bulleted-list"><li style="list-style-type:disc">Находиться в состоянии алкогольного или наркотического опьянения</li></ul></div><div style="display:contents" dir="auto"><ul id="049967c9-089b-4330-85c2-e235f151e935" class="bulleted-list"><li style="list-style-type:disc">Курить (в том числе электронные сигареты) вне специально отведённых мест</li></ul></div><div style="display:contents" dir="auto"><ul id="ac082d7a-39d7-49d3-930d-3622ea277d52" class="bulleted-list"><li style="list-style-type:disc">Использовать ненормативную лексику, оскорблять окружающих</li></ul></div><div style="display:contents" dir="auto"><ul id="c56fc58d-3e07-4f54-b99b-b988ebec9c1b" class="bulleted-list"><li style="list-style-type:disc">Провоцировать конфликты, угрожать персоналу или другим посетителям</li></ul></div><div style="display:contents" dir="auto"><ul id="786e00e4-0b0c-4daf-9101-48df2e974e20" class="bulleted-list"><li style="list-style-type:disc">Проносить стеклянную тару на поле и в раздевалки</li></ul></div><div style="display:contents" dir="auto"><ul id="83a0a9dd-befa-4a57-a2f7-c76259bf3e37" class="bulleted-list"><li style="list-style-type:disc">Оставлять мусор вне урн</li></ul></div><div style="display:contents" dir="auto"><ul id="ecf41ef3-6fda-4549-a1b6-e438588d2ab5" class="bulleted-list"><li style="list-style-type:disc">Повреждать имущество стадиона</li></ul></div><div style="display:contents" dir="auto"><ul id="43ad5178-746f-4727-bb04-c87163509979" class="bulleted-list"><li style="list-style-type:disc">Фотографировать и снимать видео в раздевалках</li></ul></div><div style="display:contents" dir="auto"><ul id="9ea0159d-d5e5-4293-9fc7-8cd698e396dd" class="bulleted-list"><li style="list-style-type:disc">Находиться в зонах, закрытых для посетителей (технические помещения, подсобки)</li></ul></div><div style="display:contents" dir="auto"><p id="3faec57c-d2f8-4382-a1d3-5662a794780c" class="">Обязательно:</p></div><div style="display:contents" dir="auto"><ul id="efaa9265-dc9a-48dd-a3fe-c085782a9cd7" class="bulleted-list"><li style="list-style-type:disc">Соблюдать чистоту и порядок во всех зонах</li></ul></div><div style="display:contents" dir="auto"><ul id="92520ab0-6162-4e8d-984d-34b7ccf9d7ed" class="bulleted-list"><li style="list-style-type:disc">Выполнять законные требования персонала стадиона</li></ul></div><div style="display:contents" dir="auto"><ul id="d66e7b36-808b-4cba-a424-014ce0fd7ee2" class="bulleted-list"><li style="list-style-type:disc">Сообщать персоналу о любых нештатных ситуациях</li></ul></div><div style="display:contents" dir="auto"><hr id="c54da990-f05f-4b58-86dc-752e8dd7a81d"/></div><div style="display:contents" dir="auto"><h1 id="64d398f0-1a52-479e-9d63-45a97a24ec2e" class="">ЧАСТЬ 2. ПРАВИЛА ДЛЯ ИГРОКОВ</h1></div><div style="display:contents" dir="auto"><h2 id="16210a5e-96cc-4b97-9bbb-897c72bfdaef" class="">2.1 Допуск на поле</h2></div><div style="display:contents" dir="auto"><ul id="57b3d4e8-cf86-4d37-a2d1-2687500c61f9" class="bulleted-list"><li style="list-style-type:disc">На поле допускаются только <strong>игроки с подтверждённой бронью</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="07e47fcf-60cb-485e-9125-8a27ba542c57" class="bulleted-list"><li style="list-style-type:disc">Перед выходом на поле проверить бронь у администратора</li></ul></div><div style="display:contents" dir="auto"><ul id="6b7a7c15-a917-4bca-b7ee-2d526c251654" class="bulleted-list"><li style="list-style-type:disc">Выходить на поле разрешается не ранее чем за <strong>5 минут</strong> до начала слота</li></ul></div><div style="display:contents" dir="auto"><ul id="711694e5-bd3f-41dd-935c-3d548cec080f" class="bulleted-list"><li style="list-style-type:disc"><strong>Покинуть поле</strong> необходимо не позднее чем через <strong>5 минут</strong> после окончания слота</li></ul></div><div style="display:contents" dir="auto"><h2 id="337169a4-23ae-4ed6-9ca7-d270db161c1d" class="">2.2 Экипировка</h2></div><div style="display:contents" dir="auto"><ul id="47d547d9-adee-4b2d-9240-cbf709765656" class="bulleted-list"><li style="list-style-type:disc">На поле обязательна <strong>спортивная обувь</strong> без шипов (для синтетического покрытия — сороконожки или кроссовки)</li></ul></div><div style="display:contents" dir="auto"><ul id="f5f973d8-8e85-4743-b602-ea224cbf9474" class="bulleted-list"><li style="list-style-type:disc">Игра в уличной обуви (кроссовки на жёсткой подошве, берцы) — <strong>запрещена</strong>: это повреждает покрытие</li></ul></div><div style="display:contents" dir="auto"><ul id="0c797f02-a28e-4f3c-9d27-61c02f62461f" class="bulleted-list"><li style="list-style-type:disc">Рекомендуется форма (футболка, шорты). Допускается игра в любой спортивной одежде</li></ul></div><div style="display:contents" dir="auto"><ul id="0a093134-8d63-4cc9-bffa-87bca56c47ad" class="bulleted-list"><li style="list-style-type:disc">При отсутствии формы можно арендовать манишки у администратора</li></ul></div><div style="display:contents" dir="auto"><h2 id="20ed3088-dd98-423d-b26e-2677e7eac754" class="">2.3 Правила игры на поле</h2></div><div style="display:contents" dir="auto"><ul id="6455f440-049d-4ef5-9e91-4d8a8ee1d32f" class="bulleted-list"><li style="list-style-type:disc">Соблюдать правила формата 8×8</li></ul></div><div style="display:contents" dir="auto"><ul id="f9bae018-435f-43f5-9577-51c79cd35d34" class="bulleted-list"><li style="list-style-type:disc">Не кататься на воротах, не висеть на сетке</li></ul></div><div style="display:contents" dir="auto"><ul id="ce34d4aa-4322-4b3e-82bd-e6170febb86e" class="bulleted-list"><li style="list-style-type:disc">Запрещены умышленные грубые фолы и агрессивная игра</li></ul></div><div style="display:contents" dir="auto"><ul id="c61d6ba3-75e9-4f9a-af2f-f5398cf3966c" class="bulleted-list"><li style="list-style-type:disc">При споре об игровом моменте — решение принимает <strong>судья</strong> (если он есть) или <strong>капитаны команд</strong></li></ul></div><div style="display:contents" dir="auto"><h2 id="9fd5a40f-628c-4a73-b56b-4d3cc8f803a6" class="">2.4 Ответственность за покрытие</h2></div><div style="display:contents" dir="auto"><p id="e214cfde-a285-4bb6-92ee-92288094ff81" class="">Синтетическое покрытие — дорогостоящий объект. Запрещено:</p></div><div style="display:contents" dir="auto"><ul id="399a9628-2331-49cd-b902-371a42c95780" class="bulleted-list"><li style="list-style-type:disc">Плеваться на покрытие</li></ul></div><div style="display:contents" dir="auto"><ul id="5fc47e26-1d22-41c5-8107-31820314eb48" class="bulleted-list"><li style="list-style-type:disc">Специально срывать или тянуть траву</li></ul></div><div style="display:contents" dir="auto"><ul id="daaeb38c-c545-40cd-bfc9-6201697f0e62" class="bulleted-list"><li style="list-style-type:disc">Въезжать на поле на велосипеде, самокате или любом другом транспорте</li></ul></div><div style="display:contents" dir="auto"><ul id="b34117ad-9b07-4ea1-a537-59bb130a8932" class="bulleted-list"><li style="list-style-type:disc">Разливать напитки на покрытие</li></ul></div><div style="display:contents" dir="auto"><blockquote id="d3eddc50-58e5-4ed9-8010-8082267bab3c" class="">Нанесение ущерба покрытию по вине игрока — основание для взыскания стоимости ремонта.</blockquote></div><div style="display:contents" dir="auto"><h2 id="6646658c-851f-49d8-be44-9da73972c552" class="">2.5 Раздевалки</h2></div><div style="display:contents" dir="auto"><ul id="d71b2639-4b29-4a23-b9a9-977a5a69c7f7" class="bulleted-list"><li style="list-style-type:disc">Каждая команда пользуется <strong>своей раздевалкой</strong> (команда А / команда Б)</li></ul></div><div style="display:contents" dir="auto"><ul id="9a33c524-1083-48a0-ad52-24a26e4fd02b" class="bulleted-list"><li style="list-style-type:disc">В раздевалках разрешено: переодеваться, хранить вещи во время игры</li></ul></div><div style="display:contents" dir="auto"><ul id="fa2e8828-80e5-48ab-91e1-ae194a5e3f27" class="bulleted-list"><li style="list-style-type:disc">Запрещено: курить, употреблять алкоголь, оставлять мусор, уходить не убрав за собой</li></ul></div><div style="display:contents" dir="auto"><ul id="20451505-e285-45d9-a478-3d605fa99f80" class="bulleted-list"><li style="list-style-type:disc">Ценные вещи хранить при себе. Стадион <strong>не несёт ответственности</strong> за пропажу вещей в раздевалках</li></ul></div><div style="display:contents" dir="auto"><ul id="62b8c998-ef59-4d79-8f19-d8f50a164b65" class="bulleted-list"><li style="list-style-type:disc">По окончании раздевалки сдать администратору в том же виде, в каком получили</li></ul></div><div style="display:contents" dir="auto"><hr id="34502c84-b2fe-4437-bf64-7d8238479f91"/></div><div style="display:contents" dir="auto"><h1 id="455fb12b-830c-4c71-abea-b183e91c77df" class="">ЧАСТЬ 3. ПРАВИЛА ДЛЯ ЗРИТЕЛЕЙ</h1></div><div style="display:contents" dir="auto"><ul id="df8f1013-bf94-40d0-9c70-5a97ac8fbdca" class="bulleted-list"><li style="list-style-type:disc">Зрители находятся <strong>только в зрительской зоне</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="c5c1e05c-4dbd-49ce-a493-e237a9cb7576" class="bulleted-list"><li style="list-style-type:disc">Выход на поле зрителям <strong>запрещён</strong> — даже в перерывах</li></ul></div><div style="display:contents" dir="auto"><ul id="5f009d2b-4aa8-48c3-89b1-aeb3a52e3a72" class="bulleted-list"><li style="list-style-type:disc">Запрещено бросать любые предметы на поле или в сторону игроков</li></ul></div><div style="display:contents" dir="auto"><ul id="70e0114c-3cfc-4d6c-96a2-c1f5e112bce7" class="bulleted-list"><li style="list-style-type:disc">Запрещено громко включать музыку без согласования с администратором</li></ul></div><div style="display:contents" dir="auto"><h2 id="9682b2fe-ce49-4584-a292-462b1513fabf" class="">2.6 Съёмка на поле</h2></div><div style="display:contents" dir="auto"><ul id="2c1a4dbb-d60f-4d89-bb13-b012cd1ff07b" class="bulleted-list"><li style="list-style-type:disc">Фото- и видеосъёмка допускается для <strong>личного пользования</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="6dd8339a-a195-46d4-bb7c-ed1a9d017c37" class="bulleted-list"><li style="list-style-type:disc">Съёмка других участников — <strong>только с их согласия</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="e6a0cd1c-75df-4732-aec8-c3860f2d31f3" class="bulleted-list"><li style="list-style-type:disc">Публикация видео в открытом доступе (соцсети, YouTube) — <strong>только с разрешения администрации</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="6d2f962c-7053-415f-a942-80083faca1ea" class="bulleted-list"><li style="list-style-type:disc">Использование телефона <strong>на поле во время игры</strong> — не рекомендуется; съёмка допускается в перерывах</li></ul></div><div style="display:contents" dir="auto"><ul id="df043aeb-5de3-4dd7-9f65-8f2642e75d4c" class="bulleted-list"><li style="list-style-type:disc">Запрещено перекрывать проходы и эвакуационные выходы</li></ul></div><div style="display:contents" dir="auto"><ul id="1213d7af-b253-4890-90ef-70373616883b" class="bulleted-list"><li style="list-style-type:disc">Поведение зрителей, мешающее игре или нарушающее порядок, является основанием для удаления с объекта</li></ul></div><div style="display:contents" dir="auto"><hr id="061a4c52-0df7-4a9b-9c97-9fa5901453e2"/></div><div style="display:contents" dir="auto"><h1 id="f31aee54-fbd4-4cf2-914e-7363ec5a8e93" class="">ЧАСТЬ 4. ПРАВИЛА ДЛЯ ДЕТЕЙ И РОДИТЕЛЕЙ</h1></div><div style="display:contents" dir="auto"><h2 id="f40ce360-75fe-41a6-bac9-1f7be8227be5" class="">4.1 Дети как игроки</h2></div><div style="display:contents" dir="auto"><ul id="0308279f-c33c-44ef-845f-28e9ef3e6fa8" class="bulleted-list"><li style="list-style-type:disc">Дети до 10 лет допускаются на поле <strong>только в присутствии тренера или взрослого сопровождающего</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="a0118010-dd2a-4f61-9347-44502d27736e" class="bulleted-list"><li style="list-style-type:disc">Дети от 10 до 14 лет — при наличии <strong>письменного согласия родителей</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="58e53e8f-894b-412c-a4b1-95031aca5600" class="bulleted-list"><li style="list-style-type:disc">Дети от 14 лет — самостоятельно, если организатор игры (тренер, родитель) осведомлён</li></ul></div><div style="display:contents" dir="auto"><h2 id="db2a8223-18e4-41b8-b11d-a67dd4e21137" class="">4.2 Родители на объекте</h2></div><div style="display:contents" dir="auto"><ul id="a393eea8-e00f-4990-9cd2-551ee0188921" class="bulleted-list"><li style="list-style-type:disc">Родители ожидают детей в <strong>зрительской зоне</strong> или зоне рецепшн</li></ul></div><div style="display:contents" dir="auto"><ul id="3032d14e-b42f-4421-8007-3ee78288d1a5" class="bulleted-list"><li style="list-style-type:disc">Родителям <strong>запрещено</strong> входить на поле во время тренировки / игры без разрешения тренера</li></ul></div><div style="display:contents" dir="auto"><ul id="94892b7e-5475-4b40-a493-b93436560ada" class="bulleted-list"><li style="list-style-type:disc">Родителям <strong>запрещено</strong> входить в раздевалку, если там находятся дети других команд</li></ul></div><div style="display:contents" dir="auto"><ul id="4b8f4481-a0b6-4bb0-b977-4dfe28a75163" class="bulleted-list"><li style="list-style-type:disc">Родитель несёт ответственность за поведение своего ребёнка на объекте</li></ul></div><div style="display:contents" dir="auto"><h2 id="4ece8104-114d-43de-849d-9b4232667fd6" class="">4.3 Особые случаи</h2></div><div style="display:contents" dir="auto"><ul id="41e6c015-27bd-455a-84b4-4805d9028e38" class="bulleted-list"><li style="list-style-type:disc">При травме ребёнка на объекте персонал немедленно уведомляет родителя / тренера</li></ul></div><div style="display:contents" dir="auto"><ul id="fc71e7a9-cd87-48d7-ba19-29b9fee39eb1" class="bulleted-list"><li style="list-style-type:disc">Ребёнок без сопровождения, которого никто не забрал по окончании тренировки — персонал ожидает 30 минут, затем связывается с контактным лицом</li></ul></div><div style="display:contents" dir="auto"><hr id="61a98d0c-fd7c-45d0-9fcd-ef7d7848203e"/></div><div style="display:contents" dir="auto"><h1 id="04a9e28d-e196-48e7-8642-272e4721b5d1" class="">ЧАСТЬ 5. САНКЦИИ ЗА НАРУШЕНИЯ</h1></div><div style="display:contents" dir="ltr"><table id="1da64072-f32f-4f22-8f9c-19915dab6388" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="b52e96b2-5e40-4e7e-b86b-b76b3a17552e"><th id="|g:W" class="simple-table-header-color simple-table-header">Нарушение</th><th id="E&lt;wT" class="simple-table-header-color simple-table-header">Санкция</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="c7a1447f-797c-4cc0-9617-883a645332f2"><td id="|g:W" class="">Нахождение в нетрезвом состоянии</td><td id="E&lt;wT" class="">Удаление с объекта без возврата денег</td></tr></div><div style="display:contents" dir="ltr"><tr id="34754905-d81f-4250-9f2c-44b0e72d162e"><td id="|g:W" class="">Агрессия, угрозы персоналу или посетителям</td><td id="E&lt;wT" class="">Удаление + запрет на посещение</td></tr></div><div style="display:contents" dir="ltr"><tr id="946c60e4-85f8-478f-ae64-9ebe705d14eb"><td id="|g:W" class="">Умышленное повреждение имущества</td><td id="E&lt;wT" class="">Компенсация ущерба + возможный запрет</td></tr></div><div style="display:contents" dir="ltr"><tr id="ced3a992-8540-485b-9b57-8bd9c4c8d6a5"><td id="|g:W" class="">Курение в запрещённом месте</td><td id="E&lt;wT" class="">Предупреждение, при повторе — удаление</td></tr></div><div style="display:contents" dir="ltr"><tr id="696d080b-4932-46fe-a427-bec65e83fa0a"><td id="|g:W" class="">Грубая игра, намеренный фол</td><td id="E&lt;wT" class="">Удаление с поля, продолжение без нарушителя</td></tr></div><div style="display:contents" dir="ltr"><tr id="96616764-5c8e-4af5-a5e6-6964cf561b78"><td id="|g:W" class="">Отказ выполнять требования персонала</td><td id="E&lt;wT" class="">Удаление с объекта</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><blockquote id="36d1f454-77e7-4ab2-99f9-b55c339b0410" class="">ℹ️ Решение об удалении принимает <strong>администратор</strong>. Спорные вопросы — <strong>управляющий</strong>. Возврат денег при удалении не производится.</blockquote></div><div style="display:contents" dir="auto"><p id="6f1ae4a8-105b-44a7-97cb-6d05972515c1" class=""><strong>Порядок действий администратора при нарушении:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="087ed139-5854-4800-8039-1255fc8116ee" class="numbered-list" start="1"><li>Зафиксировать нарушение и время в журнале смены</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="23cad5d8-7b1f-4a13-9c52-2ac5e5421076" class="numbered-list" start="2"><li>Предупредить виновного устно и сослаться на правила</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="bcb1a420-97c6-4163-8c55-844816ff419a" class="numbered-list" start="3"><li>При повторном нарушении — предупредить об удалении</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="bf812d7c-8698-4bda-b41f-1fe7ca8d1be1" class="numbered-list" start="4"><li>Удаление согласовать с управляющим — звонок [номер]</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="b621a120-ebea-48f1-9d31-5fb509ac0b2e" class="numbered-list" start="5"><li>Зафиксировать факт удаления в журнале инцидентов</li></ol></div><div style="display:contents" dir="auto"><hr id="bb2ca12b-c876-4af4-95ac-1d7a6996d7b5"/></div><div style="display:contents" dir="auto"><h1 id="6130f40d-704f-407b-9fb7-e5286448f8da" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="9669829e-9fb8-4e6d-91a6-93f9fc02c7b4" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="5a5027b7-f424-4d18-86da-e3b5f5849076"><th id="_X:I" class="simple-table-header-color simple-table-header">Дата</th><th id="nh];" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="h_iZ" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2f731711-b52e-4add-a413-4418105a38cc"><td id="_X:I" class="">11.03.2026</td><td id="nh];" class="">Создание документа</td><td id="h_iZ" class="">Управляющий</td></tr></div><div style="display:contents" dir="ltr"><tr id="af030087-0005-44c8-8f79-b71efe17592d"><td id="_X:I" class="">11.03.2026</td><td id="nh];" class="">Добавлена процедура эскалации и лог изменений</td><td id="h_iZ" class="">Управляющий</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="e687a298-a951-4f5b-a244-917524ca674a"/></div><div style="display:contents" dir="auto"><h1 id="6ef1ef3c-e055-41fb-9dd8-bc609ac739ff" class="">ЧАСТЬ 6. ПРАВИЛА ДЛЯ ОРГАНИЗАТОРОВ МЕРОПРИЯТИЙ</h1></div><div style="display:contents" dir="auto"><p id="addcb75a-365d-4d9c-b74e-8182c3064fbc" class="">Организатор (капитан команды, тренер, представитель компании) принимает на себя ответственность за всех участников своей группы. Обязанности организатора:</p></div><div style="display:contents" dir="auto"><ul id="7dcec9fc-d3f9-49f9-81a3-15e4740aae0a" class="bulleted-list"><li style="list-style-type:disc">Ознакомить участников с правилами стадиона до начала мероприятия</li></ul></div><div style="display:contents" dir="auto"><ul id="bb79f849-2859-47f5-a4cd-73692904a9c8" class="bulleted-list"><li style="list-style-type:disc">Следить за поведением участников во время мероприятия</li></ul></div><div style="display:contents" dir="auto"><ul id="64a5f039-41c7-4518-9271-027086eb6a6b" class="bulleted-list"><li style="list-style-type:disc">Сообщать администратору о нарушениях</li></ul></div><div style="display:contents" dir="auto"><ul id="93cd68a5-59b8-4cbf-89ab-3e1c2218c014" class="bulleted-list"><li style="list-style-type:disc">Отвечать за своевременное освобождение поля и раздевалок</li></ul></div><div style="display:contents" dir="auto"><ul id="3a16f838-6fc9-4140-8432-a2391aca4c30" class="bulleted-list"><li style="list-style-type:disc">Обеспечить сбор мусора после мероприятия</li></ul></div><div style="display:contents" dir="auto"><blockquote id="537706d5-6ef2-4740-bdf2-45266af22eba" class="">При систематических нарушениях организатор может быть лишён права бронирования на стадионе «Арена».</blockquote></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

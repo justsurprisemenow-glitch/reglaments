@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>📈 2.9 Контроль качества и улучшения</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="32fbeaa8-6364-8184-8888-cccbec420d55" class="page sans"><header><h1 class="page-title" dir="auto">📈 2.9 Контроль качества и улучшения</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="5085ba4b-a6b4-4ef7-bb6e-65b3c08f377f" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="5d541b63-4591-4bb3-b28a-bfc0f11ebcf6" class="">💡 Этот документ описывает, как стадион собирает обратную связь, фиксирует проблемы и системно улучшает работу.</blockquote></div><div style="display:contents" dir="auto"><p id="24a85524-97dc-449b-9b63-fb906316073a" class=""><strong>Версия:</strong> 1.0 | <strong>Статус:</strong> Действующий | <strong>Ответственный:</strong> Управляющий / Администратор стадиона</p></div><div style="display:contents" dir="auto"><hr id="0bdb42ec-3683-4d1f-a132-d78269b0020f"/></div><div style="display:contents" dir="auto"><h2 id="933b1e3f-f014-45a6-b2d4-0659f9b86f1b" class="">ОГЛАВЛЕНИЕ</h2></div><div style="display:contents" dir="auto"><ol type="1" id="cce22ab6-f481-44df-9ee6-2fad53b71b39" class="numbered-list" start="1"><li>Сбор обратной связи</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="27d25806-367d-4b9e-858a-671b0dee552d" class="numbered-list" start="2"><li>Журнал улучшений</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="c1e47afd-55f1-4ac2-a3f3-41c5939df036" class="numbered-list" start="3"><li>Еженедельный операционный разбор</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="800881eb-bbfb-42d5-b997-a42f1639f79e" class="numbered-list" start="4"><li>Метрики качества</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1edac210-f500-49f4-be43-13b73fed18e5" class="numbered-list" start="5"><li>Порядок внедрения изменений</li></ol></div><div style="display:contents" dir="auto"><hr id="4cdc1fee-6a41-4ef0-a83b-7391c6e9d8da"/></div><div style="display:contents" dir="auto"><h1 id="36dbd7c8-2482-4e47-a862-fe34494520a4" class="">ЧАСТЬ 1. СБОР ОБРАТНОЙ СВЯЗИ</h1></div><div style="display:contents" dir="auto"><h2 id="10a2d393-cafd-40c5-8948-417173fd115b" class="">Каналы получения обратной связи</h2></div><div style="display:contents" dir="ltr"><table id="3bf91927-2b29-435d-af76-d63c76046914" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="de43e16f-8246-4c04-91dc-329c1be7a795"><th id="ukRY" class="simple-table-header-color simple-table-header">Канал</th><th id="ZTgO" class="simple-table-header-color simple-table-header">Как работает</th><th id="OCES" class="simple-table-header-color simple-table-header">Кто отвечает</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1b73d1bc-e100-400e-aeff-e2eaa88384d6"><td id="ukRY" class="">Устно на объекте</td><td id="ZTgO" class="">Администратор фиксирует в журнале</td><td id="OCES" class="">Администратор</td></tr></div><div style="display:contents" dir="ltr"><tr id="34d45675-ecda-49be-a1e1-f9ab7baa7597"><td id="ukRY" class="">Сообщение в мессенджер</td><td id="ZTgO" class="">Ответ в течение 24 часов</td><td id="OCES" class="">Администратор</td></tr></div><div style="display:contents" dir="ltr"><tr id="2511e684-54e5-4517-9d65-760ff522b6d0"><td id="ukRY" class="">Отзыв на Яндекс.Картах / 2GIS</td><td id="ZTgO" class="">Мониторинг 1 раз в неделю</td><td id="OCES" class="">Управляющий</td></tr></div><div style="display:contents" dir="ltr"><tr id="fe76cbbc-3834-4c44-8d99-10bce88d1da3"><td id="ukRY" class="">VK-сообщество</td><td id="ZTgO" class="">Мониторинг ежедневно</td><td id="OCES" class="">Маркетинг / Управляющий</td></tr></div><div style="display:contents" dir="ltr"><tr id="64f66522-e1f0-4ea7-8508-361d4209c3ab"><td id="ukRY" class="">Личный разговор с управляющим</td><td id="ZTgO" class="">По запросу клиента</td><td id="OCES" class="">Управляющий</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="2819d30d-9854-40e3-9ef5-e582393ba82a" class="">Что фиксировать обязательно</h2></div><div style="display:contents" dir="auto"><ul id="0f198d23-ab89-4a2d-95a6-57f36cf4a2c7" class="bulleted-list"><li style="list-style-type:disc">Любое замечание по качеству поля или инфраструктуры</li></ul></div><div style="display:contents" dir="auto"><ul id="cae62f55-0263-48d4-adfe-0b838065c383" class="bulleted-list"><li style="list-style-type:disc">Жалоба на работу персонала</li></ul></div><div style="display:contents" dir="auto"><ul id="6e98c01c-d6bb-4116-b81d-64ccc517780e" class="bulleted-list"><li style="list-style-type:disc">Предложение по улучшению</li></ul></div><div style="display:contents" dir="auto"><ul id="65964516-1866-464d-b8e6-7ae17738bb23" class="bulleted-list"><li style="list-style-type:disc">Похвала (тоже важно — понимаем, что работает)</li></ul></div><div style="display:contents" dir="auto"><h2 id="347e40d2-660d-4660-8aa4-631d1ec2d247" class="">Как работать с негативной обратной связью</h2></div><div style="display:contents" dir="auto"><ol type="1" id="fa7bf9a1-a576-4fdf-b492-ef5f0569522f" class="numbered-list" start="1"><li>Выслушать / прочитать полностью</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="778c9361-c486-4635-a1f3-7e86692b49fa" class="numbered-list" start="2"><li>Не спорить и не оправдываться</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3ca4ffc3-4fd8-4b58-9b1e-c7e88cd41fff" class="numbered-list" start="3"><li>Поблагодарить: «Спасибо, это важно для нас»</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="f1240348-6671-41f9-8d95-53927f3fb1fb" class="numbered-list" start="4"><li>Зафиксировать в журнале улучшений</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="5fc923f3-4b80-4938-acef-949ac7b8df08" class="numbered-list" start="5"><li>Если проблема решаема — решить и сообщить клиенту о результате</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="def73251-d925-4b8b-b5cc-a72b2b497a8a" class="numbered-list" start="6"><li>Если требует времени — обозначить срок</li></ol></div><div style="display:contents" dir="auto"><hr id="09039ff9-94a3-42e9-9c13-de7831ec42d7"/></div><div style="display:contents" dir="auto"><h1 id="94589659-d6ea-4453-a0cf-8bcc1841987e" class="">ЧАСТЬ 2. ЖУРНАЛ УЛУЧШЕНИЙ</h1></div><div style="display:contents" dir="auto"><blockquote id="43730cfe-da47-4332-916a-5bae62ab922c" class="">Журнал улучшений ведётся отдельно от журнала инцидентов (3.9). Сюда попадают не чрезвычайные ситуации, а наблюдения, идеи и систематические проблемы.</blockquote></div><div style="display:contents" dir="auto"><h2 id="b272399f-0c19-4a81-bf66-f6535586bc81" class="">Шаблон записи</h2></div><div style="display:contents" dir="auto"><hr id="77e64ae6-972d-4eae-b298-632a4f71a021"/></div><div style="display:contents" dir="auto"><p id="9d232b74-0173-4854-825c-313cac4b55d2" class=""><strong>ЗАПИСЬ В ЖУРНАЛЕ УЛУЧШЕНИЙ</strong></p></div><div style="display:contents" dir="auto"><p id="af21351d-24c1-4ca1-af47-0d85403f4586" class="">Дата: <em><strong>_ | Кто зафиксировал: </strong></em>_</p></div><div style="display:contents" dir="auto"><p id="22ea0613-2d3f-40aa-9ae1-76042357fc29" class="">Источник: ☐ клиент ☐ администратор ☐ управляющий ☐ внешний отзыв</p></div><div style="display:contents" dir="auto"><p id="c2cb4b49-c69b-4e5f-aa14-e41923f7077d" class="">Тема: </p></div><div style="display:contents" dir="auto"><p id="5a9cdcb7-e658-4dd1-88bc-6e93cf88f0e1" class="">Описание: __</p></div><div style="display:contents" dir="auto"><p id="3e096d63-e5d1-414f-a4ba-3957b882e8e6" class="">Приоритет: ☐ срочно ☐ важно ☐ на перспективу</p></div><div style="display:contents" dir="auto"><p id="4d47a675-c24f-4fec-9108-b56ceaa6492c" class="">Статус: ☐ открыто ☐ в работе ☐ решено</p></div><div style="display:contents" dir="auto"><p id="8607cdd4-4635-4550-a09c-f718ed25c55f" class="">Решение / комментарий: __</p></div><div style="display:contents" dir="auto"><hr id="6027e3a3-4c22-42cb-bbe1-de297e0e0556"/></div><div style="display:contents" dir="auto"><hr id="1a397cc1-2f21-4493-a785-dbb59d1de41d"/></div><div style="display:contents" dir="auto"><h1 id="314eb7cc-a19b-4a97-9660-a3f75b751d93" class="">ЧАСТЬ 3. ЕЖЕНЕДЕЛЬНЫЙ ОПЕРАЦИОННЫЙ РАЗБОР</h1></div><div style="display:contents" dir="auto"><h2 id="413cc8b7-abfc-413a-b932-f99d5eb090e7" class="">Формат</h2></div><div style="display:contents" dir="auto"><ul id="d43d90f4-8c8a-4355-abe2-8c7566fc1fa3" class="bulleted-list"><li style="list-style-type:disc"><strong>Когда:</strong> 1 раз в неделю (рекомендуется понедельник утром или пятница вечером)</li></ul></div><div style="display:contents" dir="auto"><ul id="577a609c-94c9-4b2e-b8c1-53065f4f868a" class="bulleted-list"><li style="list-style-type:disc"><strong>Участники:</strong> управляющий + администраторы смены</li></ul></div><div style="display:contents" dir="auto"><ul id="860358da-5063-468b-84d7-6649b30d1350" class="bulleted-list"><li style="list-style-type:disc"><strong>Длительность:</strong> 20–30 минут</li></ul></div><div style="display:contents" dir="auto"><ul id="8bf6bd53-8e3e-4f3e-87a5-97d9bc5f6662" class="bulleted-list"><li style="list-style-type:disc"><strong>Формат:</strong> устно или в рабочем чате</li></ul></div><div style="display:contents" dir="auto"><h2 id="6a793f49-6c44-49f4-b85e-e28ab78ce375" class="">Повестка разбора</h2></div><div style="display:contents" dir="auto"><ol type="1" id="aeac1523-87d6-4352-9f91-91144466393e" class="numbered-list" start="1"><li><strong>Итоги недели:</strong><div style="display:contents" dir="auto"><ul id="5540b6bf-356d-4ad1-ac65-a03b86394823" class="bulleted-list"><li style="list-style-type:disc">Загрузка (сколько слотов из плановых)</li></ul></div><div style="display:contents" dir="auto"><ul id="82692c89-efdc-43b4-881e-151993fb7c25" class="bulleted-list"><li style="list-style-type:disc">Выручка (факт vs план)</li></ul></div><div style="display:contents" dir="auto"><ul id="842a314c-fef3-4282-a8bf-8e9ecf768612" class="bulleted-list"><li style="list-style-type:disc">Неявки и отмены</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3ac6b946-2546-407d-84d9-4a691c770bfd" class="numbered-list" start="2"><li><strong>Инциденты:</strong><div style="display:contents" dir="auto"><ul id="ea7c692d-8288-4cb1-b1e1-0df2d0916e24" class="bulleted-list"><li style="list-style-type:disc">Что произошло за неделю</li></ul></div><div style="display:contents" dir="auto"><ul id="43d105ce-daf3-4f10-b821-4fcd3c190df3" class="bulleted-list"><li style="list-style-type:disc">Как отреагировали</li></ul></div><div style="display:contents" dir="auto"><ul id="a73b18de-989a-40c4-b8c0-7b4a8b5e84a1" class="bulleted-list"><li style="list-style-type:disc">Что делать иначе</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="e90da151-dcb1-4ac8-84e9-6ae60913d1f2" class="numbered-list" start="3"><li><strong>Обратная связь клиентов:</strong><div style="display:contents" dir="auto"><ul id="f784be16-28d9-4b98-9551-2bb7d6645fbd" class="bulleted-list"><li style="list-style-type:disc">Жалобы и предложения из журнала улучшений</li></ul></div><div style="display:contents" dir="auto"><ul id="be0a0d8f-d883-43ea-b393-5aa6ba51330b" class="bulleted-list"><li style="list-style-type:disc">Отзывы на платформах</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="be0a0c70-a644-4f67-8e67-b939b614dd91" class="numbered-list" start="4"><li><strong>Состояние объекта:</strong><div style="display:contents" dir="auto"><ul id="014850e2-f602-4f90-b622-2c221fcd4000" class="bulleted-list"><li style="list-style-type:disc">Что требует ремонта или внимания</li></ul></div><div style="display:contents" dir="auto"><ul id="177154af-ecfd-43fa-b460-cece0de23530" class="bulleted-list"><li style="list-style-type:disc">Расходные материалы</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="307580d5-9bf3-4296-875e-d38f1a26cf01" class="numbered-list" start="5"><li><strong>Задачи на следующую неделю:</strong><div style="display:contents" dir="auto"><ul id="618f5678-fa37-4758-9f7d-9b11de51ad9d" class="bulleted-list"><li style="list-style-type:disc">Кто, что, к какому сроку</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><h2 id="94265e57-584c-45ab-b56f-aac3ff27347e" class="">Фиксация</h2></div><div style="display:contents" dir="auto"><p id="091a0bc4-cc41-4eac-9684-fbf50494064b" class="">Краткие итоги разбора вносятся в рабочий чат или Notion. Задачи — с ответственным и сроком.</p></div><div style="display:contents" dir="auto"><hr id="e3976f4c-4d9e-489e-a10e-03139163cfda"/></div><div style="display:contents" dir="auto"><h1 id="91e5f7a1-ef8f-49ad-8a61-719c827466c9" class="">ЧАСТЬ 4. МЕТРИКИ КАЧЕСТВА</h1></div><div style="display:contents" dir="ltr"><table id="6b4a3f19-40c0-4713-9df9-d4e5ee526fc7" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="3d05b8ae-e72b-4e9e-9a10-d8e67ec3ce1f"><th id="\iT:" class="simple-table-header-color simple-table-header">Метрика</th><th id="hCGn" class="simple-table-header-color simple-table-header">Как измеряется</th><th id="J@\Y" class="simple-table-header-color simple-table-header">Периодичность</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2a5c1de0-7912-46f4-b080-e2884579a79d"><td id="\iT:" class="">Загрузка слотов (%)</td><td id="hCGn" class="">Заполненные / всего слотов × 100</td><td id="J@\Y" class="">Еженедельно</td></tr></div><div style="display:contents" dir="ltr"><tr id="e4a19620-26ca-46a3-ba51-1b5ab52c5e8e"><td id="\iT:" class="">Процент неявок</td><td id="hCGn" class="">Неявки / всего броней × 100</td><td id="J@\Y" class="">Еженедельно</td></tr></div><div style="display:contents" dir="ltr"><tr id="5c3960c0-4f05-4fc2-9e28-1bff89ca04b7"><td id="\iT:" class="">Количество инцидентов</td><td id="hCGn" class="">Журнал инцидентов</td><td id="J@\Y" class="">Еженедельно</td></tr></div><div style="display:contents" dir="ltr"><tr id="426948b6-1a9d-4548-8e87-748af20295fd"><td id="\iT:" class="">Отзывы (рейтинг)</td><td id="hCGn" class="">Яндекс.Карты, 2GIS, VK</td><td id="J@\Y" class="">Еженедельно</td></tr></div><div style="display:contents" dir="ltr"><tr id="d31dcd3d-cae4-45da-a440-4079242de329"><td id="\iT:" class="">Повторные клиенты (%)</td><td id="hCGn" class="">CRM / журнал смен</td><td id="J@\Y" class="">Ежемесячно</td></tr></div><div style="display:contents" dir="ltr"><tr id="e106c280-2fc2-45b8-857e-6706f713049a"><td id="\iT:" class="">Жалобы на чистоту</td><td id="hCGn" class="">Журнал улучшений</td><td id="J@\Y" class="">Еженедельно</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><blockquote id="3e634486-02ca-45e0-b582-786c138d2707" class="">Целевые значения устанавливает управляющий совместно с собственником.</blockquote></div><div style="display:contents" dir="auto"><hr id="919c9772-937e-44ef-8bac-f35e8a8aa81e"/></div><div style="display:contents" dir="auto"><h1 id="9db75e13-0e4e-4328-b0f3-4c185388b857" class="">ЧАСТЬ 5. ПОРЯДОК ВНЕДРЕНИЯ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="auto"><h2 id="ce099e0d-fbb9-4bdc-8ba1-dbe35e7cb605" class="">Кто может инициировать изменение</h2></div><div style="display:contents" dir="auto"><ul id="7aa2d5aa-70e1-4581-a92f-2a623a3cef7a" class="bulleted-list"><li style="list-style-type:disc">Любой сотрудник через журнал улучшений</li></ul></div><div style="display:contents" dir="auto"><ul id="455601d2-510e-4de6-9c71-4017048b3e11" class="bulleted-list"><li style="list-style-type:disc">Клиент через любой канал обратной связи</li></ul></div><div style="display:contents" dir="auto"><ul id="0e94b69f-4c1c-4936-a0e5-b724c7921b07" class="bulleted-list"><li style="list-style-type:disc">Управляющий по результатам операционного разбора</li></ul></div><div style="display:contents" dir="auto"><h2 id="3406c3e6-9efd-4b21-864a-880e20169d11" class="">Процедура</h2></div><div style="display:contents" dir="auto"><ol type="1" id="d3651eb6-5b79-4443-98cd-f16fb924f645" class="numbered-list" start="1"><li>Идея или проблема зафиксирована в журнале улучшений</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9a8a6b92-95ee-4907-acd7-b3b8ac235326" class="numbered-list" start="2"><li>Управляющий оценивает приоритет на еженедельном разборе</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="6350d70c-2eba-44b7-afcf-ac7f80f90741" class="numbered-list" start="3"><li>Принимается решение: внедрить / отложить / отклонить (с обоснованием)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7b40e5e1-6c89-437a-b6d0-035d57888587" class="numbered-list" start="4"><li>Назначается ответственный и срок</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1f34e392-d4a8-4986-bf5d-ea00aede0017" class="numbered-list" start="5"><li>После внедрения — отметить в журнале как «решено»</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="46f841dd-2968-498d-86c4-5ee75facebbc" class="numbered-list" start="6"><li>Если изменение затрагивает регламент — обновить соответствующий документ и сообщить команде</li></ol></div><div style="display:contents" dir="auto"><blockquote id="c484f355-0203-41da-be5c-e450537922de" class="">Изменения в регламентах фиксируются в логе изменений каждого документа.</blockquote></div><div style="display:contents" dir="auto"><hr id="488f54fd-8f7d-4304-8781-79d6b1dace47"/></div><div style="display:contents" dir="auto"><h1 id="7cadd12d-9d3c-486b-8e52-f02d0d279be5" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="baa69dce-7024-4aed-a11c-a90a4c5e8580" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="3bdb0747-1a5e-4bca-96c3-771df7d5fe57"><th id="DJ&lt;V" class="simple-table-header-color simple-table-header">Дата</th><th id="YERA" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="xzRm" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="00e77f4b-3dbb-4702-b481-e146a1584c15"><td id="DJ&lt;V" class="">26.03.2026</td><td id="YERA" class="">Создание документа</td><td id="xzRm" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

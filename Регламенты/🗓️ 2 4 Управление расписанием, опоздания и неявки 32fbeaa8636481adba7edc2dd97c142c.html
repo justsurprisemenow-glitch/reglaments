@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>🗓️ 2.4 Управление расписанием, опоздания и неявки</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="32fbeaa8-6364-81ad-ba7e-dc2dd97c142c" class="page sans"><header><h1 class="page-title" dir="auto">🗓️ 2.4 Управление расписанием, опоздания и неявки</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="fd2a35ba-b74a-4ea4-bcf5-ae4fa9724ec5" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="407671dc-e6ad-4887-8cf7-468d11020fc6" class="">💡 Этот документ описывает, как устроена сетка слотов, как работает стадион при опозданиях и неявках клиентов, и как вносятся изменения в расписание.</blockquote></div><div style="display:contents" dir="auto"><p id="4accdf09-557c-41ac-ad89-174aba1b6c9a" class=""><strong>Версия:</strong> 1.0 | <strong>Статус:</strong> Действующий | <strong>Ответственный:</strong> Администратор стадиона / Управляющий</p></div><div style="display:contents" dir="auto"><hr id="f573cdf3-4033-4f26-9f43-2cc37530959f"/></div><div style="display:contents" dir="auto"><h2 id="fd8bf8a9-d48a-46be-b717-b85f0254be52" class="">ОГЛАВЛЕНИЕ</h2></div><div style="display:contents" dir="auto"><ol type="1" id="1be73f31-f75a-4a4b-8939-68e5cdebdef3" class="numbered-list" start="1"><li>Сетка временных слотов</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="460fa990-dced-4a13-ac43-dee89797fc16" class="numbered-list" start="2"><li>Приоритеты слотов</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3c286b4b-8eee-4f3f-bece-11fd188e4d79" class="numbered-list" start="3"><li>Опоздания клиентов</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="a45f8284-b911-4513-b551-769efb7e8880" class="numbered-list" start="4"><li>Неявки</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="62a989b8-eb11-4ef7-85e4-1c3f2bb654a5" class="numbered-list" start="5"><li>Изменение расписания</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="40ae8147-817d-40e4-9b87-ad31f5afb5ea" class="numbered-list" start="6"><li>Шаблоны коммуникации</li></ol></div><div style="display:contents" dir="auto"><hr id="fd327ca7-7236-4199-855d-c9f3d262e62d"/></div><div style="display:contents" dir="auto"><h1 id="e6e557f1-e48c-42bd-a51a-3f8795eda7e5" class="">ЧАСТЬ 1. СЕТКА ВРЕМЕННЫХ СЛОТОВ</h1></div><div style="display:contents" dir="auto"><h2 id="15a761c2-e51f-4a36-92b3-c418119ce294" class="">Стандартная сетка</h2></div><div style="display:contents" dir="ltr"><table id="8a072e38-54be-49c8-9434-a787b5ebc78a" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="7cd0b88b-c433-4c16-bef3-49c6bd601209"><th id="PDE&gt;" class="simple-table-header-color simple-table-header">Слот</th><th id="xcKl" class="simple-table-header-color simple-table-header">Время</th><th id="JNO:" class="simple-table-header-color simple-table-header">Тип</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="fdc1782e-fc47-489b-9c29-e433f5101ffd"><td id="PDE&gt;" class="">Утро 1</td><td id="xcKl" class="">07:00 – 08:00</td><td id="JNO:" class="">Стандартный</td></tr></div><div style="display:contents" dir="ltr"><tr id="53b85b80-6b7a-4049-bafb-e49ce5894dc7"><td id="PDE&gt;" class="">Утро 2</td><td id="xcKl" class="">08:00 – 09:00</td><td id="JNO:" class="">Стандартный</td></tr></div><div style="display:contents" dir="ltr"><tr id="4bb910ca-5cf7-4ca4-a28b-530fbeec63db"><td id="PDE&gt;" class="">Утро 3</td><td id="xcKl" class="">09:00 – 10:00</td><td id="JNO:" class="">Стандартный</td></tr></div><div style="display:contents" dir="ltr"><tr id="ddc9c762-5403-4515-9064-9a455fcc69ae"><td id="PDE&gt;" class="">День 1</td><td id="xcKl" class="">10:00 – 11:00</td><td id="JNO:" class="">Стандартный</td></tr></div><div style="display:contents" dir="ltr"><tr id="05bd9337-d377-466b-8406-cf98197989da"><td id="PDE&gt;" class="">День 2</td><td id="xcKl" class="">11:00 – 12:00</td><td id="JNO:" class="">Стандартный</td></tr></div><div style="display:contents" dir="ltr"><tr id="9e0f7851-8a0c-4189-bdcf-9c1b3b4acbeb"><td id="PDE&gt;" class="">День 3</td><td id="xcKl" class="">12:00 – 13:00</td><td id="JNO:" class="">Стандартный</td></tr></div><div style="display:contents" dir="ltr"><tr id="c7ce7fe2-57e8-42ba-8157-ce462e3f90a8"><td id="PDE&gt;" class="">День 4</td><td id="xcKl" class="">13:00 – 14:00</td><td id="JNO:" class="">Стандартный</td></tr></div><div style="display:contents" dir="ltr"><tr id="06ff1726-856f-44d7-b9aa-4278538d7a37"><td id="PDE&gt;" class="">День 5</td><td id="xcKl" class="">14:00 – 15:00</td><td id="JNO:" class="">Стандартный</td></tr></div><div style="display:contents" dir="ltr"><tr id="6b512835-8548-481f-8558-742bb590fc03"><td id="PDE&gt;" class="">День 6</td><td id="xcKl" class="">15:00 – 16:00</td><td id="JNO:" class="">Стандартный</td></tr></div><div style="display:contents" dir="ltr"><tr id="c7291fa1-12ff-472b-85ad-0d107fd9ef20"><td id="PDE&gt;" class="">Вечер 1</td><td id="xcKl" class="">16:00 – 17:00</td><td id="JNO:" class="">Пиковый</td></tr></div><div style="display:contents" dir="ltr"><tr id="9ca15666-3649-4f07-a00f-56ef4045fcf0"><td id="PDE&gt;" class="">Вечер 2</td><td id="xcKl" class="">17:00 – 18:00</td><td id="JNO:" class="">Пиковый</td></tr></div><div style="display:contents" dir="ltr"><tr id="48a51ed0-5432-4741-9618-d2c93fa627f7"><td id="PDE&gt;" class="">Вечер 3</td><td id="xcKl" class="">18:00 – 19:00</td><td id="JNO:" class="">Пиковый</td></tr></div><div style="display:contents" dir="ltr"><tr id="336d04ab-eee9-41d9-acf4-0b9377f23fea"><td id="PDE&gt;" class="">Вечер 4</td><td id="xcKl" class="">19:00 – 20:00</td><td id="JNO:" class="">Пиковый</td></tr></div><div style="display:contents" dir="ltr"><tr id="568c2795-ad62-454e-bafb-319b8dfed7f3"><td id="PDE&gt;" class="">Вечер 5</td><td id="xcKl" class="">20:00 – 21:00</td><td id="JNO:" class="">Пиковый</td></tr></div><div style="display:contents" dir="ltr"><tr id="0ad8faaa-5a49-4eeb-9b10-5aa104508e40"><td id="PDE&gt;" class="">Вечер 6</td><td id="xcKl" class="">21:00 – 22:00</td><td id="JNO:" class="">Пиковый</td></tr></div><div style="display:contents" dir="ltr"><tr id="3699ef53-9944-4667-97f1-dbc613cf5024"><td id="PDE&gt;" class="">Ночь</td><td id="xcKl" class="">22:00 – 23:00</td><td id="JNO:" class="">По запросу</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><blockquote id="704c50b1-e96f-49bb-b046-422195c4eb1b" class="">Длительность одного слота — <strong>1 час</strong>. Клиент может забронировать несколько слотов подряд.</blockquote></div><div style="display:contents" dir="auto"><h2 id="e60c8fcc-3e2e-4e9d-8730-691edcbce4f8" class="">Правила сетки</h2></div><div style="display:contents" dir="auto"><ul id="e7be777f-70bd-467f-a11e-0f4a71eface3" class="bulleted-list"><li style="list-style-type:disc">Слоты не пересекаются — между командами минимум 5 минут на смену</li></ul></div><div style="display:contents" dir="auto"><ul id="7a4f0934-a49a-438e-8d38-c804d0f26d8b" class="bulleted-list"><li style="list-style-type:disc">Администратор не назначает слоты вручную без фиксации в системе бронирования</li></ul></div><div style="display:contents" dir="auto"><ul id="02ce6f6f-e00a-4093-8391-e3f5ec43248c" class="bulleted-list"><li style="list-style-type:disc">Изменение сетки согласовывается с управляющим</li></ul></div><div style="display:contents" dir="auto"><hr id="a5e9e7f8-a7cc-4919-bde0-868dd5bf37cf"/></div><div style="display:contents" dir="auto"><h1 id="2aa929a8-eb39-447f-b715-166da9c32faf" class="">ЧАСТЬ 2. ПРИОРИТЕТЫ СЛОТОВ</h1></div><div style="display:contents" dir="ltr"><table id="30cb0522-eb71-4a4f-8032-138da8ee8c10" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="74bb773d-60bd-4216-a6f7-bc67ae01b77f"><th id="_SSy" class="simple-table-header-color simple-table-header">Приоритет</th><th id="S[:k" class="simple-table-header-color simple-table-header">Тип клиента</th><th id="|?a_" class="simple-table-header-color simple-table-header">Описание</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="f7d70694-f57e-49d5-a478-eb833ce59fdc"><td id="_SSy" class="">1 (высший)</td><td id="S[:k" class="">Регулярная аренда по договору</td><td id="|?a_" class="">Слот закреплён на сезон, не переносится без согласования</td></tr></div><div style="display:contents" dir="ltr"><tr id="a5340d69-218b-492a-82ef-e30d6f787994"><td id="_SSy" class="">2</td><td id="S[:k" class="">Лиги и школы</td><td id="|?a_" class="">Слоты зафиксированы в расписании лиги</td></tr></div><div style="display:contents" dir="ltr"><tr id="0d8d49c0-cea5-4784-9daf-69fc39febe7d"><td id="_SSy" class="">3</td><td id="S[:k" class="">Разовые брони с предоплатой</td><td id="|?a_" class="">Подтверждённое бронирование</td></tr></div><div style="display:contents" dir="ltr"><tr id="168d8c9a-93bb-4378-8cfc-9692fea48826"><td id="_SSy" class="">4</td><td id="S[:k" class="">Разовые брони без предоплаты</td><td id="|?a_" class="">Резерв, может быть снят при конфликте</td></tr></div><div style="display:contents" dir="ltr"><tr id="5261fd89-5f25-40d7-945c-300b687c6e54"><td id="_SSy" class="">5</td><td id="S[:k" class="">Свободная игра (walk-in)</td><td id="|?a_" class="">Только при наличии свободного слота</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><blockquote id="934e9efe-4549-4d3a-8db9-c75222e261df" class="">При конфликте приоритет всегда у клиента с более высоким уровнем. Решение принимает администратор или управляющий.</blockquote></div><div style="display:contents" dir="auto"><hr id="d5cc6372-287c-4637-9c84-cf0aacd33e19"/></div><div style="display:contents" dir="auto"><h1 id="1b01860a-e4b0-424f-8197-4f46683cb855" class="">ЧАСТЬ 3. ОПОЗДАНИЯ КЛИЕНТОВ</h1></div><div style="display:contents" dir="auto"><h2 id="ea4109f3-828c-45e4-b73f-b3fad32a07bc" class="">Алгоритм при опоздании</h2></div><div style="display:contents" dir="auto"><ol type="1" id="83d19078-0612-4489-8bec-1de9d755f2f3" class="numbered-list" start="1"><li><strong>До 15 минут</strong> — слот сохраняется, администратор ждёт. При прибытии — встретить и запустить</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="bd1dc682-88f7-431a-b00b-01112647b4f9" class="numbered-list" start="2"><li><strong>15 минут без связи</strong> — позвонить клиенту</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="30cd25ab-161f-4374-b409-2c0cdf6733d3" class="numbered-list" start="3"><li><strong>20 минут без ответа</strong> — зафиксировать в журнале как неявку</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="f903014c-9b58-4d08-a93a-30bf25ac72c7" class="numbered-list" start="4"><li><strong>Слот освобождается</strong> — можно предложить ожидающим (walk-in) при наличии</li></ol></div><div style="display:contents" dir="auto"><blockquote id="a87e20df-e48a-4b52-9eb8-9d1e0a36fb3c" class="">Опоздание не продлевает слот. Время клиента идёт с момента начала слота по расписанию, а не с момента прихода.</blockquote></div><div style="display:contents" dir="auto"><h2 id="9b5971bc-a91e-482c-b7c2-0858eed70984" class="">Фиксация</h2></div><div style="display:contents" dir="auto"><ul id="65a80e4d-75ca-4906-ab6b-16022d3f67ec" class="bulleted-list"><li style="list-style-type:disc">Каждое опоздание более 15 минут фиксируется в журнале смены</li></ul></div><div style="display:contents" dir="auto"><ul id="8588bdf2-e357-4370-ad00-9b3061df4a70" class="bulleted-list"><li style="list-style-type:disc">При систематических опозданиях (3+ раза) — уведомить управляющего</li></ul></div><div style="display:contents" dir="auto"><hr id="16c693ae-8d05-4a68-a8fa-881bf39e95d7"/></div><div style="display:contents" dir="auto"><h1 id="53480664-8270-4078-96d4-6981eb759a89" class="">ЧАСТЬ 4. НЕЯВКИ</h1></div><div style="display:contents" dir="auto"><h2 id="dec83543-a495-4dbd-af1d-05247580000f" class="">Определение неявки</h2></div><div style="display:contents" dir="auto"><p id="17dc2f89-d45a-49f5-a838-9723728c2f6a" class="">Клиент считается <strong>неявившимся</strong>, если не появился в течение 20 минут после начала слота и не вышел на связь.</p></div><div style="display:contents" dir="auto"><h2 id="1821f152-e0ff-4a40-b359-6a240a893ff8" class="">Алгоритм при неявке</h2></div><div style="display:contents" dir="auto"><ol type="1" id="9373c632-482a-4f34-96f3-12da5a5854ec" class="numbered-list" start="1"><li>За 10 минут до начала — убедиться, что поле готово к слоту</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7fe38407-e3ed-4a77-bef5-c8f2a71092f9" class="numbered-list" start="2"><li>В начале слота — подождать 15 минут</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="66657ed3-c4fa-4420-852c-7d6bbe2aea45" class="numbered-list" start="3"><li>На 15-й минуте — позвонить клиенту</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="a1195a19-6d1f-4412-9fce-2355ba5b8b28" class="numbered-list" start="4"><li>На 20-й минуте без ответа — зафиксировать неявку в журнале</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="06dd79b4-1f75-4821-a2ad-02037ddc223a" class="numbered-list" start="5"><li>Слот можно предложить другому клиенту</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8ea93eef-b901-4ddd-886e-0cc692e20036" class="numbered-list" start="6"><li>Возврат предоплаты — по регламенту бронирования (см. 3.2)</li></ol></div><div style="display:contents" dir="auto"><h2 id="2abb2bb5-3f8a-4002-bd0c-b5db451fc420" class="">Таблица последствий</h2></div><div style="display:contents" dir="ltr"><table id="dd182265-138b-498d-8934-92eac638a876" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="18355b31-c623-4168-ba98-e29979bb0e70"><th id="UZpQ" class="simple-table-header-color simple-table-header">Ситуация</th><th id="|bFj" class="simple-table-header-color simple-table-header">Действие</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="99f43044-4154-41f8-a0d9-85b3387e178e"><td id="UZpQ" class="">Первая неявка, предоплата внесена</td><td id="|bFj" class="">Предоплата не возвращается (менее 24ч до начала)</td></tr></div><div style="display:contents" dir="ltr"><tr id="bf5b788f-c0dc-4379-b214-136bf289fac5"><td id="UZpQ" class="">Первая неявка, предоплата не внесена</td><td id="|bFj" class="">Фиксация, устное предупреждение</td></tr></div><div style="display:contents" dir="ltr"><tr id="0cdd8f4a-9f5b-4bfc-8edb-8b1967d9f3b4"><td id="UZpQ" class="">Вторая неявка подряд</td><td id="|bFj" class="">Уведомить управляющего, рассмотреть требование предоплаты</td></tr></div><div style="display:contents" dir="ltr"><tr id="0e522e73-77d2-4747-893b-55eeee4f0db2"><td id="UZpQ" class="">Три и более неявки</td><td id="|bFj" class="">Управляющий принимает решение о дальнейшем сотрудничестве</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="1f36af77-eea0-48cd-be18-8fa9863e8495"/></div><div style="display:contents" dir="auto"><h1 id="49bd848f-3873-4ce1-bad1-a66098c11e47" class="">ЧАСТЬ 5. ИЗМЕНЕНИЕ РАСПИСАНИЯ</h1></div><div style="display:contents" dir="auto"><h2 id="ff177241-1c42-452c-a154-af5191a1e3c1" class="">Перенос по инициативе клиента</h2></div><div style="display:contents" dir="auto"><ul id="0fc2e04b-8c69-4c5f-bc3d-7c0a48269aad" class="bulleted-list"><li style="list-style-type:disc">Перенос возможен согласно регламенту бронирования (см. <strong>3.2</strong>)</li></ul></div><div style="display:contents" dir="auto"><ul id="bbd46ace-fd9b-4bc7-9b7f-8ceca540b26e" class="bulleted-list"><li style="list-style-type:disc">Администратор самостоятельно переносит слот только при наличии свободного времени</li></ul></div><div style="display:contents" dir="auto"><ul id="5d99fb27-087c-4df2-87a0-8859d5a6988f" class="bulleted-list"><li style="list-style-type:disc">При конфликте дат — согласовать с управляющим</li></ul></div><div style="display:contents" dir="auto"><h2 id="26d90d77-9f11-41e9-9ee5-77975f14d1e2" class="">Перенос по инициативе стадиона</h2></div><div style="display:contents" dir="auto"><ul id="3440cfed-c35b-4bc2-9c94-3d93cd873663" class="bulleted-list"><li style="list-style-type:disc">Перенос из-за технического дня, форс-мажора или турнира — уведомление клиенту <strong>не менее чем за 48 часов</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="1ea26fb1-86c2-441d-b089-191a8f50f416" class="bulleted-list"><li style="list-style-type:disc">Возврат предоплаты в полном объёме или перенос на удобное время</li></ul></div><div style="display:contents" dir="auto"><ul id="f1a35987-2d96-4c95-8f45-eb2d6cf770b5" class="bulleted-list"><li style="list-style-type:disc">Фиксация в журнале и уведомление управляющего</li></ul></div><div style="display:contents" dir="auto"><h2 id="26490294-97cd-424b-a649-4afdd30443b1" class="">Процедура изменения расписания</h2></div><div style="display:contents" dir="auto"><ol type="1" id="a515c6cc-fa88-41c8-986d-7c0bcc47d5f1" class="numbered-list" start="1"><li>Проверить систему бронирования — найти доступные слоты</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="44897132-2620-441b-ac7c-116b68ffd60d" class="numbered-list" start="2"><li>Согласовать с клиентом новое время</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="862d5d4c-cc5b-477d-9898-84a685990878" class="numbered-list" start="3"><li>Обновить запись в системе</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8ef9f394-fc80-4ee7-93b1-5b2a371e1018" class="numbered-list" start="4"><li>Подтвердить клиенту (сообщение или звонок)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="eb8f7433-500a-4d99-adc7-d00b519113af" class="numbered-list" start="5"><li>Зафиксировать изменение в журнале смены</li></ol></div><div style="display:contents" dir="auto"><hr id="40edb625-0c1d-483c-bf4f-d5d7061e895b"/></div><div style="display:contents" dir="auto"><h1 id="df3733a5-63bb-4ddc-89fe-161d8d24485c" class="">ЧАСТЬ 6. ШАБЛОНЫ КОММУНИКАЦИИ</h1></div><div style="display:contents" dir="auto"><ul id="bad18abe-6fd2-4960-8d95-7aa95f951f1b" class="toggle"><li><details open=""><summary>📱 Напоминание о брони (за день)</summary><div style="display:contents" dir="auto"><p id="cd21c08b-5885-4192-8ef4-2c28933c75e2" class="">Добрый день! Напоминаем о вашей брони на завтра: <strong>[дата]</strong>, <strong>[время]</strong>, стадион «Арена».</p></div><div style="display:contents" dir="auto"><p id="2c92e0c1-6468-40c5-88a0-d6b2dc3a6394" class="">Пожалуйста, подтвердите участие ответным сообщением. До встречи! ⚽</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="13f456b2-ea62-4258-9c30-77da5556ca20" class="toggle"><li><details open=""><summary>📱 Звонок при опоздании</summary><div style="display:contents" dir="auto"><p id="fb18a3dc-e6f5-4892-b945-753fbe8face8" class="">«Добрый день, это администратор стадиона «Арена». Ваш слот начался в [время], мы вас ожидаем. Планируете приехать? Уточняем, так как следующий слот начинается в [время].»</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="8c43132d-3055-4327-84b7-698a79257726" class="toggle"><li><details open=""><summary>📱 Сообщение при неявке (если не дозвонились)</summary><div style="display:contents" dir="auto"><p id="752fa6ea-64dd-4128-972a-d48a357d86ab" class="">Добрый день! Ваш слот [дата] в [время] на стадионе «Арена» был отмечен как неявка — мы не смогли до вас дозвониться. Предоплата удержана согласно нашим правилам. Если есть вопросы — свяжитесь с нами: [номер].</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="5d03b3fe-8d5d-4984-994f-8c3577ab7b07" class="toggle"><li><details open=""><summary>📱 Уведомление о переносе по инициативе стадиона</summary><div style="display:contents" dir="auto"><p id="2a37b5d8-f7ab-4d29-879b-676ca001bad7" class="">Добрый день! К сожалению, нам необходимо перенести ваш слот [дата] в [время] по техническим причинам. Предлагаем альтернативное время: [варианты]. Предоплата будет полностью возвращена или перезачтена на новый слот. Извините за неудобство.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><hr id="b373cc19-a780-4484-a429-7afa71199bd3"/></div><div style="display:contents" dir="auto"><h1 id="a9b88405-ad93-4fd0-b306-76d57c00602a" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="588f44c8-5dfa-474f-8ef9-61903bf3ebdd" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="a1a39ce5-603d-423e-b95d-36fbc3fc7e87"><th id="J&gt;rX" class="simple-table-header-color simple-table-header">Дата</th><th id="d_T~" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="l&lt;[|" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="06d8d747-8429-4c74-8d80-39e4d5526238"><td id="J&gt;rX" class="">26.03.2026</td><td id="d_T~" class="">Создание документа</td><td id="l&lt;[|" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

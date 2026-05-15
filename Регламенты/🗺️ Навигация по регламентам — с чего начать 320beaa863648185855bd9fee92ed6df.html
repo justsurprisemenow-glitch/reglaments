@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>🗺️ Навигация по регламентам — с чего начать</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="320beaa8-6364-8185-855b-d9fee92ed6df" class="page sans"><header><h1 class="page-title" dir="auto">🗺️ Навигация по регламентам — с чего начать</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><blockquote id="6ede84a2-4c0f-431f-a3bd-22e0fd762ed0" class="">💡 Это стартовая точка. Здесь — карта всех документов раздела «Регламенты» и подсказки: кому что читать и в каком порядке.</blockquote></div><div style="display:contents" dir="auto"><hr id="f9ac2346-0d54-4de1-9271-2ff042e46bd9"/></div><div style="display:contents" dir="auto"><h1 id="e4c8e9f4-0839-4dc5-854f-623c757c315a" class="">КТО ВЫ — ЧТО ЧИТАТЬ</h1></div><div style="display:contents" dir="ltr"><table id="c2c5c0bc-5680-4ddf-bdca-4ebb1a69908a" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="274d91eb-2ffa-4c5a-9a1c-1a35238a1ee4"><th id="qNrP" class="simple-table-header-color simple-table-header">Роль</th><th id="SSVZ" class="simple-table-header-color simple-table-header">Документы</th><th id=":sVb" class="simple-table-header-color simple-table-header">Порядок</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="e7d3bdaf-e836-47ef-9168-55e33d786b45"><td id="qNrP" class=""><strong>Новый администратор</strong></td><td id="SSVZ" class="">3.1 Методичка → 3.2 Бронирование → 3.3 Правила → 3.6 Травма → 3.8 Чеклист смены</td><td id=":sVb" class="">3.1 → 3.2 → 3.3 → 3.6 → 3.8</td></tr></div><div style="display:contents" dir="ltr"><tr id="806ec75a-86cc-4393-ba54-382c550a3453"><td id="qNrP" class=""><strong>Управляющий</strong></td><td id="SSVZ" class="">Все документы</td><td id=":sVb" class="">По порядку ниже</td></tr></div><div style="display:contents" dir="ltr"><tr id="94199477-e5cb-4498-833a-de9a555880a8"><td id="qNrP" class=""><strong>Менеджер по продажам</strong></td><td id="SSVZ" class="">3.1 Методичка → 3.4 Лиги/школы/корп.</td><td id=":sVb" class="">3.1 → 3.4</td></tr></div><div style="display:contents" dir="ltr"><tr id="26e2ea99-1e16-4d18-9c53-9ce5944d28f1"><td id="qNrP" class=""><strong>Технический персонал</strong></td><td id="SSVZ" class="">3.1 Методичка → 3.8 Чеклист смены → 2.3 Открытие/закрытие</td><td id=":sVb" class="">3.1 → 3.8 → 2.3</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="86b5994c-4f16-4625-bf44-bc02a085b703"/></div><div style="display:contents" dir="auto"><h1 id="9f1978c2-b25f-4e70-9ad1-3f6cc51fd358" class="">КАРТА ДОКУМЕНТОВ</h1></div><div style="display:contents" dir="auto"><h2 id="00f75125-13af-44a1-a3bc-2778799de404" class="">📖 3.1 Методичка: Базовые понятия стадиона Арена</h2></div><div style="display:contents" dir="auto"><p id="f172ce67-dd85-4cea-844d-af0eaea79025" class=""><a href="%F0%9F%93%96%203%201%20%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%BA%D0%B0%20%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BF%D0%BE%D0%BD%D1%8F%D1%82%D0%B8%D1%8F%20%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD%D0%B0%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20320beaa8636481159b1be0941275544e.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="2129237d-7c2a-4f5c-9678-8ff12cece747" class=""><strong>Для кого:</strong> все сотрудники без исключения</p></div><div style="display:contents" dir="auto"><p id="d2f0dba6-db13-4ade-9203-3d5bf523e794" class=""><strong>Читать:</strong> первым, до любых других документов</p></div><div style="display:contents" dir="auto"><p id="a1fcc754-970c-41fc-aae7-8cfdf589ba6e" class=""><strong>Содержит:</strong> термины, зоны, типы клиентов, форматы игры, метрики</p></div><div style="display:contents" dir="auto"><hr id="bf9ed07c-843c-465c-9b86-f7b52a7f8d04"/></div><div style="display:contents" dir="auto"><h2 id="e585b994-1c3d-4ed5-8c55-71bf632da100" class="">📋 3.2 Регламент бронирования, оплаты и отмен</h2></div><div style="display:contents" dir="auto"><p id="1a2146b0-f7a1-406f-bd8d-b92d0e39aa02" class=""><a href="%F0%9F%93%8B%203%202%20%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F,%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%BE%D1%82%D0%BC%D0%B5%D0%BD%20320beaa86364818f97adceeeca879474.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="03938595-5dd6-474d-9aaf-7ceb24436c50" class=""><strong>Для кого:</strong> администраторы, менеджеры</p></div><div style="display:contents" dir="auto"><p id="b0ac8c72-fa40-4fcd-9527-834a7bb6dbe2" class=""><strong>Читать:</strong> вторым после методички</p></div><div style="display:contents" dir="auto"><p id="9276af19-c474-48a1-ad9b-a9e20a6240d9" class=""><strong>Содержит:</strong> каналы приёма броней, статусы, предоплата, политика отмен и переносов, неявки</p></div><div style="display:contents" dir="auto"><hr id="2c7ca0b2-f476-4905-99f2-2b400a9f386c"/></div><div style="display:contents" dir="auto"><h2 id="e3296129-6365-4753-ade0-94fd7446768d" class="">📜 3.3 Правила поведения на стадионе</h2></div><div style="display:contents" dir="auto"><p id="b2c62d0d-f913-4c62-a443-07c8202e1850" class=""><a href="%F0%9F%93%9C%203%203%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD%D0%B5%20320beaa863648140820cd2d3abc6bf7d.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="2b011017-b1fb-4df4-9d02-f30a4b426526" class=""><strong>Для кого:</strong> администраторы + размещается на объекте для клиентов</p></div><div style="display:contents" dir="auto"><p id="b7e0115a-14c2-48b3-bf2e-3954c2a76b86" class=""><strong>Содержит:</strong> правила для игроков, зрителей, детей и родителей, санкции</p></div><div style="display:contents" dir="auto"><hr id="157be7b7-1aaa-4360-a305-5b86069938fb"/></div><div style="display:contents" dir="auto"><h2 id="ec70edca-df2c-4562-89ef-86a2fd081490" class="">🏫 3.4 Регламент для лиг, футбольных школ и корпоративов</h2></div><div style="display:contents" dir="auto"><p id="a4df21e5-e59f-482e-983c-548928065139" class=""><a href="%F0%9F%8F%AB%203%204%20%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BB%D0%B8%D0%B3,%20%D1%84%D1%83%D1%82%D0%B1%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D1%88%D0%BA%D0%BE%D0%BB%20%D0%B8%20%D0%BA%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%20320beaa863648165a3b3d9f77b89cabc.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="ad2c750a-4185-44f7-8f02-64a93c0767b1" class=""><strong>Для кого:</strong> коммерческий блок, администраторы</p></div><div style="display:contents" dir="auto"><p id="cead3fee-4066-49f6-973f-8c64b5c1523a" class=""><strong>Содержит:</strong> условия работы с каждой категорией партнёров, политики отмен, брендирование</p></div><div style="display:contents" dir="auto"><hr id="7fbe51ba-a0d7-492c-9dad-b37d84e29079"/></div><div style="display:contents" dir="auto"><h2 id="bbc7d44b-0107-4012-9976-47ae3f98ce0c" class="">📷 3.5 Фото-, видео- и медиа-регламент</h2></div><div style="display:contents" dir="auto"><p id="c2a0ed1a-e4bc-4e99-9247-583719040ce5" class=""><a href="%F0%9F%93%B7%203%205%20%D0%A4%D0%BE%D1%82%D0%BE-,%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE-%20%D0%B8%20%D0%BC%D0%B5%D0%B4%D0%B8%D0%B0-%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20320beaa86364813a9a82f8d0141e6b17.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="0a60e26d-45df-40d8-8f9e-4b98d513495b" class=""><strong>Для кого:</strong> администраторы, маркетинг</p></div><div style="display:contents" dir="auto"><p id="47d7f152-095f-4432-8131-8e4462f0384c" class=""><strong>Содержит:</strong> кто и что может снимать, права стадиона на контент, трансляции</p></div><div style="display:contents" dir="auto"><hr id="22cd7e80-7f4b-4aa8-b13a-9558a39a9c36"/></div><div style="display:contents" dir="auto"><h2 id="ef3e08a1-2955-46dd-9f02-c30555540856" class="">🚑 3.6 Процедура при травме на объекте</h2></div><div style="display:contents" dir="auto"><p id="ee32405a-b948-40b8-8cf3-f58d6ef2c0cc" class=""><a href="%F0%9F%9A%91%203%206%20%D0%9F%D1%80%D0%BE%D1%86%D0%B5%D0%B4%D1%83%D1%80%D0%B0%20%D0%BF%D1%80%D0%B8%20%D1%82%D1%80%D0%B0%D0%B2%D0%BC%D0%B5%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B5%20320beaa8636481cb9449e1f89dd009ca.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="b53bcae2-4735-4f64-85ca-c89ae811b4a7" class=""><strong>Для кого:</strong> все сотрудники на объекте — ОБЯЗАТЕЛЬНО</p></div><div style="display:contents" dir="auto"><p id="864f67aa-a2a4-4820-882d-24de44c04498" class=""><strong>Содержит:</strong> алгоритм действий администратора, шаблон акта о травме, контакты экстренных служб</p></div><div style="display:contents" dir="auto"><blockquote id="822813ff-cc65-4a1b-b4bd-0026aa07a597" class="">⚠️ Знать наизусть. Проверяется при аттестации.</blockquote></div><div style="display:contents" dir="auto"><hr id="685cc12c-4481-40a0-bf99-69cbea722a88"/></div><div style="display:contents" dir="auto"><h2 id="62190bb2-230a-4e28-80df-bf9a10b8b6c8" class="">📢 3.7 Донесение правил до клиентов и команды</h2></div><div style="display:contents" dir="auto"><p id="1c9e34b5-39c4-4dd7-adf3-bcf8f1f828bd" class=""><a href="%F0%9F%93%A2%203%207%20%D0%94%D0%BE%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%20%D0%B4%D0%BE%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B%20320beaa86364810d9ca9d655c6d65896.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="5ad1a3da-1345-477d-9e15-adab1dd86842" class=""><strong>Для кого:</strong> администраторы, управляющий</p></div><div style="display:contents" dir="auto"><p id="56d19456-28ed-42a7-8235-688298f2eca5" class=""><strong>Содержит:</strong> шаблоны сообщений клиентам, памятки на объект, инструктаж персонала</p></div><div style="display:contents" dir="auto"><hr id="f629bb88-35fc-4bf4-843a-ea20ba2162d5"/></div><div style="display:contents" dir="auto"><h2 id="660addef-70a0-406c-874b-ddcc3b02d193" class="">✅ 3.8 Чеклист открытия и закрытия смены</h2></div><div style="display:contents" dir="auto"><p id="aad10998-7694-4cc8-8b64-f314b5b49810" class=""><a href="%E2%9C%85%203%208%20%D0%A7%D0%B5%D0%BA%D0%BB%D0%B8%D1%81%D1%82%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D1%8F%20%D0%B8%20%D0%B7%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D1%8F%20%D1%81%D0%BC%D0%B5%D0%BD%D1%8B%20320beaa86364817ea1a6ef007a589c68.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="ad62b083-4e55-4428-8e2d-74fa4aa3964a" class=""><strong>Для кого:</strong> администраторы</p></div><div style="display:contents" dir="auto"><p id="e30da6e3-e107-4fda-ac02-97a75a20d7bb" class=""><strong>Содержит:</strong> пошаговый чеклист утром и вечером</p></div><div style="display:contents" dir="auto"><hr id="35991722-93ea-4e21-bc9f-da62952f51ce"/></div><div style="display:contents" dir="auto"><h2 id="6850fc4b-63b3-4e48-a35f-ca75687abff8" class="">📓 3.9 Журнал смены и журнал инцидентов (объединены)</h2></div><div style="display:contents" dir="auto"><p id="0d21f311-d15d-4066-b7c0-3f8f613157c5" class=""><a href="%F0%9F%93%93%203%209%20%D0%96%D1%83%D1%80%D0%BD%D0%B0%D0%BB%20%D1%81%D0%BC%D0%B5%D0%BD%D1%8B%20%D0%B8%20%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%20%D0%B8%D0%BD%D1%86%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20(%D0%BE%D0%B1%D1%8A%D0%B5%D0%B4%D0%B8%D0%BD%D0%B5%D0%BD%D1%8B%20320beaa86364814ea4d2c41dbd08ad81.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="e7ad324a-1c44-4e68-b435-cbcb5d6c66d9" class=""><strong>Для кого:</strong> администраторы</p></div><div style="display:contents" dir="auto"><p id="267eba04-3f15-49e9-ba51-55e149f49aae" class=""><strong>Содержит:</strong> шаблоны записей — ежедневные и по инцидентам</p></div><div style="display:contents" dir="auto"><hr id="b676ff97-0aad-4bdd-8bbd-0ff2ed89edd7"/></div><div style="display:contents" dir="auto"><h2 id="0b4d605c-b2e9-4061-88a7-5916b127ada7" class="">❗ 2.1 Роли и ответственность — требуются уточнения</h2></div><div style="display:contents" dir="auto"><p id="788f612a-a46c-454e-823f-864a94a5980f" class=""><a href="%E2%9D%97%202%201%20%D0%A0%D0%BE%D0%BB%D0%B8%20%D0%B8%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%E2%80%94%20%D1%82%D1%80%D0%B5%D0%B1%D1%83%D1%8E%D1%82%D1%81%D1%8F%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%2032fbeaa863648142bb9aec3337bacafc.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="b6a9bc27-2275-4ffd-ae39-b73fb299ac1b" class=""><strong>Для кого:</strong> руководитель проекта, управляющий</p></div><div style="display:contents" dir="auto"><p id="21003df4-132a-42c2-9b2b-0ecae4a797f9" class=""><strong>Статус:</strong> ожидает заполнения — необходимы данные о составе команды</p></div><div style="display:contents" dir="auto"><p id="71247b4a-6ba8-49ca-ae6f-9e79f5bad23b" class=""><strong>Содержит:</strong> структура документа и перечень вопросов для уточнения</p></div><div style="display:contents" dir="auto"><hr id="baeaa5c8-4af9-4083-b3e8-8af9f04494e9"/></div><div style="display:contents" dir="auto"><h2 id="66c729e1-e479-4988-b0a6-c788fbb2a7ea" class="">🗓️ 2.4 Управление расписанием, опоздания и неявки</h2></div><div style="display:contents" dir="auto"><p id="1c86739d-9afa-4507-ab6d-36e7197d8740" class=""><a href="%F0%9F%97%93%EF%B8%8F%202%204%20%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC,%20%D0%BE%D0%BF%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B8%20%D0%BD%D0%B5%D1%8F%D0%B2%D0%BA%D0%B8%2032fbeaa8636481adba7edc2dd97c142c.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="4fd8011b-984c-49b8-828c-d40ddba8824c" class=""><strong>Для кого:</strong> администраторы, управляющий</p></div><div style="display:contents" dir="auto"><p id="aaedf2c1-be5d-44ad-9c9b-efb89ef819ed" class=""><strong>Содержит:</strong> сетка слотов, приоритеты бронирования, алгоритм при опоздании, процедура при неявке, шаблоны сообщений, процедура изменения расписания</p></div><div style="display:contents" dir="auto"><hr id="4d10f1e7-d14f-4d03-8cd6-32b2492b0c6d"/></div><div style="display:contents" dir="auto"><h2 id="1ad7b07f-bfc0-46c4-b0e1-58e1656d3d48" class="">❗ 2.5 Ключи, зоны доступа и ответственность — требуются уточнения</h2></div><div style="display:contents" dir="auto"><p id="3fd3f973-3b4a-4c37-a3de-68c11e2a9ef2" class=""><a href="%E2%9D%97%202%205%20%D0%9A%D0%BB%D1%8E%D1%87%D0%B8,%20%D0%B7%D0%BE%D0%BD%D1%8B%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%B0%20%D0%B8%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%E2%80%94%20%D1%82%D1%80%D0%B5%D0%B1%2032fbeaa8636481988aa3fa14823b765e.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="080f127e-ee81-4816-926c-320a2822f189" class=""><strong>Для кого:</strong> руководитель проекта, администраторы</p></div><div style="display:contents" dir="auto"><p id="e8efdd8a-be2f-44e1-a20e-966baa605efe" class=""><strong>Статус:</strong> ожидает заполнения — необходима физическая схема объекта</p></div><div style="display:contents" dir="auto"><p id="f93118c6-57ea-465b-b5ed-07a1309a6535" class=""><strong>Содержит:</strong> структура документа и перечень вопросов для уточнения</p></div><div style="display:contents" dir="auto"><hr id="19045f3c-177a-4065-9dda-da384c908c05"/></div><div style="display:contents" dir="auto"><h2 id="69d310ea-5415-408d-8972-6a65b10ffb5a" class="">🤝 2.6 Работа с клиентами на объекте</h2></div><div style="display:contents" dir="auto"><p id="215aa151-7da9-47b4-bcf8-707b3dc4c38a" class=""><a href="%F0%9F%A4%9D%202%206%20%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D1%81%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%D0%B8%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B5%2032fbeaa86364811bbc78d3ee525cc88b.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="c5733c4c-598f-4b64-a8f3-b64e7a199053" class=""><strong>Для кого:</strong> администраторы</p></div><div style="display:contents" dir="auto"><p id="ed21f2cf-4f25-4a4a-ba8f-f7a0c0616b10" class=""><strong>Содержит:</strong> стандарт встречи команды, проверка бронирования при заезде, алгоритм в спорных ситуациях, проводы клиентов, типичные ситуации и решения</p></div><div style="display:contents" dir="auto"><hr id="bdd3f2bd-358b-4f62-a948-c807953ddcbc"/></div><div style="display:contents" dir="auto"><h2 id="ec40c44d-1f34-4bd0-9194-ddc18d953fa2" class="">⚡ 2.7 Травмы, конфликты и инциденты</h2></div><div style="display:contents" dir="auto"><p id="486412a5-fa96-4d7e-a477-bfce4eb3a647" class=""><a href="%E2%9A%A1%202%207%20%D0%A2%D1%80%D0%B0%D0%B2%D0%BC%D1%8B,%20%D0%BA%D0%BE%D0%BD%D1%84%D0%BB%D0%B8%D0%BA%D1%82%D1%8B%20%D0%B8%20%D0%B8%D0%BD%D1%86%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D1%8B%2032fbeaa8636481fa9233d92d056fd636.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="f8a3de6f-d608-4f11-8432-b308b40e4997" class=""><strong>Для кого:</strong> все сотрудники на объекте — ОБЯЗАТЕЛЬНО</p></div><div style="display:contents" dir="auto"><p id="c398a84d-b517-45e8-a6a0-d15d878b800d" class=""><strong>Содержит:</strong> алгоритм при травме, деэскалация конфликта между клиентами, конфликт клиента с персоналом, прочие инциденты, критерии эскалации, форма фиксации</p></div><div style="display:contents" dir="auto"><blockquote id="0c44f9f7-3dcc-4e79-b116-3dabf715e49a" class="">⚠️ Связан с документами <strong>3.6</strong> (процедура при травме) и <strong>3.9</strong> (журнал инцидентов)</blockquote></div><div style="display:contents" dir="auto"><hr id="93642742-867f-4a3b-9f06-c48c21a938d7"/></div><div style="display:contents" dir="auto"><h2 id="ec596f7c-235d-460d-a9ba-718986d21c76" class="">🧹 2.8 Клининг и порядок</h2></div><div style="display:contents" dir="auto"><p id="cff11fe1-6dd0-45a6-8dac-05726c6698b8" class=""><a href="%F0%9F%A7%B9%202%208%20%D0%9A%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA%2032fbeaa86364817199f2f00213360efc.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="556b130a-84c5-46f5-a7ba-f161f78f09d5" class=""><strong>Для кого:</strong> администраторы</p></div><div style="display:contents" dir="auto"><p id="862690bd-0796-4aae-83a2-e083ac9c7d88" class=""><strong>Содержит:</strong> зоны и стандарты чистоты, график уборки (ежедневно / еженедельно / ежемесячно), чек-лист между слотами, расходные материалы, контроль качества</p></div><div style="display:contents" dir="auto"><hr id="dcc70d8d-e216-47a4-ae9c-0c50e5c711ad"/></div><div style="display:contents" dir="auto"><h2 id="93a0317f-9dd0-4f18-b028-d583f078fc56" class="">📈 2.9 Контроль качества и улучшения</h2></div><div style="display:contents" dir="auto"><p id="e35e9ef1-1e49-4a0a-b5cf-3a97835fe64a" class=""><a href="%F0%9F%93%88%202%209%20%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C%20%D0%BA%D0%B0%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0%20%D0%B8%20%D1%83%D0%BB%D1%83%D1%87%D1%88%D0%B5%D0%BD%D0%B8%D1%8F%2032fbeaa8636481848888cccbec420d55.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="84be5546-788f-4c64-baa8-414f2199493d" class=""><strong>Для кого:</strong> управляющий, администраторы</p></div><div style="display:contents" dir="auto"><p id="749c76bf-9e90-4ad3-ae96-8ec41fabbae1" class=""><strong>Содержит:</strong> каналы обратной связи, журнал улучшений (шаблон), еженедельный операционный разбор, метрики качества, порядок внедрения изменений</p></div><div style="display:contents" dir="auto"><hr id="978d7f96-b298-4cf3-be34-4f5d06d728a1"/></div><div style="display:contents" dir="auto"><h2 id="cfeb006f-a5fa-488c-8280-7d00d018d3ac" class="">🗓️ 2.2 Сценарии работы стадиона</h2></div><div style="display:contents" dir="auto"><p id="2ad9b069-7002-418e-932c-2e9d2aed89d2" class=""><a href="%F0%9F%97%93%EF%B8%8F%202%202%20%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD%D0%B0%20321beaa8636481539e2fe3b4529d568f.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="c89e8f09-eff4-4fb0-89a0-7232f06bda13" class=""><strong>Для кого:</strong> администраторы, операционная команда</p></div><div style="display:contents" dir="auto"><p id="22d621bc-8ca2-4b00-a385-63f4593e186c" class=""><strong>Читать:</strong> при подготовке к любому типу дня</p></div><div style="display:contents" dir="auto"><p id="dd490341-e445-45ce-b404-15b33eb6002b" class=""><strong>Содержит:</strong> 7 сценариев — будний, выходной, турнирный, корпоратив, детские группы, технический день, экстренное закрытие</p></div><div style="display:contents" dir="auto"><hr id="c76473eb-e80d-4cb6-9d40-ab17053411f5"/></div><div style="display:contents" dir="auto"><h2 id="7bec7b59-8926-45cc-9b13-f57830623ca1" class="">🔑 2.3 Открытие и закрытие стадиона</h2></div><div style="display:contents" dir="auto"><p id="205d3411-0ad8-4364-9a23-c39fb6228fb9" class=""><a href="%F0%9F%94%91%202%203%20%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5%20%D0%B8%20%D0%B7%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5%20%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD%D0%B0%20321beaa86364810794f8e069107d77fb.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="c9e11e00-2359-43e5-84a8-fb29b5a50c14" class=""><strong>Для кого:</strong> администраторы</p></div><div style="display:contents" dir="auto"><p id="ff5fb850-90b7-4b3a-acf9-dc416326ca7f" class=""><strong>Читать:</strong> каждую смену</p></div><div style="display:contents" dir="auto"><p id="158d5372-bd6c-4638-b657-5781120436aa" class=""><strong>Содержит:</strong> чек-лист открытия, чек-лист закрытия, таблица проверки оборудования, передача смены, нестандартные ситуации</p></div><div style="display:contents" dir="auto"><hr id="06bfa065-1b53-4679-a651-7a4f15f335b9"/></div><div style="display:contents" dir="auto"><h2 id="11564dee-5c0a-42be-b063-58fc66ae43c3" class="">⚖️ 4.1 Договоры с клиентами — требует уточнения у юриста</h2></div><div style="display:contents" dir="auto"><p id="df5dc8ed-5881-460f-9166-2b74f9126393" class=""><a href="%E2%9A%96%EF%B8%8F%204%201%20%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D1%8B%20%D1%81%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%D0%B8%20(%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0%20%D0%B8%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8)%20%E2%80%94%20%D1%82%D1%80%2032fbeaa86364813d8c90cb79a10cae07.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="a7be2cbf-9e73-418b-9ba1-dcfa0da8e711" class=""><strong>Для кого:</strong> управляющий, юрист</p></div><div style="display:contents" dir="auto"><p id="7a99cb08-0669-4b1c-bdbb-54cfdde7741a" class=""><strong>Содержит:</strong> шаблоны договоров разовой аренды, регулярной аренды, турнира, корпоратива, упрощённая форма для физлиц</p></div><div style="display:contents" dir="auto"><hr id="ec98a839-ed89-43f6-b80d-0e5bcdc87eb4"/></div><div style="display:contents" dir="auto"><h2 id="d0b54cd1-f8c4-45f1-8010-4b6034acc7d6" class="">📄 4.2 Публичная оферта и онлайн-оплата — требует уточнения у юриста</h2></div><div style="display:contents" dir="auto"><p id="cd989be5-234a-4a7e-9580-4c4a46521d29" class=""><a href="%F0%9F%93%84%204%202%20%D0%9F%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BE%D1%84%D0%B5%D1%80%D1%82%D0%B0%20%D0%B8%20%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B0%20%E2%80%94%20%D1%82%D1%80%D0%B5%D0%B1%D1%83%D0%B5%D1%82%20%D1%83%2032fbeaa863648165919af30f0ee50927.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="93faa844-e5a9-4481-8377-1ad526368ebd" class=""><strong>Для кого:</strong> управляющий, юрист, бухгалтерия</p></div><div style="display:contents" dir="auto"><p id="374d0713-4594-4c26-8ab0-b665169a6fff" class=""><strong>Содержит:</strong> шаблон публичной оферты, порядок возврата, срок действия</p></div><div style="display:contents" dir="auto"><hr id="517303a7-1556-4a8e-af0b-8c855617f827"/></div><div style="display:contents" dir="auto"><h2 id="d387e310-5885-4184-99f1-725cb024c236" class="">🛡️ 4.3 Риски, ответственность и безопасность — требует уточнения у юриста</h2></div><div style="display:contents" dir="auto"><p id="7846e103-2c69-4ac5-8da5-2fc4503f38c3" class=""><a href="%F0%9F%9B%A1%EF%B8%8F%204%203%20%D0%A0%D0%B8%D1%81%D0%BA%D0%B8,%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%E2%80%94%20%D1%82%D1%80%D0%B5%2032fbeaa8636481d68f03e18e550f68b7.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="74ce457b-01f2-42cc-a7b3-ed5d1619a175" class=""><strong>Для кого:</strong> все — ОБЯЗАТЕЛЬНО</p></div><div style="display:contents" dir="auto"><p id="42a88f21-fcc9-4713-b831-37b02db35dee" class=""><strong>Содержит:</strong> отказ от претензий (waiver), распределение ответственности, шаблон акта о травме, шаблон акта об инциденте</p></div><div style="display:contents" dir="auto"><hr id="a53f7334-1d2d-4b5c-8040-6d802775b4c9"/></div><div style="display:contents" dir="auto"><h2 id="07ba6d45-1134-462b-902f-e42906598de2" class="">📸 4.4 Фото, видео и медиа-права — требует уточнения у юриста</h2></div><div style="display:contents" dir="auto"><p id="c7347a73-4f65-443a-bb18-fa38c37710db" class=""><a href="%F0%9F%93%B8%204%204%20%D0%A4%D0%BE%D1%82%D0%BE,%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%20%D0%B8%20%D0%BC%D0%B5%D0%B4%D0%B8%D0%B0-%D0%BF%D1%80%D0%B0%D0%B2%D0%B0%20%E2%80%94%20%D1%82%D1%80%D0%B5%D0%B1%D1%83%D0%B5%D1%82%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B5%D0%BD%D0%B8%2032fbeaa86364819891cffe29fe651075.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="97811506-fcd4-4f14-a7ed-9002a1b00e01" class=""><strong>Для кого:</strong> администраторы, маркетинг, юрист</p></div><div style="display:contents" dir="auto"><p id="927d53b1-de97-4245-b188-953490eaad36" class=""><strong>Содержит:</strong> согласие на фото/видео, согласие для несовершеннолетних, правила использования контента, условия трансляций</p></div><div style="display:contents" dir="auto"><hr id="f62ff40f-69ae-4f8d-93e4-854427841249"/></div><div style="display:contents" dir="auto"><h2 id="85931454-4127-4fee-8ebb-0ce2d1ec6f8a" class="">🔒 4.5 Персональные данные и конфиденциальность — требует уточнения у юриста</h2></div><div style="display:contents" dir="auto"><p id="665b072f-0bea-40e3-9ff6-9048f447a589" class=""><a href="%F0%9F%94%92%204%205%20%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B8%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B4%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%E2%80%94%20%D1%82%2032fbeaa86364812292a6d545b133c0d1.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="89d18b3a-d153-4c77-a22f-9c2eed282a0a" class=""><strong>Для кого:</strong> управляющий, юрист, весь персонал</p></div><div style="display:contents" dir="auto"><p id="a33400de-3c84-4bef-97a5-adaed65fbe94" class=""><strong>Содержит:</strong> политика 152-ФЗ, шаблон согласия, регламент хранения, инструктаж персонала</p></div><div style="display:contents" dir="auto"><hr id="b6409787-b08f-4c92-8646-a310d346a9ee"/></div><div style="display:contents" dir="auto"><h2 id="039fd8a0-e935-4f3a-a43b-fec5305a6007" class="">🤝 4.6 Договоры с партнёрами и арендаторами — требует уточнения у юриста</h2></div><div style="display:contents" dir="auto"><p id="4fb41abc-bdcd-47ce-965c-060044d00707" class=""><a href="%F0%9F%A4%9D%204%206%20%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D1%8B%20%D1%81%20%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%D0%B0%D0%BC%D0%B8%20%D0%B8%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0%D1%82%D0%BE%D1%80%D0%B0%D0%BC%D0%B8%20%E2%80%94%20%D1%82%D1%80%D0%B5%D0%B1%D1%83%2032fbeaa86364819b8451c46d588d4300.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="fb059a59-4381-4ee1-a9a0-1e45d4cec94c" class=""><strong>Для кого:</strong> коммерческий блок, юрист</p></div><div style="display:contents" dir="auto"><p id="d26fbc12-72eb-4643-8814-f0e137a2be34" class=""><strong>Содержит:</strong> партнёрский договор, договор аренды коммерческих зон (90 м²), договор аренды кафе, условия брендирования</p></div><div style="display:contents" dir="auto"><hr id="f6ea311f-a9b7-4bc4-a3f0-0645a2faeaf4"/></div><div style="display:contents" dir="auto"><h2 id="bd4e2b83-4f4a-417f-b775-ec89fa10d7fb" class="">✅❗ 4.7 Персонал и подрядчики — реализовано</h2></div><div style="display:contents" dir="auto"><p id="cf997e0a-5ce9-4acf-81ed-942cf1d55c99" class=""><a href="%E2%9C%85%E2%9D%97%204%207%20%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%20%D0%B8%20%D0%BF%D0%BE%D0%B4%D1%80%D1%8F%D0%B4%D1%87%D0%B8%D0%BA%D0%B8%20%E2%80%94%20%D1%80%D0%B5%D0%B0%D0%BB%D0%B8%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%BE%2032fbeaa8636481a191a8d3250a4f2efe.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="22d18ab6-2446-4c7f-a087-29a128045929" class=""><strong>Для кого:</strong> управляющий, бухгалтерия</p></div><div style="display:contents" dir="auto"><p id="81e620c6-23b7-4989-98c6-0d7571cde490" class=""><strong>Содержит:</strong> договоры с персоналом и подрядчиками — уже реализованы</p></div><div style="display:contents" dir="auto"><hr id="a1520b06-50cd-4d15-a311-194434764f6f"/></div><div style="display:contents" dir="auto"><h2 id="77641cad-3351-4495-8d63-de09f7737d0c" class="">🛡️ 4.8 Страхование — требует уточнения у юриста</h2></div><div style="display:contents" dir="auto"><p id="ee5e17fb-d433-48b8-8f4f-234d0cb29add" class=""><a href="%F0%9F%9B%A1%EF%B8%8F%204%208%20%D0%A1%D1%82%D1%80%D0%B0%D1%85%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%E2%80%94%20%D1%82%D1%80%D0%B5%D0%B1%D1%83%D0%B5%D1%82%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%83%20%D1%8E%D1%80%D0%B8%D1%81%D1%82%D0%B0%2032fbeaa8636481ff8ef0df67ed1a4080.html">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="c5ef15c7-9e55-4a44-95d2-d251be4cedfa" class=""><strong>Для кого:</strong> руководство, юрист</p></div><div style="display:contents" dir="auto"><p id="331eb19c-e3bc-4e39-b802-168520cea416" class=""><strong>Содержит:</strong> перечень страховых рисков, рекомендуемые виды страхования, порядок оформления, действия при страховом случае</p></div><div style="display:contents" dir="auto"><hr id="f87e927a-39fc-43b9-b0fe-39c62be32acf"/></div><div style="display:contents" dir="auto"><h1 id="d374d5f0-de1e-4430-ad6a-b9430ee57cd0" class="">БЫСТРЫЙ ПОИСК ПО СИТУАЦИИ</h1></div><div style="display:contents" dir="ltr"><table id="f07c9681-87cd-4b3e-9cfa-6ab6099462fc" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="dc65a0d3-f572-42c4-86ce-cd588a29d387"><th id="EpoK" class="simple-table-header-color simple-table-header">Ситуация</th><th id="OoDG" class="simple-table-header-color simple-table-header">Куда смотреть</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="3ab4e974-876e-40c6-aa97-5af556b00b0d"><td id="EpoK" class="">Клиент хочет отменить бронь</td><td id="OoDG" class="">3.2 Регламент бронирования → Часть 3</td></tr></div><div style="display:contents" dir="ltr"><tr id="6ec2cb8a-5a8f-4283-b1e8-eb5ba857ac7e"><td id="EpoK" class="">Кто-то нарушает правила на поле</td><td id="OoDG" class="">3.3 Правила поведения → Часть 5</td></tr></div><div style="display:contents" dir="ltr"><tr id="f4ef6aeb-5011-48dc-8bdd-de7a14f22cbf"><td id="EpoK" class="">Травма на объекте</td><td id="OoDG" class="">3.6 Процедура при травме</td></tr></div><div style="display:contents" dir="ltr"><tr id="c64b374b-6f5b-4d8c-8109-07557fbd3114"><td id="EpoK" class="">Начинаю смену / заканчиваю</td><td id="OoDG" class="">3.8 Чеклист смены</td></tr></div><div style="display:contents" dir="ltr"><tr id="ce4e47d6-c0ac-4827-b6a6-7caf9fc67c28"><td id="EpoK" class="">Нестандартная ситуация / инцидент</td><td id="OoDG" class="">3.9 Журнал инцидентов → Эскалация</td></tr></div><div style="display:contents" dir="ltr"><tr id="1dd0ade4-3fa2-43f3-8df9-ffba2b2053d9"><td id="EpoK" class="">Корпоративный клиент хочет забронировать</td><td id="OoDG" class="">3.4 Регламент для корпоративов → Часть 3</td></tr></div><div style="display:contents" dir="ltr"><tr id="91fa720c-8018-4349-892f-988b07767dbc"><td id="EpoK" class="">Кто-то хочет снимать на объекте</td><td id="OoDG" class="">3.5 Медиа-регламент</td></tr></div><div style="display:contents" dir="ltr"><tr id="33de1358-e1ea-4e06-b382-a66d42dc1b7b"><td id="EpoK" class="">Забыл термин или понятие</td><td id="OoDG" class="">3.1 Методичка</td></tr></div><div style="display:contents" dir="ltr"><tr id="c25d566f-deb1-4c82-ac6e-7016ce21e6ae"><td id="EpoK" class="">Сегодня выходной / турнирный / корпоратив</td><td id="OoDG" class="">2.2 Сценарии работы → нужный раздел</td></tr></div><div style="display:contents" dir="ltr"><tr id="6567c26b-a93e-4a32-98f7-4ab43cc09331"><td id="EpoK" class="">Открываю / закрываю стадион</td><td id="OoDG" class="">2.3 Открытие и закрытие → Часть 1 или 2</td></tr></div><div style="display:contents" dir="ltr"><tr id="b05ec7af-764c-43b4-bda2-9e41704eba88"><td id="EpoK" class="">Нужно проверить оборудование</td><td id="OoDG" class="">2.3 Открытие и закрытие → Часть 3 или 4</td></tr></div><div style="display:contents" dir="ltr"><tr id="0da566dd-0cfe-4f7d-97d5-cc00bbf95241"><td id="EpoK" class="">Экстренное закрытие / ЧС</td><td id="OoDG" class="">2.2 Сценарии работы → Сценарий 7</td></tr></div><div style="display:contents" dir="ltr"><tr id="e0861e9d-a421-4ebe-ae15-4f9f3b6aba07"><td id="EpoK" class="">Донести правила новому клиенту / сотруднику</td><td id="OoDG" class="">3.7 Донесение правил</td></tr></div><div style="display:contents" dir="ltr"><tr id="205adc54-7aa4-486a-8353-30fee1be2ba9"><td id="EpoK" class="">Клиент пришёл, проверяю бронь</td><td id="OoDG" class="">2.6 Работа с клиентами → Часть 2</td></tr></div><div style="display:contents" dir="ltr"><tr id="94d0629d-2451-471b-8087-5cac80222104"><td id="EpoK" class="">Клиент недоволен, требует скидку</td><td id="OoDG" class="">2.6 Работа с клиентами → Часть 3</td></tr></div><div style="display:contents" dir="ltr"><tr id="d59b4973-096b-4723-bcb6-1361af3f6e1f"><td id="EpoK" class="">Клиент опоздал / не пришёл</td><td id="OoDG" class="">2.4 Управление расписанием → Опоздания / Неявки</td></tr></div><div style="display:contents" dir="ltr"><tr id="3ff7dfbd-5f99-4361-ab70-6931f9d3aca7"><td id="EpoK" class="">Конфликт между командами</td><td id="OoDG" class="">2.7 Травмы, конфликты → Часть 2</td></tr></div><div style="display:contents" dir="ltr"><tr id="56a08f04-0dfc-4371-aec7-c0aa739ed8b0"><td id="EpoK" class="">Жалоба на чистоту</td><td id="OoDG" class="">2.9 Контроль качества → Журнал улучшений</td></tr></div><div style="display:contents" dir="ltr"><tr id="f022857b-d6a3-4d13-a831-8b370989efe8"><td id="EpoK" class="">Идея по улучшению стадиона</td><td id="OoDG" class="">2.9 Контроль качества → Журнал улучшений</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="69077b3f-7bc5-40de-b29f-8ec53032d790"/></div><div style="display:contents" dir="auto"><blockquote id="ccc3a255-ee0e-4714-b3e7-6a004a806eb6" class="">📌 Все документы хранятся в Notion. При изменении любого регламента — управляющий уведомляет команду в рабочем чате. Дата последнего обновления указана в шапке каждого документа.</blockquote></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

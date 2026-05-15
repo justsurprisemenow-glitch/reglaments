@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>🤝 2.6 Работа с клиентами на объекте</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="32fbeaa8-6364-811b-bc78-d3ee525cc88b" class="page sans"><header><h1 class="page-title" dir="auto">🤝 2.6 Работа с клиентами на объекте</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="cf3e8043-e229-40c8-a859-f76c1b866a10" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="3280abd5-86c2-47ef-95a9-7f7ca416c661" class="">💡 Этот документ описывает стандарты встречи команд, проверку бронирования при заезде и порядок действий в спорных ситуациях.</blockquote></div><div style="display:contents" dir="auto"><p id="a066dda0-e577-4e68-b678-361750d4de7f" class=""><strong>Версия:</strong> 1.0 | <strong>Статус:</strong> Действующий | <strong>Ответственный:</strong> Администратор стадиона</p></div><div style="display:contents" dir="auto"><hr id="6c2cca13-5602-4cc7-a322-4f74b578802f"/></div><div style="display:contents" dir="auto"><h2 id="6ddcce37-02cb-4291-b01f-98171f1701cc" class="">ОГЛАВЛЕНИЕ</h2></div><div style="display:contents" dir="auto"><ol type="1" id="c3e7f053-1665-4478-9e09-55b251781176" class="numbered-list" start="1"><li>Стандарт встречи команды</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8b884bc0-b88a-4c62-af9e-4d55f353801c" class="numbered-list" start="2"><li>Проверка бронирования при заезде</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="e01503b5-2440-420d-bed9-13f6705aea72" class="numbered-list" start="3"><li>Алгоритм действий в спорных ситуациях</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7d4e3edf-6150-4cb0-9ac4-e5c1e3efbddf" class="numbered-list" start="4"><li>Проводы клиентов</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9966a758-fa3d-4148-a0d2-8005aece83a4" class="numbered-list" start="5"><li>Типичные ситуации и решения</li></ol></div><div style="display:contents" dir="auto"><hr id="04640c29-762c-471c-9259-861f8d95b7e3"/></div><div style="display:contents" dir="auto"><h1 id="32be2780-ecf5-4693-a3cd-7beaaea09826" class="">ЧАСТЬ 1. СТАНДАРТ ВСТРЕЧИ КОМАНДЫ</h1></div><div style="display:contents" dir="auto"><h2 id="483ab96c-b455-440b-b5b8-e786331e0454" class="">Подготовка до прихода клиента</h2></div><div style="display:contents" dir="auto"><ul id="ad4d5d2b-fc7b-42c7-b440-cf66d8525a3f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">За 10 минут до начала слота убедиться, что поле свободно и готово</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="638601e7-ccf2-4663-bad7-45d19e6130ab" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что предыдущая команда покинула поле и раздевалки</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="c811f3dc-0b88-4071-88ee-2637d04c2c39" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Открыть нужную раздевалку</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="75a0a497-1d50-4760-967a-14d56157f2c6" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить освещение поля (при необходимости включить)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="925d8f10-1b84-4dcc-82f8-d29d064e4bac" class="">При прибытии команды</h2></div><div style="display:contents" dir="auto"><ul id="f89e1e29-6ecc-4ef8-b4f7-40359587529b" class="bulleted-list"><li style="list-style-type:disc">Встретить у входа или на рабочем месте администратора</li></ul></div><div style="display:contents" dir="auto"><ul id="22c23238-ed63-4e9b-a154-4a77aae374f4" class="bulleted-list"><li style="list-style-type:disc">Поздороваться, уточнить название команды / имя бронировавшего</li></ul></div><div style="display:contents" dir="auto"><ul id="0b5d1306-a856-460c-949c-210175117928" class="bulleted-list"><li style="list-style-type:disc">Проверить бронирование (см. Часть 2)</li></ul></div><div style="display:contents" dir="auto"><ul id="e351a942-722a-4f92-b736-33b47f64f494" class="bulleted-list"><li style="list-style-type:disc"><strong>Новым клиентам</strong> — кратко рассказать правила (2–3 минуты):<div style="display:contents" dir="auto"><ul id="22e2cdf2-fc48-4c3e-b21a-7980c89f53d8" class="bulleted-list"><li style="list-style-type:circle">Нет обуви с шипами / стёклами на поле</li></ul></div><div style="display:contents" dir="auto"><ul id="c79913f3-6ccd-44c1-b28e-71926892acc0" class="bulleted-list"><li style="list-style-type:circle">Еда и напитки — не на поле</li></ul></div><div style="display:contents" dir="auto"><ul id="3ef93f4c-fab1-488d-b0af-7aa52ebd0edf" class="bulleted-list"><li style="list-style-type:circle">При травме — сразу сообщить администратору</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="eb009422-daf6-490f-946c-569afb5f80b0" class="bulleted-list"><li style="list-style-type:disc"><strong>Постоянным клиентам</strong> — достаточно приветствия и кивка</li></ul></div><div style="display:contents" dir="auto"><ul id="77c258d2-d186-4fda-92fa-6955b18501eb" class="bulleted-list"><li style="list-style-type:disc">Открыть раздевалку, показать, где что находится (первый визит)</li></ul></div><div style="display:contents" dir="auto"><ul id="199691e5-ffd3-4aae-80bf-5cacdb99aa58" class="bulleted-list"><li style="list-style-type:disc">Сообщить время окончания слота</li></ul></div><div style="display:contents" dir="auto"><blockquote id="f9147c2d-fde2-46e6-aa07-7b44a8d57a68" class="">Тон общения — дружелюбный, но профессиональный. Администратор не уходит с объекта пока команда на поле.</blockquote></div><div style="display:contents" dir="auto"><hr id="3d4811af-f821-4801-b308-063ec9854db9"/></div><div style="display:contents" dir="auto"><h1 id="bf2aa8a9-17b9-42b1-8000-357598576bbe" class="">ЧАСТЬ 2. ПРОВЕРКА БРОНИРОВАНИЯ ПРИ ЗАЕЗДЕ</h1></div><div style="display:contents" dir="auto"><h2 id="ea2bbf5a-709e-4900-9129-fb2d016e94d4" class="">Алгоритм проверки</h2></div><div style="display:contents" dir="auto"><ol type="1" id="3b78c935-6fef-4138-9671-aa25f6d3f4ac" class="numbered-list" start="1"><li>Открыть систему бронирования</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7e01a79f-9dd5-419d-9c2e-83933be8dc88" class="numbered-list" start="2"><li>Найти запись по имени / команде / времени</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3a3ea2d3-4b6a-42d5-b753-b79e5f9eff4c" class="numbered-list" start="3"><li>Проверить статус оплаты:</li></ol></div><div style="display:contents" dir="ltr"><table id="a51941f9-c61b-4009-9481-f107a70dfbf5" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="131d0f65-56ed-4c2d-876e-bf685c1852c1"><th id="Nu?;" class="simple-table-header-color simple-table-header">Статус</th><th id="mMa[" class="simple-table-header-color simple-table-header">Действие</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="dd80566c-ce5b-4f45-b42c-f93683bffa5f"><td id="Nu?;" class="">Оплачено полностью</td><td id="mMa[" class="">Пропустить, зафиксировать время прибытия</td></tr></div><div style="display:contents" dir="ltr"><tr id="b5295d35-bbbd-4353-a795-606005b05f0d"><td id="Nu?;" class="">Внесена предоплата</td><td id="mMa[" class="">Принять доплату, оформить</td></tr></div><div style="display:contents" dir="ltr"><tr id="a7695cb3-02a4-4e31-aeae-3485cf8fae3d"><td id="Nu?;" class="">Не оплачено</td><td id="mMa[" class="">Принять полную оплату до начала игры</td></tr></div><div style="display:contents" dir="ltr"><tr id="8ba20bf7-02d9-4eec-9292-06fc14f434ac"><td id="Nu?;" class="">Бронь не найдена</td><td id="mMa[" class="">См. Часть 3 — спорные ситуации</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><ol type="1" id="a0791820-e9ca-48b6-a133-63d81d857b63" class="numbered-list" start="1"><li>Зафиксировать факт прибытия в журнале смены</li></ol></div><div style="display:contents" dir="auto"><blockquote id="15325d4a-007d-4fa1-842b-b467e6620af3" class="">Не запускать команду на поле до подтверждения оплаты или решения по спорной ситуации.</blockquote></div><div style="display:contents" dir="auto"><hr id="5df3fb49-f61b-47ad-b878-415ef8da7168"/></div><div style="display:contents" dir="auto"><h1 id="8f2345fe-c626-4bf6-8257-206c32c1da6a" class="">ЧАСТЬ 3. АЛГОРИТМ ДЕЙСТВИЙ В СПОРНЫХ СИТУАЦИЯХ</h1></div><div style="display:contents" dir="auto"><h2 id="e44bc659-b964-403d-a31e-dfac55935a9a" class="">Бронь не найдена в системе</h2></div><div style="display:contents" dir="auto"><ol type="1" id="4161a0bb-019e-4384-bdcc-404b27d7571d" class="numbered-list" start="1"><li>Попросить клиента показать подтверждение (скриншот, сообщение)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="b3f07882-0279-415f-8f9a-e083dbadee64" class="numbered-list" start="2"><li>Проверить систему повторно (по телефону, имени, дате)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="437e43df-d369-4699-a0bf-9d4c6e878317" class="numbered-list" start="3"><li>Если подтверждение есть — пропустить и зафиксировать как «ручное подтверждение», сообщить управляющему</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="07b985ca-6241-47f8-bd2e-901aa395eada" class="numbered-list" start="4"><li>Если подтверждения нет — мягко объяснить ситуацию, предложить оплатить на месте при наличии слота</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1a90317e-fbfc-4f22-9f1d-f0687c3d9a24" class="numbered-list" start="5"><li>Зафиксировать в журнале инцидентов</li></ol></div><div style="display:contents" dir="auto"><h2 id="3a4bb39b-2367-4010-b4e7-c9b6c3298c83" class="">Двойное бронирование (два клиента на один слот)</h2></div><div style="display:contents" dir="auto"><ol type="1" id="ded7b246-aae9-4711-bbb6-0ba9d1066ca1" class="numbered-list" start="1"><li>Сохранять спокойствие, не принимать сторону</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8d9fcb52-2a74-4275-bd4a-4110508c1f90" class="numbered-list" start="2"><li>Проверить оба подтверждения</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="ecc08bf3-1684-498e-83c2-699d50d3197b" class="numbered-list" start="3"><li>Приоритет — тому, кто оплатил раньше или имеет более высокий приоритет (см. 2.4)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="95cca4ec-eb9a-4d5e-a37b-1d346cc69e9f" class="numbered-list" start="4"><li>Второму клиенту — предложить ближайший свободный слот или полный возврат</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3b426075-3c1d-4fb2-b832-afffeb7cbff6" class="numbered-list" start="5"><li>Сразу уведомить управляющего</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="0ac83908-4d6e-4b84-a73c-181ba1dd7707" class="numbered-list" start="6"><li>Зафиксировать в журнале инцидентов</li></ol></div><div style="display:contents" dir="auto"><h2 id="8348e40d-1891-4d1f-9c63-fccf8c932121" class="">Клиент требует скидку или особые условия</h2></div><div style="display:contents" dir="auto"><ol type="1" id="eca39e81-19a3-4c5b-8d55-472fc09f24ac" class="numbered-list" start="1"><li>Выслушать спокойно</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="228c8ff5-81b3-4e56-9186-d6ec687de1ae" class="numbered-list" start="2"><li>Объяснить: «Скидки и специальные условия согласовываются заранее с управляющим, я не могу изменить условия на месте»</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="bbf1939e-164c-495f-87ac-9daab0414839" class="numbered-list" start="3"><li>Предложить оставить контакт — управляющий свяжется</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="d42fbe80-620d-4cfe-a648-612ea1298de9" class="numbered-list" start="4"><li>Не принимать самостоятельных решений по скидкам</li></ol></div><div style="display:contents" dir="auto"><h2 id="eee5fafa-e65e-4f9b-8bf8-1a3c10b49f6c" class="">Клиент недоволен качеством поля / условиями</h2></div><div style="display:contents" dir="auto"><ol type="1" id="41360382-a555-45dd-b4b2-cf7bd7109a87" class="numbered-list" start="1"><li>Выслушать без споров</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="07caf341-f93b-4e3a-93d8-194497505b8d" class="numbered-list" start="2"><li>Зафиксировать замечание</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="213c9afa-6625-49eb-acff-2c1d5f8f9fbf" class="numbered-list" start="3"><li>Если проблема критична (безопасность) — предложить перенос или возврат, уведомить управляющего</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3a3adc56-075f-46f5-9824-0594dd21d1af" class="numbered-list" start="4"><li>Если замечание обоснованное — поблагодарить, пообещать передать управляющему</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="6b5f2ff5-1198-4b6c-8709-03536627c5ad" class="numbered-list" start="5"><li>Зафиксировать в журнале улучшений (2.9)</li></ol></div><div style="display:contents" dir="auto"><hr id="e1593683-1250-4e9e-ab0e-31089af96b5b"/></div><div style="display:contents" dir="auto"><h1 id="bff8af34-7b76-4ae5-a94d-81fccf0651e5" class="">ЧАСТЬ 4. ПРОВОДЫ КЛИЕНТОВ</h1></div><div style="display:contents" dir="auto"><h2 id="96ad423e-03a1-4575-805b-21ebd960f687" class="">За 5 минут до конца слота</h2></div><div style="display:contents" dir="auto"><ul id="56b6fe44-dc5e-4682-b7f3-dd5c52a75a2e" class="bulleted-list"><li style="list-style-type:disc">Мягко предупредить команду об окончании времени: «Ребята, у вас осталось 5 минут»</li></ul></div><div style="display:contents" dir="auto"><ul id="64711dcb-852b-4868-ad18-0b1b32e9dfac" class="bulleted-list"><li style="list-style-type:disc">Уточнить, нужно ли продление (проверить следующий слот)</li></ul></div><div style="display:contents" dir="auto"><h2 id="b1b64463-653d-4557-b554-ef2607be8361" class="">После окончания слота</h2></div><div style="display:contents" dir="auto"><ul id="f5c5cc95-4b7a-4664-9e83-64d035b5ec19" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что команда покинула поле</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="0415ea1d-5ada-486e-a7dc-dbabd4b08c24" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить раздевалку — нет ли забытых вещей</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="5e638147-45d4-48f5-9896-3f8594faeefe" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Осмотреть поле — мусор, повреждения</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="4cb23bb2-9077-4bb8-8de9-01c01f65d219" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Закрыть раздевалку</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34f71ef6-c681-443a-b9fd-adee65ce0caf" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Зафиксировать завершение слота в журнале</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><blockquote id="cd653901-336e-4cf2-a763-40dcdd9f5bc5" class="">Забытые вещи — в бокс находок, записать в журнал. Хранить 30 дней.</blockquote></div><div style="display:contents" dir="auto"><hr id="45ef5918-9d64-497e-92e5-debcfe50a61e"/></div><div style="display:contents" dir="auto"><h1 id="c283c4ef-be17-4363-96f1-62608f989294" class="">ЧАСТЬ 5. ТИПИЧНЫЕ СИТУАЦИИ И РЕШЕНИЯ</h1></div><div style="display:contents" dir="ltr"><table id="ac61355b-9b0b-4a04-8ecb-42c4fd6a44a6" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="24ece4a9-95a4-45cd-ad42-0980fc337cdc"><th id="E;h&gt;" class="simple-table-header-color simple-table-header">Ситуация</th><th id="WxHk" class="simple-table-header-color simple-table-header">Действие</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="75b4d6a4-0417-457e-8c37-e2e48cdbd91a"><td id="E;h&gt;" class="">Клиент пришёл без брони, есть свободный слот</td><td id="WxHk" class="">Оформить на месте, принять оплату</td></tr></div><div style="display:contents" dir="ltr"><tr id="785e1bd2-f14d-4bc9-90f9-e9b7ca37d9d8"><td id="E;h&gt;" class="">Клиент пришёл без брони, слот занят</td><td id="WxHk" class="">Предложить ближайший свободный, записать контакт</td></tr></div><div style="display:contents" dir="ltr"><tr id="df0c42d6-154b-4523-af9f-d20fb79ebb4b"><td id="E;h&gt;" class="">Клиент хочет продлить время</td><td id="WxHk" class="">Проверить следующий слот. Если свободен — оформить доплату</td></tr></div><div style="display:contents" dir="ltr"><tr id="c0d69f94-b06d-47f9-adab-86f1bf20e42d"><td id="E;h&gt;" class="">Клиент агрессивен</td><td id="WxHk" class="">Сохранять спокойствие, не вступать в конфликт, уведомить управляющего</td></tr></div><div style="display:contents" dir="ltr"><tr id="2b247ad8-2477-47c8-939d-a4a5c945040e"><td id="E;h&gt;" class="">Клиент нарушает правила</td><td id="WxHk" class="">Устное предупреждение → при повторе фиксация → управляющий (см. 3.3)</td></tr></div><div style="display:contents" dir="ltr"><tr id="89b6a3be-8059-4443-9f83-2ad9f0ef3743"><td id="E;h&gt;" class="">Клиент получил травму</td><td id="WxHk" class="">Немедленно по процедуре (см. 3.6)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="739d9e5b-6a08-485e-8b7f-6452141c4560"/></div><div style="display:contents" dir="auto"><h1 id="fb090878-4053-49a8-ae0f-cc6082454aaf" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="eebf64cc-14c2-4fab-86ce-a5b98552bc52" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="b8205b73-7d55-4de2-84a0-90d5ee84b8cd"><th id="udce" class="simple-table-header-color simple-table-header">Дата</th><th id="u~ed" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="&lt;Wf|" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="c140a1d6-d80f-4687-a967-237997e4d531"><td id="udce" class="">26.03.2026</td><td id="u~ed" class="">Создание документа</td><td id="&lt;Wf|" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

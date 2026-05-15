@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>📖 3.1 Методичка: Базовые понятия стадиона Арена</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="320beaa8-6364-8115-9b1b-e0941275544e" class="page sans"><header><h1 class="page-title" dir="auto">📖 3.1 Методичка: Базовые понятия стадиона Арена</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="0445913c-a60b-490e-bfe0-0c2b0e9833ff" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="2558d202-01d7-4f8b-a8fb-4c41c22c6dc3" class="">💡 Это фундаментальный документ. Прочитай его <strong>первым</strong>, прежде чем изучать любые другие инструкции. Здесь объяснено, кто есть кто, что есть что, и как устроена работа стадиона.</blockquote></div><div style="display:contents" dir="auto"><hr id="d9a92928-ba3e-4583-85a5-9804376f4776"/></div><div style="display:contents" dir="auto"><h2 id="337a511e-5be7-4a1a-85f9-6096258cd73d" class="">ОГЛАВЛЕНИЕ</h2></div><div style="display:contents" dir="auto"><ol type="1" id="5fe78a5f-eec3-4b8a-9404-036b3bdc4ebf" class="numbered-list" start="1"><li>Объект и инфраструктура</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="e173e439-fb0c-4730-8ce9-a8c50a505e63" class="numbered-list" start="2"><li>Клиенты</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8be72436-f5f4-481f-a633-03c59df06d30" class="numbered-list" start="3"><li>Слоты и расписание</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="0b43fc9c-37da-41b2-8717-24882db7ab41" class="numbered-list" start="4"><li>Бронирование и оплата</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="787d3c79-38cb-43ed-8f86-e7c52f84b792" class="numbered-list" start="5"><li>Услуги и продукты</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="e34ee11a-20eb-4ca2-b573-aa43cfded6ed" class="numbered-list" start="6"><li>Форматы игры и мероприятий</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="98887fec-c21c-4535-97f0-f1f5b6293464" class="numbered-list" start="7"><li>Персонал</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="d8a76d3e-1737-4498-b93a-e0e2fb075c0b" class="numbered-list" start="8"><li>Инциденты и нестандартные ситуации</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="dffa3576-b203-4034-b36f-0d26be7f66e5" class="numbered-list" start="9"><li>Ключевые показатели</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="674da8f2-a743-468b-9529-a692be807faa" class="numbered-list numbered-list-digits-2" start="10"><li>Коммуникация с клиентами</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="88f4ea0a-666f-4b9c-945d-1d38457a6f66" class="numbered-list numbered-list-digits-2" start="11"><li>Документы и ссылки на регламенты</li></ol></div><div style="display:contents" dir="auto"><hr id="026a2fce-0965-4049-ac3b-826a8b89e04b"/></div><div style="display:contents" dir="auto"><p id="660804f6-dabe-486e-a43c-3e3a49929157" class=""><strong>Для кого:</strong> для всех сотрудников стадиона — администраторов, менеджеров, технического персонала.</p></div><div style="display:contents" dir="auto"><p id="05929699-0d4b-4ce3-9c71-cee8937723de" class=""><strong>Правило:</strong> Если в любом другом документе встречается термин — его определение находится здесь. Если термин не найден — обратитесь к руководителю.</p></div><div style="display:contents" dir="auto"><hr id="677f2f71-4bc8-41de-8906-2b31eb5f31e2"/></div><div style="display:contents" dir="auto"><h1 id="24e11356-a3fb-4357-aaf9-ba1915b6cbd8" class="">ЧАСТЬ 1. ОБЪЕКТ И ИНФРАСТРУКТУРА</h1></div><div style="display:contents" dir="auto"><h2 id="6eefa2e1-5469-4741-b936-fa9938e81104" class="">Стадион «Арена»</h2></div><div style="display:contents" dir="auto"><p id="2283a3f7-3f77-47ba-a131-cd3274e8a2ba" class=""><strong>Стадион «Арена»</strong> — спортивный объект в Москве, основу которого составляет футбольное поле формата 8×8 с синтетическим покрытием. Предназначен для организации футбольных игр, тренировок, соревнований и мероприятий.</p></div><div style="display:contents" dir="auto"><p id="ab1a1497-7d72-4f7d-ad4e-eb1ddcb5951e" class="">В состав стадиона входят: игровое поле, раздевалки (команда А и команда Б), душевые, туалеты, зона рецепшн / администратора, зрительская зона, кафе / зона питания, технические и подсобные помещения.</p></div><div style="display:contents" dir="auto"><h2 id="d5c1bad3-9057-40e8-a5a6-28d1211bd7a9" class="">Игровое поле</h2></div><div style="display:contents" dir="auto"><p id="b27901b3-6ce1-4d34-b088-491fb28adbcc" class=""><strong>Поле</strong> — основная площадь стадиона с синтетическим покрытием, размеченная под формат 8×8. Имеет ворота, угловые флажки и боковое ограждение (борта или сетка).</p></div><div style="display:contents" dir="auto"><p id="b1f6b54b-707b-4fff-8b5c-bb62f755eabf" class=""><strong>Формат 8×8</strong> означает, что на поле одновременно играют по 8 игроков от каждой команды (включая вратаря). Размер поля — ориентировочно 50–65 метров в длину и 35–45 метров в ширину.</p></div><div style="display:contents" dir="auto"><h2 id="d947fd75-c09e-4eb8-81a2-fa43bb526469" class="">Зоны стадиона</h2></div><div style="display:contents" dir="ltr"><table id="52dc8d05-2ef6-4160-945d-5f50f63be033" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="01abdc20-53bb-4e2a-9439-81d8f40bb073"><th id="bpzQ" class="simple-table-header-color simple-table-header">Зона</th><th id="CAwW" class="simple-table-header-color simple-table-header">Что это</th><th id="=BJL" class="simple-table-header-color simple-table-header">Кто имеет доступ</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="39cba4a0-ea8c-4e66-9519-b0ea245da9c5"><td id="bpzQ" class=""><strong>Игровое поле</strong></td><td id="CAwW" class="">Площадь для игры</td><td id="=BJL" class="">Игроки, судьи, персонал</td></tr></div><div style="display:contents" dir="ltr"><tr id="ff670417-3f0f-4edb-9ff2-e3079019603f"><td id="bpzQ" class=""><strong>Раздевалки</strong></td><td id="CAwW" class="">Помещения для переодевания</td><td id="=BJL" class="">Игроки команды, персонал</td></tr></div><div style="display:contents" dir="ltr"><tr id="0213cf6a-6b83-4d33-a80c-0b24b879a512"><td id="bpzQ" class=""><strong>Зона рецепшн</strong></td><td id="CAwW" class="">Стойка администратора</td><td id="=BJL" class="">Все посетители, персонал</td></tr></div><div style="display:contents" dir="ltr"><tr id="d2b863f7-8642-4829-b7cd-bac1d3834ed7"><td id="bpzQ" class=""><strong>Зрительская зона</strong></td><td id="CAwW" class="">Места для наблюдения</td><td id="=BJL" class="">Зрители, родители</td></tr></div><div style="display:contents" dir="ltr"><tr id="efdfe351-0150-4361-a9d3-c5b8793869da"><td id="bpzQ" class=""><strong>Кафе / буфет</strong></td><td id="CAwW" class="">Точка питания</td><td id="=BJL" class="">Все посетители</td></tr></div><div style="display:contents" dir="ltr"><tr id="a317a76a-55f7-45a4-8446-4852c55d3d7f"><td id="bpzQ" class=""><strong>Технические помещения</strong></td><td id="CAwW" class="">Подсобка, щитовая, склад</td><td id="=BJL" class="">Только персонал</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="394a37a0-05d2-4bf3-a5cb-71cd8651ebb5"/></div><div style="display:contents" dir="auto"><h1 id="8c412029-2e8a-484e-8015-baf9d75fecbb" class="">ЧАСТЬ 2. КЛИЕНТЫ</h1></div><div style="display:contents" dir="auto"><h2 id="53fd1804-f466-45a0-93a4-2a1a983e68e6" class="">Кто такой клиент</h2></div><div style="display:contents" dir="auto"><p id="fc66431e-359b-4a59-b7d0-020cbf58b85a" class=""><strong>Клиент</strong> — любое физическое или юридическое лицо, которое бронирует, оплачивает или использует услуги стадиона.</p></div><div style="display:contents" dir="auto"><blockquote id="28639318-71c5-4036-99e9-f9f5e8ce543d" class="">⚠️ Важно: клиент — это тот, кто <strong>платит</strong> или <strong>организует</strong> аренду. Игроки команды — это не обязательно клиенты. Клиент — капитан или организатор, который сделал бронь.</blockquote></div><div style="display:contents" dir="auto"><h2 id="9c73cb35-d9d9-404a-928d-7c5b053a1a05" class="">Виды клиентов</h2></div><div style="display:contents" dir="auto"><p id="2f0ed6a9-3cae-4840-bf5b-5ce7b0644533" class=""><strong>🔵 Разовый клиент</strong></p></div><div style="display:contents" dir="auto"><p id="17eb9d56-b161-48ab-87c8-0c0bc8a48ce8" class="">Физическое лицо или группа, арендующие поле один раз, без долгосрочных обязательств. Не имеют скидок и приоритета при выборе слотов.</p></div><div style="display:contents" dir="auto"><p id="e72c02d3-cf3c-41b0-bea0-3996c533b544" class=""><em>Пример: компания друзей, решившая поиграть в пятницу вечером.</em></p></div><div style="display:contents" dir="auto"><p id="45cb8961-f3f4-4064-bbb9-338ea04f8db2" class=""><strong>🟢 Постоянный клиент</strong></p></div><div style="display:contents" dir="auto"><p id="cf574ae4-c17b-4d23-aa7d-5439bbdffd1a" class="">Клиент, который регулярно арендует поле (от 2–3 раз в месяц и более), признан таковым администрацией. Может получать скидки, приоритет бронирования и индивидуальные условия.</p></div><div style="display:contents" dir="auto"><p id="965fcc89-bcc4-4760-8f44-916bda6fdb11" class=""><em>Пример: команда, которая играет каждую среду в 20:00 уже несколько месяцев.</em></p></div><div style="display:contents" dir="auto"><p id="cc5fe37e-320f-4c96-bb0a-4f95d911f4f0" class=""><strong>🟡 Регулярный арендатор (постоянная аренда)</strong></p></div><div style="display:contents" dir="auto"><p id="a8db8a8e-b3f6-40bc-8800-3604ad894e66" class="">Клиент, заключивший договор на регулярную аренду фиксированного слота на срок от 1 месяца. Платит авансом или по договорённости. Слот зарезервирован за ним на весь период действия договора.</p></div><div style="display:contents" dir="auto"><p id="6c74b228-ac3e-4bc0-aa27-c77ab69c26e4" class=""><em>Пример: футбольная школа «Динамо», арендующая поле по вторникам и четвергам с 16:00 до 18:00.</em></p></div><div style="display:contents" dir="auto"><p id="ecb85d61-9cad-4f13-ac37-eb633e6651f6" class=""><strong>🟠 Корпоративный клиент</strong></p></div><div style="display:contents" dir="auto"><p id="77a550c7-b7a3-49de-baa3-7f5d1dc6baf3" class="">Юридическое лицо или ИП, которое организует мероприятия для своих сотрудников или клиентов. Работает по договору, выставляет счёт, нуждается в расширенном пакете услуг (питание, судьи, фото и т.д.).</p></div><div style="display:contents" dir="auto"><p id="f2500b28-49d8-4985-ba74-d1f38003beb1" class=""><em>Пример: компания «СберТех», заказавшая корпоративный футбольный турнир.</em></p></div><div style="display:contents" dir="auto"><p id="27afb328-9bb5-4b0d-871a-9eefac32f11c" class=""><strong>🔴 Организатор лиги</strong></p></div><div style="display:contents" dir="auto"><p id="acaf3595-207a-4a64-8a55-38d88e6bc9ac" class="">Клиент (физическое или юридическое лицо), который проводит на базе стадиона собственную футбольную лигу или серию соревнований. Заключает отдельный договор, имеет особые условия по расписанию и оплате.</p></div><div style="display:contents" dir="auto"><p id="d97c584a-a179-4f8d-999f-9806b75a56e2" class=""><em>Пример: городская лига «Лига выходного дня», проводящая на стадионе все матчи своего чемпионата.</em></p></div><div style="display:contents" dir="auto"><p id="bf746e24-1f02-451c-a38b-b7861705e5c1" class=""><strong>🟣 Детский клиент / футбольная школа</strong></p></div><div style="display:contents" dir="auto"><p id="731ee116-812f-42c9-ab54-79351db2f181" class="">Организация или тренер, работающий с детьми. Требует особого подхода к безопасности, документам (согласие родителей) и коммуникации.</p></div><div style="display:contents" dir="auto"><p id="b3d105fa-0724-48c0-9914-eeab9abafc78" class=""><em>Пример: детская секция «Юный чемпион», тренирующаяся по субботам.</em></p></div><div style="display:contents" dir="auto"><h2 id="acd9fbc4-bfd8-4d67-8586-b0bd98149cd2" class="">Контактное лицо</h2></div><div style="display:contents" dir="auto"><p id="06f7eb3e-805f-4bd7-b9e2-0ebd8b0b4362" class=""><strong>Контактное лицо (организатор)</strong> — конкретный человек, через которого стадион общается с клиентом. Как правило, это капитан команды или HR-менеджер компании. Именно ему отправляют подтверждения, напоминания и счета.</p></div><div style="display:contents" dir="auto"><h2 id="35bcd936-31b5-4f53-ae4f-cbae928b6fd2" class="">Игрок</h2></div><div style="display:contents" dir="auto"><p id="8866055e-a328-4426-bb26-b4018a472eb4" class=""><strong>Игрок</strong> — человек, непосредственно участвующий в игре на поле. Игрок не всегда является клиентом — он может быть просто участником команды, которую организовал кто-то другой. Игрок обязан соблюдать правила поведения на стадионе.</p></div><div style="display:contents" dir="auto"><h2 id="db6eb46d-2f1a-4363-bc25-e8b3c71cdf36" class="">Зритель</h2></div><div style="display:contents" dir="auto"><p id="837768c9-1396-45b7-836c-3c9393177cfb" class=""><strong>Зритель</strong> — человек, находящийся на территории стадиона, но не участвующий в игре. Может быть болельщиком, родителем ребёнка-игрока или сопровождающим. Зрители обязаны находиться в зрительской зоне и соблюдать правила стадиона.</p></div><div style="display:contents" dir="auto"><hr id="e2052f40-9117-4574-b84b-9f43271799d7"/></div><div style="display:contents" dir="auto"><h1 id="4d994e64-b1b1-4735-bd47-a256881cffdc" class="">ЧАСТЬ 3. СЛОТЫ И РАСПИСАНИЕ</h1></div><div style="display:contents" dir="auto"><h2 id="e98bc6f6-4073-4834-8aa4-d31e294c6401" class="">Что такое слот</h2></div><div style="display:contents" dir="auto"><p id="3aeded5f-1309-4e32-952b-be4bd9e420b6" class=""><strong>Слот</strong> — это основная единица продукта стадиона. Один слот = один отрезок времени на поле. Когда клиент бронирует поле, он фактически покупает конкретный слот.</p></div><div style="display:contents" dir="auto"><p id="86161a8b-fc40-45c4-b0fe-c542343e2c7f" class=""><strong>Атрибуты слота:</strong> дата, время начала, время окончания, продолжительность (обычно 60 или 90 минут), статус, клиент.</p></div><div style="display:contents" dir="auto"><h2 id="59dae823-f3f3-49ef-b5ae-e29e5f0f201b" class="">Статусы слота</h2></div><div style="display:contents" dir="ltr"><table id="433af161-53ef-4256-8df6-81e44cbf09f3" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="8ee4f3de-e855-4191-afbe-a4aaa3f15b9b"><th id="]:aL" class="simple-table-header-color simple-table-header">Статус</th><th id="ETQP" class="simple-table-header-color simple-table-header">Что означает</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="73d07ff9-626c-4692-9e7d-92f45158f155"><td id="]:aL" class=""><strong>Свободный</strong></td><td id="ETQP" class="">Никто не забронировал, можно предлагать клиентам</td></tr></div><div style="display:contents" dir="ltr"><tr id="10e7be1b-e5d9-4b1a-81cd-bce157c2ab86"><td id="]:aL" class=""><strong>Забронированный</strong></td><td id="ETQP" class="">Заявка подана, но оплата ещё не поступила</td></tr></div><div style="display:contents" dir="ltr"><tr id="7e75a3dd-a7a0-4d74-9669-809c552b3382"><td id="]:aL" class=""><strong>Подтверждённый</strong></td><td id="ETQP" class="">Оплата прошла, слот закреплён</td></tr></div><div style="display:contents" dir="ltr"><tr id="ca3f95ea-4915-42d3-bb6e-dc95cbc5e174"><td id="]:aL" class=""><strong>Заблокированный</strong></td><td id="ETQP" class="">Слот недоступен (технический день, ремонт)</td></tr></div><div style="display:contents" dir="ltr"><tr id="7ed3b7a0-d54a-434a-a4cc-3df613743bdd"><td id="]:aL" class=""><strong>Завершённый</strong></td><td id="ETQP" class="">Игра прошла</td></tr></div><div style="display:contents" dir="ltr"><tr id="fff67908-00d8-419f-a85e-b211848713d5"><td id="]:aL" class=""><strong>Отменённый</strong></td><td id="ETQP" class="">Бронь отменена клиентом или стадионом</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="9186d1fa-7fd8-4cae-a60b-4731e7de6e9d" class="">Типы слотов</h2></div><div style="display:contents" dir="auto"><p id="1bf1b9da-8079-4a5b-b2b1-98beea56df84" class=""><strong>Разовый слот</strong> — одиночная аренда, без повторения. Бронируется разовым клиентом.</p></div><div style="display:contents" dir="auto"><p id="91699d1a-225e-4fb6-8d2a-f14454ecbbf4" class=""><strong>Регулярный слот</strong> — фиксированное время, которое клиент занимает на постоянной основе (например, каждый вторник 20:00). Закрепляется договором.</p></div><div style="display:contents" dir="auto"><p id="f0040cc9-c75c-4449-ab4d-9bd9c856ed8d" class=""><strong>Технический слот</strong> — время, заблокированное для обслуживания поля (расчёс, ремонт, замена гранул). Не продаётся клиентам.</p></div><div style="display:contents" dir="auto"><p id="dfa0dc7a-3639-419a-81ac-341096d7b738" class=""><strong>Турнирный / корпоративный слот</strong> — блок времени, выкупленный целиком под мероприятие.</p></div><div style="display:contents" dir="auto"><p id="f1dc064e-7cc9-4c28-a017-31b2fa63b40b" class=""><strong>Пиковый слот</strong> — время повышенного спроса: вечера будных дней, суббота, воскресенье. Цена выше.</p></div><div style="display:contents" dir="auto"><p id="19be7cd2-7c49-46a3-bfb6-0d2c969253c9" class=""><strong>Непиковый слот</strong> — время низкого спроса: утро, день. Цена ниже.</p></div><div style="display:contents" dir="auto"><h2 id="5d01a297-15b0-42e0-9804-c06463fca43b" class="">Основные понятия расписания</h2></div><div style="display:contents" dir="auto"><p id="15eed44b-adcb-43bb-83c9-718397f0c24a" class=""><strong>Сетка расписания</strong> — все возможные слоты дня, разбитые по времени (06:00–23:00). Например: 06:00–07:00, 07:00–08:00 и т.д.</p></div><div style="display:contents" dir="auto"><p id="65f47e00-af8b-423e-83cc-9d1b7a36b836" class=""><strong>Загрузка стадиона</strong> — процент заполнения слотов. Например, загрузка 60% означает, что 6 из 10 слотов дня заняты.</p></div><div style="display:contents" dir="auto"><p id="4af0f78b-d3bd-4917-af89-bad22b1c02ea" class=""><strong>Сезонность</strong> — влияние времени года на спрос. Пик загрузки — осень–зима. Низкий сезон — лето.</p></div><div style="display:contents" dir="auto"><hr id="f466610c-cbe1-4d57-aca8-6abf01046981"/></div><div style="display:contents" dir="auto"><h1 id="c4e8d6fd-2dd4-4382-a4e2-426ea3e26542" class="">ЧАСТЬ 4. БРОНИРОВАНИЕ И ОПЛАТА</h1></div><div style="display:contents" dir="auto"><h2 id="2e7697f1-50eb-4d7f-9281-0b2d0502ff98" class="">Бронирование</h2></div><div style="display:contents" dir="auto"><p id="320985ab-1c85-431c-a91b-da18db7a2407" class=""><strong>Бронирование</strong> — запрос клиента на определённый слот с фиксацией его для этого клиента. Бронь бывает онлайн (через сайт или приложение) и офлайн (по телефону или лично).</p></div><div style="display:contents" dir="auto"><p id="449a9ae4-f405-43c9-8cb3-3ad69cc1a0d9" class=""><strong>Подтверждённая бронь</strong> — оплата прошла, слот закреплён. Стадион обязан обеспечить поле для этого клиента.</p></div><div style="display:contents" dir="auto"><p id="7bd993ed-6102-4da0-82f5-6328c54464c1" class=""><strong>Неподтверждённая бронь</strong> — запрос подан, но оплата не поступила. Слот временно задержан, но может быть освобождён.</p></div><div style="display:contents" dir="auto"><p id="df7dfb94-cedf-473a-98bc-d4cd1c83378c" class=""><strong>Предоплата</strong> — часть суммы, поступающая до игры для фиксации брони. Обычно 30–50% от стоимости. Служит защитой от неявки.</p></div><div style="display:contents" dir="auto"><h2 id="ab9831c8-e636-45b1-8437-2af8bccfc235" class="">Оплата</h2></div><div style="display:contents" dir="auto"><p id="038c2427-af50-4dbe-9be4-597127d63d08" class=""><strong>Способы оплаты:</strong> наличные, терминал (банковская карта), перевод на номер (СБП), онлайн-оплата через сайт, безналичный расчёт (для юрлиц).</p></div><div style="display:contents" dir="auto"><p id="e7c2e0ff-bca9-4d94-998b-38325ab3a8a4" class=""><strong>Отмена брони</strong> — отказ клиента от забронированного слота. Условия возврата зависят от времени до игры.</p></div><div style="display:contents" dir="auto"><p id="97b7fc4c-e65b-411d-bbf0-3e2417e60077" class=""><strong>Перенос брони</strong> — перенос на другой слот без потери денег. Допускается по правилам стадиона (см. регламент отмен).</p></div><div style="display:contents" dir="auto"><p id="16814303-1513-474f-b84f-662a7a16689b" class=""><strong>Неявка</strong> — клиент не пришёл в забронированное время без предупреждения. Предоплата не возвращается.</p></div><div style="display:contents" dir="auto"><hr id="a37d3ddc-a0ed-4d4e-a45b-f8c600f84620"/></div><div style="display:contents" dir="auto"><h1 id="d5da9014-d4fb-4ebe-a267-3095e721c9bb" class="">ЧАСТЬ 5. УСЛУГИ И ПРОДУКТЫ</h1></div><div style="display:contents" dir="auto"><h2 id="97485f7c-dcd8-4476-9e0b-5d3f92774e96" class="">Базовые услуги</h2></div><div style="display:contents" dir="auto"><p id="ee7c30c2-abf9-4af7-b742-396c4e220441" class=""><strong>Аренда поля</strong> — основной продукт. Клиент получает доступ на поле, раздевалки и душевые. Бывает разовой (один слот) и регулярной (фиксированное время).</p></div><div style="display:contents" dir="auto"><p id="fde1978b-e58e-45a9-aa11-92a368d90065" class=""><strong>Дополнительные услуги:</strong> судьи, аренда мячей / манишек, фотовидеосъёмка, организация турнира, питание.</p></div><div style="display:contents" dir="auto"><h2 id="edefe10d-964a-4a33-b8e8-c1be020f78d5" class="">Базовые цены</h2></div><div style="display:contents" dir="auto"><blockquote id="7820461a-f947-4f13-9687-dac331be9a32" class="">💰 Администратор называет цены без дополнительного поиска.</blockquote></div><div style="display:contents" dir="ltr"><table id="e436d756-55e8-4be8-a82c-bfe3f2736d41" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="928c1d10-5c7c-47ed-8290-ce2192040acb"><th id="XfJ`" class="simple-table-header-color simple-table-header">Продукт</th><th id="&lt;g:^" class="simple-table-header-color simple-table-header">Стоимость</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="5e438d91-052d-49c8-8159-232782067d02"><td id="XfJ`" class="">Аренда поля — 1 час</td><td id="&lt;g:^" class="">6 500 ₽</td></tr></div><div style="display:contents" dir="ltr"><tr id="8e856dc6-c74e-41aa-a31e-f81a666a96fd"><td id="XfJ`" class="">Детские группы / школы — от</td><td id="&lt;g:^" class="">65 000 ₽/мес</td></tr></div><div style="display:contents" dir="ltr"><tr id="4f151303-9fb6-4dbd-a78e-36b32657ded1"><td id="XfJ`" class="">Корпоративный пакет — от</td><td id="&lt;g:^" class="">65 000 ₽</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><blockquote id="47a647ae-fce2-40a9-96d3-ada38c5fb6c9" class="">Детальный прайс-лист — у управляющего.</blockquote></div><div style="display:contents" dir="auto"><h2 id="e36189e6-720b-4568-ab80-1722f27de32a" class="">Пакеты услуги</h2></div><div style="display:contents" dir="auto"><p id="3cb1f264-3c9f-46eb-8002-0dde656441c7" class=""><strong>Пакет «Просто поиграть»</strong> — аренда поля + раздевалки + душевые. Базовый продукт.</p></div><div style="display:contents" dir="auto"><p id="b4f8e792-ed2f-4bf3-90d5-0d1b3ff56d02" class=""><strong>Пакет «Турнир под ключ»</strong> — всё включая судью, организацию, правила, таблицу. Повышенная цена.</p></div><div style="display:contents" dir="auto"><p id="b5581784-605a-4369-a76a-9e3beb5e2084" class=""><strong>Пакет «Корпоратив»</strong> — всё включая судью, питание, фото, ведущего, подарки. Цена под запрос.</p></div><div style="display:contents" dir="auto"><hr id="dae12b68-5874-4427-8ac8-fdaf2007a2d4"/></div><div style="display:contents" dir="auto"><h1 id="541c4224-afec-43e3-b7ef-b4a8441e3571" class="">ЧАСТЬ 6. ФОРМАТЫ ИГРЫ И МЕРОПРИЯТИЙ</h1></div><div style="display:contents" dir="auto"><p id="a891697c-6a06-4397-818d-638cc5833042" class=""><strong>Разовая игра (пикап)</strong> — неорганизованная игра, которую любой может прийти и записаться. Команды не должны быть заранее сформированы.</p></div><div style="display:contents" dir="auto"><p id="d54e0cd1-f84f-41c0-b87a-ae65578f8167" class=""><strong>Матч</strong> — дружеская или официальная игра между двумя конкретными командами.</p></div><div style="display:contents" dir="auto"><p id="a9eb916b-3ed7-4a88-94ff-7ce1f6b6e078" class=""><strong>Тренировка</strong> — занятие футбольной школы или секции. Одна или две команды, работают с тренером.</p></div><div style="display:contents" dir="auto"><p id="e04be256-8d12-4b65-be07-a16c5da4f06c" class=""><strong>Лига</strong> — серия матчей по фиксированному расписанию в течение сезона. Организуется внешним организатором лиги или самим стадионом. <strong>Тур лиги</strong> — один игровой день лиги.</p></div><div style="display:contents" dir="auto"><p id="89c7f2c0-1c3d-4d83-93cc-6af292c6872e" class=""><strong>Турнир</strong> — разовое соревнование за один день или уикенд. Обычно организует стадион или внешний организатор.</p></div><div style="display:contents" dir="auto"><p id="d22f811d-e1e6-431c-870a-317fbd84ef59" class=""><strong>Корпоративное мероприятие</strong> — мероприятие для команды компании: футбол, тимбилдинг, питание. Организуется по договору с корпоративным клиентом.</p></div><div style="display:contents" dir="auto"><p id="e44a1ddd-8def-43a2-a47e-7b4b633e385a" class=""><strong>Детская тренировка</strong> — занятие для детей, проводимое футбольной школой или секцией. Требует особого порядка согласования с родителями.</p></div><div style="display:contents" dir="auto"><hr id="092c6152-0796-4ce1-9da3-e4865201e16e"/></div><div style="display:contents" dir="auto"><h1 id="6b8c2f17-ae0b-4f24-9af9-9d864a5e7034" class="">ЧАСТЬ 7. ПЕРСОНАЛ СТАДИОНА</h1></div><div style="display:contents" dir="auto"><p id="afdd7e26-70bf-4889-81be-b103b1adcc72" class=""><strong>Администратор</strong> — главное контактное лицо на смене. Принимает клиентов, проверяет брони, принимает оплату, решает спорные ситуации на месте. Отвечает за состояние стадиона в свою смену.</p></div><div style="display:contents" dir="auto"><p id="88b73a9f-2c88-4637-a672-d3bf68d5b05b" class=""><strong>Управляющий</strong> — руководит операционной работой стадиона. Следующая ступень эскалации после администратора.</p></div><div style="display:contents" dir="auto"><p id="cc97da15-7123-4f3b-8c9b-ccaecf9c0bbc" class=""><strong>Руководитель проекта</strong> — отвечает за все ключевые решения: правила, цены, исключения. Конечная точка в спорных ситуациях.</p></div><div style="display:contents" dir="auto"><p id="f864b1ca-b3ad-4b1e-8c31-2c1bf7031377" class=""><strong>Технический персонал</strong> — обеспечивает уборку, техническое обслуживание поля, работу систем.</p></div><div style="display:contents" dir="auto"><p id="37736795-9b41-4a63-b4c3-6b6197deb861" class=""><strong>Коммерческий менеджер</strong> — отвечает за продажи, партнёрства, привлечение новых клиентов.</p></div><div style="display:contents" dir="auto"><hr id="00e4b54f-dd05-456b-a1a3-bc3fa1b83d8b"/></div><div style="display:contents" dir="auto"><h1 id="ed290f9b-1ff3-49d3-b815-a32bb519d5fc" class="">ЧАСТЬ 8. ИНЦИДЕНТЫ И НЕСТАНДАРТНЫЕ СИТУАЦИИ</h1></div><div style="display:contents" dir="auto"><p id="e3b428a3-3cf5-4db1-ab15-11ffce632061" class=""><strong>Инцидент</strong> — любое нестандартное событие на объекте: травма, конфликт, поломка оборудования, неявка. Любой инцидент должен быть зафиксирован.</p></div><div style="display:contents" dir="auto"><p id="9b006447-82f5-4efe-96bf-dd2deb0cc1c8" class=""><strong>Цепочка эскалации:</strong> Администратор → Управляющий → Руководитель / Собственник.</p></div><div style="display:contents" dir="auto"><p id="6a0d705c-64dc-4535-8f0b-ead62d096e30" class=""><strong>Двойная бронь</strong> — операционная ошибка: один слот продан двум клиентам. Требует немедленного решения руководством.</p></div><div style="display:contents" dir="auto"><p id="1b8f9f96-0b7d-4ae8-9ab6-13d6cf157f9b" class=""><strong>Форс-мажор</strong> — обстоятельства вне разумного контроля стадиона: отключение электроэнергии, коммунальная авария, экстремальные погодные условия. Клиент имеет право на перенос или возврат без санкций.</p></div><div style="display:contents" dir="auto"><hr id="dacffc6d-6e8b-4418-9b5b-c2ea6ebc165b"/></div><div style="display:contents" dir="auto"><h1 id="045cbd26-0d55-4c90-a421-5592fbc2c7ad" class="">ЧАСТЬ 9. КЛЮЧЕВЫЕ ПОКАЗАТЕЛИ (МЕТРИКИ)</h1></div><div style="display:contents" dir="auto"><p id="17980387-7e13-4f84-865f-9e09d4ec0320" class=""><strong>Загрузка</strong> — процент занятых слотов за период. Цель: 60%+ в первый месяц, 80%+ к апрелю.</p></div><div style="display:contents" dir="auto"><p id="f394f1c6-5844-4555-856c-a798d88f63a2" class=""><strong>Выручка</strong> — общая сумма оплат за период.</p></div><div style="display:contents" dir="auto"><p id="3725f6a1-8631-4801-b9f5-382592a412b7" class=""><strong>Средний чек</strong> — выручка делённая на количество сделок.</p></div><div style="display:contents" dir="auto"><p id="32acf21c-1316-483d-9096-e1b531131aad" class=""><strong>Конверсия</strong> — доля запросов / звонков, перешедших в подтверждённое бронирование.</p></div><div style="display:contents" dir="auto"><p id="7cb1f52f-8667-4553-a611-7ab923f59629" class=""><strong>Неявки</strong> — процент слотов, по которым клиент не пришёл.</p></div><div style="display:contents" dir="auto"><p id="6b152b04-3818-4145-afec-909a0f1669cf" class=""><strong>Повторные визиты</strong> — доля клиентов, вернувшихся в следующем месяце.</p></div><div style="display:contents" dir="auto"><p id="454863a2-cc22-4821-aac8-fb161b45ab59" class=""><strong>NPS (индекс лояльности)</strong> — показатель того, насколько клиенты готовы рекомендовать стадион.</p></div><div style="display:contents" dir="auto"><hr id="b32b7be6-5547-49cb-834f-e326fe95bbca"/></div><div style="display:contents" dir="auto"><h1 id="b91ad768-59b4-4c4d-89bd-0b9a6de1aff6" class="">ЧАСТЬ 10. КОММУНИКАЦИЯ С КЛИЕНТАМИ</h1></div><div style="display:contents" dir="auto"><p id="b363ebbc-ddc5-4e05-afe9-772bafcdc63f" class=""><strong>Каналы связи:</strong> телефон, мессенджеры, VK, сайт (форма заявки), лично на рецепшн.</p></div><div style="display:contents" dir="auto"><p id="787f26e9-0406-40ab-9dbc-81a1eda9bd95" class=""><strong>Стандарты:</strong></p></div><div style="display:contents" dir="auto"><ul id="408dc9ff-576e-4f27-b984-93fb3f145a68" class="bulleted-list"><li style="list-style-type:disc">Отвечать на запрос в течение 15 минут в рабочее время</li></ul></div><div style="display:contents" dir="auto"><ul id="18b4060e-502b-41e0-9069-c7e60c189317" class="bulleted-list"><li style="list-style-type:disc">Вежливый тон, чёткие формулировки</li></ul></div><div style="display:contents" dir="auto"><ul id="eb9c67e8-5c4d-40bf-9391-71893418e466" class="bulleted-list"><li style="list-style-type:disc">Изменения брони — только письменно (в мессенджере)</li></ul></div><div style="display:contents" dir="auto"><ul id="3e0e30f8-0c84-4000-b5ca-647a69ec7a28" class="bulleted-list"><li style="list-style-type:disc">Спорные вопросы — фиксировать письменно</li></ul></div><div style="display:contents" dir="auto"><hr id="04160ed7-d697-490a-9cab-959e1c69b644"/></div><div style="display:contents" dir="auto"><h1 id="439f6d40-f31b-49dd-ab98-12bd3f2fa1f3" class="">ЧАСТЬ 11. ДОКУМЕНТЫ</h1></div><div style="display:contents" dir="ltr"><table id="ca4c6d8e-ffc7-4749-9dfa-557502b5cb8c" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="e68d6dc0-b5c9-49e2-84a7-a23ce9bafd93"><th id="B`Ul" class="simple-table-header-color simple-table-header">Документ</th><th id="rh{F" class="simple-table-header-color simple-table-header">Когда нужен</th><th id="X[VD" class="simple-table-header-color simple-table-header">Где найти</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="e75b8cd7-15e9-439e-9475-3127944bbe3e"><td id="B`Ul" class=""><strong>Договор аренды</strong></td><td id="rh{F" class="">Регулярные клиенты, корпоративы, лиги, школы</td><td id="X[VD" class="">Юридический блок (Блок 4)</td></tr></div><div style="display:contents" dir="ltr"><tr id="24ac4b91-180a-4bd5-b509-1c362191ed08"><td id="B`Ul" class=""><strong>Публичная оферта</strong></td><td id="rh{F" class="">Онлайн-покупки</td><td id="X[VD" class="">Юридический блок (Блок 4)</td></tr></div><div style="display:contents" dir="ltr"><tr id="0462414b-51a8-4832-b70f-54d1ef964394"><td id="B`Ul" class=""><strong>Отказ от претензий</strong></td><td id="rh{F" class="">Игроки перед игрой</td><td id="X[VD" class="">Юридический блок (Блок 4)</td></tr></div><div style="display:contents" dir="ltr"><tr id="24394751-f13b-4995-b863-50520edc3d73"><td id="B`Ul" class=""><strong>Согласие на обработку данных</strong></td><td id="rh{F" class="">Бронь / регистрация клиента</td><td id="X[VD" class="">Юридический блок (Блок 4)</td></tr></div><div style="display:contents" dir="ltr"><tr id="1528db9c-6236-44fe-876a-f707b706d85c"><td id="B`Ul" class=""><strong>Акт о травме</strong></td><td id="rh{F" class="">При получении травмы на объекте</td><td id="X[VD" class=""><a href="%F0%9F%9A%91%203%206%20%D0%9F%D1%80%D0%BE%D1%86%D0%B5%D0%B4%D1%83%D1%80%D0%B0%20%D0%BF%D1%80%D0%B8%20%D1%82%D1%80%D0%B0%D0%B2%D0%BC%D0%B5%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B5%20320beaa8636481cb9449e1f89dd009ca.html">Процедура при травме</a></td></tr></div><div style="display:contents" dir="ltr"><tr id="38c9ec0e-ba94-467d-b29f-649f39741ec5"><td id="B`Ul" class=""><strong>Журнал смены</strong></td><td id="rh{F" class="">Ежедневно администратором</td><td id="X[VD" class=""><a href="%F0%9F%93%93%203%209%20%D0%96%D1%83%D1%80%D0%BD%D0%B0%D0%BB%20%D1%81%D0%BC%D0%B5%D0%BD%D1%8B%20%D0%B8%20%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%20%D0%B8%D0%BD%D1%86%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20(%D0%BE%D0%B1%D1%8A%D0%B5%D0%B4%D0%B8%D0%BD%D0%B5%D0%BD%D1%8B%20320beaa86364814ea4d2c41dbd08ad81.html">Журнал смены и инцидентов</a></td></tr></div><div style="display:contents" dir="ltr"><tr id="3963f9a4-6013-4b64-8532-22feefb54dc4"><td id="B`Ul" class=""><strong>Журнал инцидентов</strong></td><td id="rh{F" class="">При любом нестандартном событии</td><td id="X[VD" class=""><a href="%F0%9F%93%93%203%209%20%D0%96%D1%83%D1%80%D0%BD%D0%B0%D0%BB%20%D1%81%D0%BC%D0%B5%D0%BD%D1%8B%20%D0%B8%20%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%20%D0%B8%D0%BD%D1%86%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20(%D0%BE%D0%B1%D1%8A%D0%B5%D0%B4%D0%B8%D0%BD%D0%B5%D0%BD%D1%8B%20320beaa86364814ea4d2c41dbd08ad81.html">Журнал смены и инцидентов</a></td></tr></div><div style="display:contents" dir="ltr"><tr id="3100fbf7-207b-4af0-a389-b3c9b605649e"><td id="B`Ul" class=""><strong>Чеклист смены</strong></td><td id="rh{F" class="">Открытие и закрытие каждой смены</td><td id="X[VD" class=""><a href="%E2%9C%85%203%208%20%D0%A7%D0%B5%D0%BA%D0%BB%D0%B8%D1%81%D1%82%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D1%8F%20%D0%B8%20%D0%B7%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D1%8F%20%D1%81%D0%BC%D0%B5%D0%BD%D1%8B%20320beaa86364817ea1a6ef007a589c68.html">Чеклист открытия и закрытия</a></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="3228c086-45f8-420e-b472-a2474f481788"/></div><div style="display:contents" dir="auto"><h2 id="51979a4a-56b2-4e92-9f62-e56c1801184c" class="">Навигация по всем регламентам</h2></div><div style="display:contents" dir="auto"><p id="c8aa9db6-8549-40ae-9109-b23bbfe66743" class=""><a href="%F0%9F%93%8B%203%202%20%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F,%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%8B%20%D0%B8%20%D0%BE%D1%82%D0%BC%D0%B5%D0%BD%20320beaa86364818f97adceeeca879474.html">📋 Регламент бронирования, оплаты и отмен</a>  </p></div><div style="display:contents" dir="auto"><p id="ba55a50a-b5d6-4ef0-a866-562f32d0087c" class=""><a href="%F0%9F%93%9C%203%203%20%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD%D0%B5%20320beaa863648140820cd2d3abc6bf7d.html">📜 Правила поведения на стадионе</a>  </p></div><div style="display:contents" dir="auto"><p id="0c45eea4-52ca-49a6-b85c-dabc0953307d" class=""><a href="%F0%9F%8F%AB%203%204%20%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BB%D0%B8%D0%B3,%20%D1%84%D1%83%D1%82%D0%B1%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D1%88%D0%BA%D0%BE%D0%BB%20%D0%B8%20%D0%BA%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%20320beaa863648165a3b3d9f77b89cabc.html">🏫 Регламент для лиг, школ и корпоративов</a>  </p></div><div style="display:contents" dir="auto"><p id="98e442b7-4506-46ef-8772-f798af39b00c" class=""><a href="%F0%9F%93%B7%203%205%20%D0%A4%D0%BE%D1%82%D0%BE-,%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE-%20%D0%B8%20%D0%BC%D0%B5%D0%B4%D0%B8%D0%B0-%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20320beaa86364813a9a82f8d0141e6b17.html">📷 Фото-, видео- и медиа-регламент</a>  </p></div><div style="display:contents" dir="auto"><p id="eed046f5-e1ed-4f96-9eaf-cf346f9e402a" class=""><a href="%F0%9F%93%A2%203%207%20%D0%94%D0%BE%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%20%D0%B4%D0%BE%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B%20320beaa86364810d9ca9d655c6d65896.html">📢 Донесение правил до клиентов и команды</a>  </p></div><div style="display:contents" dir="auto"><p id="8c16adba-10ef-475f-bdda-add19b59d3e8" class=""><a href="%F0%9F%9A%91%203%206%20%D0%9F%D1%80%D0%BE%D1%86%D0%B5%D0%B4%D1%83%D1%80%D0%B0%20%D0%BF%D1%80%D0%B8%20%D1%82%D1%80%D0%B0%D0%B2%D0%BC%D0%B5%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B5%20320beaa8636481cb9449e1f89dd009ca.html">🚑 Процедура при травме</a>  </p></div><div style="display:contents" dir="auto"><p id="8eae6f51-28cf-4c4e-9d53-369539d9fec5" class=""><a href="%E2%9C%85%203%208%20%D0%A7%D0%B5%D0%BA%D0%BB%D0%B8%D1%81%D1%82%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D1%8F%20%D0%B8%20%D0%B7%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D1%8F%20%D1%81%D0%BC%D0%B5%D0%BD%D1%8B%20320beaa86364817ea1a6ef007a589c68.html">✅ Чеклист открытия и закрытия смены</a>  </p></div><div style="display:contents" dir="auto"><p id="7941c5f0-7bbd-49e1-8a9b-01fc52ae8425" class=""><a href="%F0%9F%93%93%203%209%20%D0%96%D1%83%D1%80%D0%BD%D0%B0%D0%BB%20%D1%81%D0%BC%D0%B5%D0%BD%D1%8B%20%D0%B8%20%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%20%D0%B8%D0%BD%D1%86%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20(%D0%BE%D0%B1%D1%8A%D0%B5%D0%B4%D0%B8%D0%BD%D0%B5%D0%BD%D1%8B%20320beaa86364814ea4d2c41dbd08ad81.html">📓 Журнал смены и инцидентов</a></p></div><div style="display:contents" dir="auto"><hr id="45d83088-ea3c-49d1-a75b-89305d6f3eac"/></div><div style="display:contents" dir="auto"><h1 id="7dfc4d14-534b-41ba-9dc5-65d55a959e86" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="ea4ec339-68b5-4e70-bb7c-1f1dac09e152" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="5a6dfdfe-a428-4fb3-ba4d-a4348fbf5e4b"><th id="`^{g" class="simple-table-header-color simple-table-header">Дата</th><th id="C{kr" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="U;Hi" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="bf3a8758-3d63-4eed-bb9d-deba35ae2237"><td id="`^{g" class="">11.03.2026</td><td id="C{kr" class="">Создание документа</td><td id="U;Hi" class="">Управляющий</td></tr></div><div style="display:contents" dir="ltr"><tr id="f63c58f7-60f4-4198-b20e-12746b9e31dc"><td id="`^{g" class="">11.03.2026</td><td id="C{kr" class="">Добавлены ссылки на регламенты и новые документы</td><td id="U;Hi" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>📋 3.2 Регламент бронирования, оплаты и отмен</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="320beaa8-6364-818f-97ad-ceeeca879474" class="page sans"><header><h1 class="page-title" dir="auto">📋 3.2 Регламент бронирования, оплаты и отмен</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="c367826d-aadc-49c5-a76b-6dcd86302059" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="8e70c5b2-9149-4718-9336-8446f3d390e5" class="">💡 Это операционный документ.</blockquote></div><div style="display:contents" dir="auto"><p id="f488a8c6-58c2-49f8-82ea-2d16a059e0c8" class=""><strong>Версия:</strong> 1.0  </p></div><div style="display:contents" dir="auto"><p id="4a1d6935-c455-45d7-93cf-4b617a85be51" class=""><strong>Статус:</strong> Действующий  </p></div><div style="display:contents" dir="auto"><p id="ab4b6bbd-d298-432c-8244-6a7a353f155c" class=""><strong>Ответственный:</strong> Управляющий</p></div><div style="display:contents" dir="auto"><hr id="c15d783c-0379-47d4-b1ea-a718980f7559"/></div><div style="display:contents" dir="auto"><h1 id="44941d4b-790f-4dcc-8f7c-04ea370c7538" class="">ЧАСТЬ 1. БРОНИРОВАНИЕ</h1></div><div style="display:contents" dir="auto"><h2 id="946741ea-c5dd-4ca5-99dc-7c71a5be6501" class="">1.1 Как принимается бронь</h2></div><div style="display:contents" dir="auto"><p id="aec548db-abb4-417d-8499-82bf9107d99b" class="">Бронирование — это фиксация слота за конкретным клиентом. Бронь считается принятой только после выполнения двух условий: клиент сообщил дату, время и контактные данные; администратор подтвердил доступность слота и зафиксировал заявку в системе.</p></div><div style="display:contents" dir="auto"><p id="12c618f2-c9bc-4fc8-9356-c024c7c785b3" class=""><strong>Каналы приёма броней:</strong></p></div><div style="display:contents" dir="auto"><ul id="4dc5c5dd-22e8-47cb-81cd-318022e4cb00" class="bulleted-list"><li style="list-style-type:disc">Телефон / мессенджер — основной канал</li></ul></div><div style="display:contents" dir="auto"><ul id="c3bbae5d-9487-4534-b255-59fbd5489a84" class="bulleted-list"><li style="list-style-type:disc">Сайт (форма заявки) — если настроена</li></ul></div><div style="display:contents" dir="auto"><ul id="7dd311dc-40fc-4f51-bc17-d44106d331ae" class="bulleted-list"><li style="list-style-type:disc">Лично на рецепшн</li></ul></div><div style="display:contents" dir="auto"><blockquote id="675f3195-4888-40ac-8097-72abd64e5eb3" class="">⚠️ Устная договорённость без фиксации в системе — <strong>не является бронью</strong>. Если слот не внесён в систему, он считается свободным.</blockquote></div><div style="display:contents" dir="auto"><h2 id="0fbf6ffa-c2ef-4e8f-a8fd-a5748e38908b" class="">1.2 Минимальное время брони</h2></div><div style="display:contents" dir="auto"><p id="9542ff1c-7112-4af6-adf0-203196b825ba" class="">Минимальная единица бронирования — <strong>1 час (60 минут)</strong>.</p></div><div style="display:contents" dir="auto"><p id="9abae6d0-3af6-4b69-8068-1a8d762e2752" class="">Для детских секций и футбольных школ — стандартная длительность занятия <strong>90 минут (1,5 часа)</strong> — оформляется как 2 слота по 45 минут или один слот 90 минут по договору.</p></div><div style="display:contents" dir="auto"><p id="6ae8f75d-1f3f-4cd0-b11f-335f920d0ae8" class="">Для мероприятий (турниры, корпоративы) — согласовывается отдельно, минимум <strong>3 часа</strong>.</p></div><div style="display:contents" dir="auto"><h2 id="82da151d-9c15-4989-a6b0-6935f74dba72" class="">1.3 Глубина бронирования</h2></div><div style="display:contents" dir="auto"><ul id="1d9c2475-3893-4f75-be4d-31607d6584e2" class="bulleted-list"><li style="list-style-type:disc">Разовые клиенты: бронирование открыто на <strong>14 дней вперёд</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="d5a58ced-0281-4ad9-baa2-d0b3efcda400" class="bulleted-list"><li style="list-style-type:disc">Постоянные клиенты: на <strong>30 дней вперёд</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="7cb8f010-0738-4717-8595-c0d7ba4d6efd" class="bulleted-list"><li style="list-style-type:disc">Регулярные арендаторы (по договору): на весь срок действия договора</li></ul></div><div style="display:contents" dir="auto"><h2 id="af3e1d8b-382a-42c8-a91e-71bf65187b53" class="">1.4 Статусы брони</h2></div><div style="display:contents" dir="ltr"><table id="24c071a8-36a3-4372-bc49-651b092bd66f" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="8b7c6204-f4fe-4bd2-bee4-847a2caca59a"><th id="pBX:" class="simple-table-header-color simple-table-header">Статус</th><th id="~zVI" class="simple-table-header-color simple-table-header">Что означает</th><th id="HFC\" class="simple-table-header-color simple-table-header">Действие администратора</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="3b0991c3-a519-4c32-82ca-b2e891b3f98c"><td id="pBX:" class=""><strong>Заявка</strong></td><td id="~zVI" class="">Клиент обратился, слот не закреплён</td><td id="HFC\" class="">Проверить наличие, сообщить условия</td></tr></div><div style="display:contents" dir="ltr"><tr id="f7eb2f42-e3a8-4ed2-92cc-c6a4b565e3fc"><td id="pBX:" class=""><strong>Предварительная</strong></td><td id="~zVI" class="">Слот удержан, оплата не поступила</td><td id="HFC\" class="">Ожидать оплату до дедлайна</td></tr></div><div style="display:contents" dir="ltr"><tr id="e58a9c4d-d3f0-4fbe-9182-b6e55f5dc2b2"><td id="pBX:" class=""><strong>Подтверждённая</strong></td><td id="~zVI" class="">Оплата получена, слот закреплён</td><td id="HFC\" class="">Отправить подтверждение клиенту</td></tr></div><div style="display:contents" dir="ltr"><tr id="e1452048-ac85-4ead-9f91-54eddedd32f3"><td id="pBX:" class=""><strong>Отменённая</strong></td><td id="~zVI" class="">Клиент отказался или не оплатил</td><td id="HFC\" class="">Освободить слот, зафиксировать</td></tr></div><div style="display:contents" dir="ltr"><tr id="8bc05765-8e63-4cc6-9e6f-03afd1052748"><td id="pBX:" class=""><strong>Завершённая</strong></td><td id="~zVI" class="">Игра прошла</td><td id="HFC\" class="">Закрыть в системе</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="8535e8b7-4fed-437f-82f5-d9d90ed18be3" class="">1.5 Срок удержания предварительной брони</h2></div><div style="display:contents" dir="auto"><p id="080772f0-12a7-43a5-baca-ecdb18c70e1d" class="">Предварительная бронь удерживается <strong>без оплаты</strong> в течение:</p></div><div style="display:contents" dir="auto"><ul id="ca4e8fdb-1051-4a32-90ae-5be5c6d83ff2" class="bulleted-list"><li style="list-style-type:disc"><strong>2 часов</strong> — для броней на ближайшие 48 часов</li></ul></div><div style="display:contents" dir="auto"><ul id="2828011b-fa0e-4c36-aeda-3516d7ccda7b" class="bulleted-list"><li style="list-style-type:disc"><strong>24 часов</strong> — для броней на более поздние даты</li></ul></div><div style="display:contents" dir="auto"><p id="5e7dee8c-3046-46bd-86e6-8029ee813a04" class="">Если оплата не поступила — слот автоматически освобождается. Администратор <strong>не обязан</strong> предупреждать клиента об истечении дедлайна, но может это сделать один раз.</p></div><div style="display:contents" dir="auto"><hr id="8c56b3be-bf64-427c-bc36-250878276361"/></div><div style="display:contents" dir="auto"><h1 id="a7a744f8-f1c0-498e-9225-b36940fde3d3" class="">ЧАСТЬ 2. ОПЛАТА</h1></div><div style="display:contents" dir="auto"><h2 id="1ecc7b54-4a2f-420e-a79c-bac766e9001a" class="">2.1 Способы оплаты</h2></div><div style="display:contents" dir="ltr"><table id="8f12ca4a-62f2-4ca9-bf08-1a53a1d5b49b" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="b6bbf045-0ff9-4e01-b451-bf0f9ddf8101"><th id="d^FL" class="simple-table-header-color simple-table-header">Способ</th><th id="a&gt;IZ" class="simple-table-header-color simple-table-header">Применение</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="ef4fbcf4-7441-4b07-a4d8-9bf407fe8694"><td id="d^FL" class=""><strong>Наличные</strong></td><td id="a&gt;IZ" class="">На рецепшн в момент игры или заранее</td></tr></div><div style="display:contents" dir="ltr"><tr id="f04385fd-150e-454c-898d-b42b025d1d1a"><td id="d^FL" class=""><strong>Банковская карта (терминал)</strong></td><td id="a&gt;IZ" class="">На рецепшн</td></tr></div><div style="display:contents" dir="ltr"><tr id="fb23a2a4-63b1-4960-8745-f6af8c17b85c"><td id="d^FL" class=""><strong>СБП (перевод по номеру телефона)</strong></td><td id="a&gt;IZ" class="">Дистанционно, до игры</td></tr></div><div style="display:contents" dir="ltr"><tr id="90087bd7-218e-4e70-8e5d-c87dfb5a0f6f"><td id="d^FL" class=""><strong>Безналичный расчёт (счёт)</strong></td><td id="a&gt;IZ" class="">Юридические лица, по договору</td></tr></div><div style="display:contents" dir="ltr"><tr id="c7b0f6c7-7d94-43e7-b1ed-2f6a1b806e00"><td id="d^FL" class=""><strong>Онлайн-оплата (сайт)</strong></td><td id="a&gt;IZ" class="">Если интеграция подключена</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="441942bc-ddf8-400d-ab0c-ba7a209a1f72" class="">2.2 Условия предоплаты</h2></div><div style="display:contents" dir="auto"><p id="b18bf868-88bd-463a-bf9a-1a3b1992ee00" class=""><strong>Предоплата обязательна</strong> в следующих случаях:</p></div><div style="display:contents" dir="auto"><ul id="708e205c-9f28-4863-8117-abfa9bafb991" class="bulleted-list"><li style="list-style-type:disc">Новый клиент (первое бронирование) — <strong>50% от стоимости</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="4de12b6d-24e2-4901-a174-e9387038af08" class="bulleted-list"><li style="list-style-type:disc">Бронь в пиковое время (пт–вс, вечер) — <strong>50% от стоимости</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="d6c39cf4-8d0d-46b3-8bd3-81a9a5d9e541" class="bulleted-list"><li style="list-style-type:disc">Любой клиент с историей неявок — <strong>100% предоплата</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="e439d1a8-7bcf-4193-b337-0aa20ff04326" class="bulleted-list"><li style="list-style-type:disc">Мероприятия (турнир, корпоратив) — <strong>50% при бронировании, 50% за 3 дня до события</strong></li></ul></div><div style="display:contents" dir="auto"><p id="dfbb6437-2c34-47ce-afe5-ddc1c7ca444a" class=""><strong>Постоянные клиенты</strong> с хорошей историей могут оплачивать <strong>по факту</strong> — по решению управляющего.</p></div><div style="display:contents" dir="auto"><h2 id="1e1576cf-1ff9-4879-a434-1fe52235da47" class="">2.3 Подтверждение оплаты</h2></div><div style="display:contents" dir="auto"><p id="8ea040a0-fa0e-42b1-9042-0e31a491ca5b" class="">Бронь считается <strong>подтверждённой</strong> в момент поступления оплаты на счёт или в кассу. Факт оплаты администратор фиксирует в системе. Клиенту отправляется <strong>письменное подтверждение</strong> (в мессенджер): дата, время, стоимость, способ оплаты.</p></div><div style="display:contents" dir="auto"><blockquote id="f51af2dc-c279-4be2-aae7-59618c545c58" class="">✅ Шаблон подтверждения: «Ваша бронь подтверждена! [Дата], [время], поле 8×8. Сумма оплачена: [сумма] руб. Ждём вас! Вопросы: [номер телефона]»</blockquote></div><div style="display:contents" dir="auto"><hr id="2fac7434-3ebe-4f00-8752-f4913e67f920"/></div><div style="display:contents" dir="auto"><h1 id="aa73f00a-b959-491f-b785-0279ec16fdba" class="">ЧАСТЬ 3. ОТМЕНЫ</h1></div><div style="display:contents" dir="auto"><h2 id="e8d3c68f-d27d-4971-ad6d-3616a748683e" class="">3.1 Политика отмен</h2></div><div style="display:contents" dir="ltr"><table id="07caf344-ddea-436e-b2e7-daa7abbbad14" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="9eaa4ba1-c255-4495-a810-a634ad79a548"><th id="&lt;DV=" class="simple-table-header-color simple-table-header">Время до игры</th><th id="Focy" class="simple-table-header-color simple-table-header">Условие возврата</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="d19d4f93-8f31-4387-bc4e-60597cc42eff"><td id="&lt;DV=" class=""><strong>Более 48 часов</strong></td><td id="Focy" class="">Полный возврат предоплаты</td></tr></div><div style="display:contents" dir="ltr"><tr id="82ed861d-9ac4-464a-bf5f-b1b2d59553f3"><td id="&lt;DV=" class=""><strong>От 24 до 48 часов</strong></td><td id="Focy" class="">Возврат 50% предоплаты ИЛИ перенос на другую дату</td></tr></div><div style="display:contents" dir="ltr"><tr id="2e5200c6-fc33-4fdc-862e-c4ff3939e780"><td id="&lt;DV=" class=""><strong>Менее 24 часов</strong></td><td id="Focy" class="">Возврат не производится. Возможен перенос (см. ниже)</td></tr></div><div style="display:contents" dir="ltr"><tr id="41dc1bb6-9f07-4687-b377-719cf5871618"><td id="&lt;DV=" class=""><strong>Неявка без предупреждения</strong></td><td id="Focy" class="">Предоплата не возвращается, перенос недоступен</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="195506e9-5f2b-4256-9dd2-afaa299720b8" class="">3.2 Порядок оформления отмены</h2></div><div style="display:contents" dir="auto"><ol type="1" id="7d492772-51ee-4313-bcaa-1cbec57c38ed" class="numbered-list" start="1"><li>Клиент сообщает об отмене <strong>письменно</strong> (мессенджер, SMS)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="4be09543-a37f-4768-abf2-09cd3480deab" class="numbered-list" start="2"><li>Администратор фиксирует время получения сообщения</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="131493a4-e814-458a-90d5-8c6802a33303" class="numbered-list" start="3"><li>Определяется условие возврата согласно таблице выше</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="a51442ab-980e-49f6-a34d-bb6ab992eb8f" class="numbered-list" start="4"><li>Слот освобождается в системе</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="e2041ff3-535a-4e2f-b39e-5b9e45d8d50a" class="numbered-list" start="5"><li>Возврат производится тем же способом, которым была принята оплата, в течение <strong>3 рабочих дней</strong></li></ol></div><div style="display:contents" dir="auto"><blockquote id="38b98b00-f53d-4226-8e9e-92e04226726e" class="">⚠️ Отмена по телефону без письменного подтверждения не фиксируется. Просите клиента написать.</blockquote></div><div style="display:contents" dir="auto"><hr id="1b03e07e-42f0-4ad5-938d-4a5d98883044"/></div><div style="display:contents" dir="auto"><h1 id="edc9be66-a41a-4180-b69f-a4906ac064fa" class="">ЧАСТЬ 4. ПЕРЕНОСЫ</h1></div><div style="display:contents" dir="auto"><h2 id="829d0afd-6d26-41c5-ba27-0d9cbccc3250" class="">4.1 Условия переноса</h2></div><div style="display:contents" dir="auto"><p id="2af5e6e4-fa1e-461f-b1ba-fa5c67150704" class="">Перенос — это изменение даты или времени брони без потери денег. Допускается при следующих условиях:</p></div><div style="display:contents" dir="auto"><ul id="1ab8cc05-ffcd-45ab-9cf0-bacdfc0aa4fb" class="bulleted-list"><li style="list-style-type:disc">Запрос поступил <strong>не менее чем за 24 часа</strong> до игры</li></ul></div><div style="display:contents" dir="auto"><ul id="6c3318ff-a9e2-4d5e-92db-0480997cc1ac" class="bulleted-list"><li style="list-style-type:disc">Новый слот доступен</li></ul></div><div style="display:contents" dir="auto"><ul id="71f0298e-6392-40db-916a-cd49d4ff9fd4" class="bulleted-list"><li style="list-style-type:disc">За последние 30 дней клиент уже делал <strong>не более 1 переноса</strong></li></ul></div><div style="display:contents" dir="auto"><blockquote id="383c6529-1c12-45cc-85c9-8f271146a8f5" class="">Клиент, сделавший 2 переноса за месяц, переходит на условие <strong>полной предоплаты</strong> для следующих бронирований.</blockquote></div><div style="display:contents" dir="auto"><h2 id="c24668dd-62ed-4380-9695-47c691a0a3b8" class="">4.2 Порядок оформления переноса</h2></div><div style="display:contents" dir="auto"><ol type="1" id="379187df-442e-46f1-9216-fdef5d5598cf" class="numbered-list" start="1"><li>Клиент сообщает о переносе <strong>письменно</strong>, указывает желаемую новую дату/время</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="f09d8923-c53e-479c-9f2c-3b536357606b" class="numbered-list" start="2"><li>Администратор проверяет доступность нового слота</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="a668c204-e22b-4877-9a8b-51254f05a2c3" class="numbered-list" start="3"><li>Фиксирует изменение в системе</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="ce6c8a24-260b-4e8c-8b39-4a33801c0524" class="numbered-list" start="4"><li>Отправляет клиенту подтверждение нового времени</li></ol></div><div style="display:contents" dir="auto"><h2 id="9f1c462d-1eaa-4343-ab9f-50dea8ad9c99" class="">4.3 Перенос по инициативе стадиона</h2></div><div style="display:contents" dir="auto"><p id="575fd43a-6179-4d2a-8b85-eec379985a22" class="">Если стадион вынужден перенести игру (технические причины, форс-мажор):</p></div><div style="display:contents" dir="auto"><ul id="42c5c213-a8f7-4538-93b6-60a57c1f28bb" class="bulleted-list"><li style="list-style-type:disc">Клиенту предлагается равноценный альтернативный слот</li></ul></div><div style="display:contents" dir="auto"><ul id="f20ada34-fb7d-4554-b0bf-038aa2ef2d1c" class="bulleted-list"><li style="list-style-type:disc">При отказе — <strong>полный возврат</strong> без штрафов</li></ul></div><div style="display:contents" dir="auto"><ul id="89819348-11ec-46e1-a6ec-2df6203295ef" class="bulleted-list"><li style="list-style-type:disc">Клиент уведомляется <strong>как можно раньше</strong>, минимум за <strong>3 часа</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="de531167-6413-4fcc-8eea-02f3d3260999"/></div><div style="display:contents" dir="auto"><h1 id="a8d9a591-a922-4343-a62a-89f24b24903f" class="">ЧАСТЬ 5. НЕЯВКИ</h1></div><div style="display:contents" dir="auto"><p id="64ed8f2d-ade5-4a5f-88ec-84dee8bb6af1" class=""><strong>Неявка</strong> — клиент не пришёл в забронированное время без предварительного предупреждения.</p></div><div style="display:contents" dir="auto"><p id="c3d4c269-71bb-44ea-b6e5-5ef5a250955b" class=""><strong>Действия администратора при неявке:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="767e6506-9400-4635-aa12-908f71ecb27b" class="numbered-list" start="1"><li>Ждать клиента <strong>15 минут</strong> после начала слота</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3af8ae20-f600-4d3a-88c3-f25152554710" class="numbered-list" start="2"><li>Попробовать дозвониться один раз</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="21b820c4-269b-4383-865d-95b6cc091ee0" class="numbered-list" start="3"><li>Если нет ответа — зафиксировать неявку в системе, слот помечается как «завершённый / неявка»</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="aabded3c-3030-44c0-83ff-fbd056aecd07" class="numbered-list" start="4"><li>Предоплата не возвращается</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="cda81b51-c0ee-4baf-a81a-379629ff07ba" class="numbered-list" start="5"><li>При повторной неявке — перевести клиента на условие <strong>100% предоплаты</strong></li></ol></div><div style="display:contents" dir="auto"><hr id="7c25dbc6-7a4d-49ab-b732-0839aaab0c2d"/></div><div style="display:contents" dir="auto"><h1 id="dd1bb44a-91bc-492e-844b-a01e967099b5" class="">ЧАСТЬ 6. ИСКЛЮЧЕНИЯ И ОСОБЫЕ СЛУЧАИ</h1></div><div style="display:contents" dir="auto"><p id="3e13e4fc-9658-4d8d-ba33-bcdf57550416" class=""><strong>Форс-мажор</strong> (отключение света, авария, погодные условия): клиент получает полный перенос или возврат без санкций. Решение принимает управляющий.</p></div><div style="display:contents" dir="auto"><p id="bda9bd27-763d-4f3b-aed1-ea17d88352e4" class=""><strong>VIP-клиент / постоянный арендатор</strong>: условия могут быть скорректированы индивидуально — только по письменному согласованию с управляющим.</p></div><div style="display:contents" dir="auto"><p id="8b37ca7d-bc33-4797-8405-bb790e7e5951" class=""><strong>Двойная бронь</strong> (техническая ошибка): приоритет отдаётся тому, кто <strong>первым оплатил</strong>. Второму клиенту предлагается альтернативный слот или полный возврат. Управляющий лично звонит с извинениями.</p></div><div style="display:contents" dir="auto"><hr id="87e0ea96-7296-4684-b206-e5d51de05013"/></div><div style="display:contents" dir="auto"><h1 id="0269c15c-7e11-4b32-aff1-d09b7c64d430" class="">ЧАСТЬ 7. ФИКСАЦИЯ И ОТЧЁТНОСТЬ</h1></div><div style="display:contents" dir="auto"><p id="2e3b2579-4b9d-4c56-87e2-15295d974e41" class="">Каждый администратор обязан:</p></div><div style="display:contents" dir="auto"><ul id="b188e715-fd78-4f78-85cb-7547a48b108f" class="bulleted-list"><li style="list-style-type:disc">Все брони вносить в систему в момент принятия заявки</li></ul></div><div style="display:contents" dir="auto"><ul id="75c6734f-7ef2-48f4-b950-b679e234ef04" class="bulleted-list"><li style="list-style-type:disc">Фиксировать статус оплаты сразу при получении</li></ul></div><div style="display:contents" dir="auto"><ul id="e7772e66-48fe-4948-a5f8-97b018c5cdc1" class="bulleted-list"><li style="list-style-type:disc">Отмены и переносы отражать в системе немедленно</li></ul></div><div style="display:contents" dir="auto"><ul id="c1d32930-19cb-4048-8721-94eb80549bb3" class="bulleted-list"><li style="list-style-type:disc">Неявки записывать в журнал смены с указанием клиента и времени</li></ul></div><div style="display:contents" dir="auto"><p id="f3a69678-5fa9-4f27-bb2a-7121b4a44896" class="">Еженедельно управляющий проверяет:</p></div><div style="display:contents" dir="auto"><ul id="6e065b9d-fc0c-450f-8f7e-36657dc07391" class="bulleted-list"><li style="list-style-type:disc">Количество отмен и переносов за неделю</li></ul></div><div style="display:contents" dir="auto"><ul id="b4754c2b-8e09-4765-a6c9-654619baf679" class="bulleted-list"><li style="list-style-type:disc">Количество неявок</li></ul></div><div style="display:contents" dir="auto"><ul id="534956e0-58d7-43a4-b4a7-fe9767e69451" class="bulleted-list"><li style="list-style-type:disc">Клиентов с повторными нарушениями</li></ul></div><div style="display:contents" dir="auto"><hr id="05401537-da58-4633-a00c-1f33dd8bd217"/></div><div style="display:contents" dir="auto"><h1 id="97f49a68-709b-406c-886c-8dcd8094f958" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="deb565fc-e444-4ea2-b2f0-130fd0b2d308" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="0a1aaf7a-6f0c-47a4-a537-ad2e9495fd26"><th id="p}=a" class="simple-table-header-color simple-table-header">Дата</th><th id="fDVL" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="SU[`" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="0f9ddb1d-bb46-4b04-9630-29da5ce52ea5"><td id="p}=a" class="">11.03.2026</td><td id="fDVL" class="">Создание документа</td><td id="SU[`" class="">Управляющий</td></tr></div><div style="display:contents" dir="ltr"><tr id="a4ecf412-23cc-4e4c-a921-a16a588c69d7"><td id="p}=a" class="">11.03.2026</td><td id="fDVL" class="">Исправлены упоминания WhatsApp/Telegram → мессенджер</td><td id="SU[`" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>📢 3.7 Донесение правил до клиентов и команды</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="320beaa8-6364-810d-9ca9-d655c6d65896" class="page sans"><header><h1 class="page-title" dir="auto">📢 3.7 Донесение правил до клиентов и команды</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="2cc46bdc-9858-4f0b-be64-cbf99ca12584" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="61536ec4-52b0-4176-8dc3-b03c7e9a66c8" class="">💡 Этот документ описывает, как правила стадиона «Арена» доносятся до клиентов и персонала: шаблоны сообщений, памятки на объекте, инструктаж команды. Обязателен к изучению для администраторов и управляющего.</blockquote></div><div style="display:contents" dir="auto"><p id="7e0d22b1-fde3-4a67-959e-cfcca74f064c" class=""><strong>Версия:</strong> 1.0  </p></div><div style="display:contents" dir="auto"><p id="e940880e-5abe-405f-80b5-ddf1a2dccf5a" class=""><strong>Статус:</strong> Действующий  </p></div><div style="display:contents" dir="auto"><p id="d75f13d1-b1cb-40b5-b512-d9a00ec0ab55" class=""><strong>Ответственный:</strong> Управляющий</p></div><div style="display:contents" dir="auto"><hr id="9e923a75-3435-4be5-a9fd-ca174fd9b993"/></div><div style="display:contents" dir="auto"><h1 id="ab35e941-a9e4-48fa-b79b-f608c1cf517e" class="">ЧАСТЬ 1. ДОНЕСЕНИЕ ПРАВИЛ ДО КЛИЕНТОВ</h1></div><div style="display:contents" dir="auto"><h2 id="807382c6-a53d-44db-80e3-43f45bdc8ecf" class="">1.1 Точки контакта с клиентом</h2></div><div style="display:contents" dir="auto"><p id="86bf11a4-64bb-44ac-a5ec-ba4a89e85920" class="">Правила сообщаются клиенту в нескольких точках:</p></div><div style="display:contents" dir="ltr"><table id="2d775880-dade-449b-b7ef-9ed509b64420" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="79b248fa-2bf2-465a-9df2-4050e565b99b"><th id="E[^R" class="simple-table-header-color simple-table-header">Момент</th><th id="w]:P" class="simple-table-header-color simple-table-header">Способ</th><th id="TXih" class="simple-table-header-color simple-table-header">Ответственный</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="9afa213a-5734-40f7-9d56-92288073450a"><td id="E[^R" class="">При первом бронировании</td><td id="w]:P" class="">Сообщение в мессенджер (шаблон)</td><td id="TXih" class="">Администратор</td></tr></div><div style="display:contents" dir="ltr"><tr id="0e65dc37-5674-4f5e-816f-4a8f58f2cd3d"><td id="E[^R" class="">За день до игры</td><td id="w]:P" class="">Напоминание с ключевыми правилами</td><td id="TXih" class="">Администратор</td></tr></div><div style="display:contents" dir="ltr"><tr id="9fcfd02f-2ff0-4ef7-a924-29f00d30e2de"><td id="E[^R" class="">При входе на объект</td><td id="w]:P" class="">Информационные стенды</td><td id="TXih" class="">Объект</td></tr></div><div style="display:contents" dir="ltr"><tr id="97f7565b-2b0d-4922-964f-522bfc83b1f3"><td id="E[^R" class="">При подписании договора (лиги, школы)</td><td id="w]:P" class="">Приложение к договору</td><td id="TXih" class="">Коммерческий блок</td></tr></div><div style="display:contents" dir="ltr"><tr id="45dbd268-06d0-4c4b-ac8c-dc07500e766f"><td id="E[^R" class="">При возникновении нарушения</td><td id="w]:P" class="">Устное предупреждение + ссылка на правила</td><td id="TXih" class="">Администратор</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="0c322976-ccd7-4041-9d99-319ce0bae932"/></div><div style="display:contents" dir="auto"><h2 id="eaa17181-5e9e-4145-abb6-5e71a71d32f3" class="">1.2 Шаблоны сообщений клиентам</h2></div><div style="display:contents" dir="auto"><blockquote id="f15284e2-a8e3-448d-adcd-159033737bbd" class="">ℹ️ Заполните значения в [ ] перед отправкой. Разорните нужный шаблон, скопируйте текст и отправьте клиенту.</blockquote></div><div style="display:contents" dir="auto"><ul id="e0fab1ab-9b47-4799-89e0-aa9673514945" class="toggle"><li><details open=""><summary>📨 Шаблон 1 — Подтверждение брони (отправляется сразу после оплаты)</summary><div style="display:contents" dir="auto"><p id="0fdf76b0-e60e-4c1f-905c-6e7f327c1487" class="">✅ Ваша бронь подтверждена!</p></div><div style="display:contents" dir="auto"><p id="82c518ca-708f-44ca-a18a-0c6ca65dc619" class="">📅 [Дата], [время]</p></div><div style="display:contents" dir="auto"><p id="6955ed39-c0eb-4cb4-b47c-0a6632d7fe0e" class="">⚽ Стадион «Арена», поле 8×8</p></div><div style="display:contents" dir="auto"><p id="df7cc2bc-b959-4b3b-a174-f01f61b189d6" class="">💳 Оплачено: [сумма] руб.</p></div><div style="display:contents" dir="auto"><p id="2487abcf-be1d-4073-b8a0-31a69d939269" class="">Напоминаем о правилах:</p></div><div style="display:contents" dir="auto"><ul id="e7d5712c-941e-483f-8c8c-b53f3b6df71a" class="bulleted-list"><li style="list-style-type:disc">Обувь: сороконожки или кроссовки (без уличной обуви и шипов)</li></ul></div><div style="display:contents" dir="auto"><ul id="a897d78d-9b40-4bf0-a3cf-7853ffec5a3d" class="bulleted-list"><li style="list-style-type:disc">Выход на поле — за 5 минут до начала</li></ul></div><div style="display:contents" dir="auto"><ul id="e47e58aa-6a9a-4092-9d71-064fa0df2043" class="bulleted-list"><li style="list-style-type:disc">Поле освобождается строго в конце слота</li></ul></div><div style="display:contents" dir="auto"><ul id="6e4a2d07-c332-44f3-ad6a-8524272afac7" class="bulleted-list"><li style="list-style-type:disc">Алкоголь и курение на поле — запрещены</li></ul></div><div style="display:contents" dir="auto"><p id="7a006126-53aa-4376-889d-cbb93ec8ed8d" class="">Вопросы: [номер телефона]</p></div><div style="display:contents" dir="auto"><p id="1643482d-b30f-45a5-80aa-572eb3568f6d" class="">До встречи! 🏟️</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="ec2894f4-10f1-4a58-adba-f4656217b446" class="toggle"><li><details open=""><summary>📨 Шаблон 2 — Напоминание за день до игры</summary><div style="display:contents" dir="auto"><p id="eed51a98-b00d-452e-8c9b-24e8626e4440" class="">⏰ Напоминаем о вашей игре завтра!</p></div><div style="display:contents" dir="auto"><p id="85263cc5-830d-4cd6-b310-ab7a6614ed73" class="">📅 [Дата], [время]</p></div><div style="display:contents" dir="auto"><p id="e4c98dfd-0542-40c3-9e26-8096217c7677" class="">⚽ Стадион «Арена»</p></div><div style="display:contents" dir="auto"><p id="6f37e4d8-ec91-4a04-a016-ed68d4f43e81" class="">Не забудьте:</p></div><div style="display:contents" dir="auto"><ul id="93db4b0b-a844-4691-ab60-146057b9d262" class="bulleted-list"><li style="list-style-type:disc">Спортивная обувь (сороконожки или кроссовки)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c24203a-c620-4c56-a46f-fafc4cc7ff7e" class="bulleted-list"><li style="list-style-type:disc">Прийти за 5 минут до начала</li></ul></div><div style="display:contents" dir="auto"><ul id="b4dc4653-8418-4044-9a2c-768e33d94b4d" class="bulleted-list"><li style="list-style-type:disc">Если планы изменились — сообщите нам заранее</li></ul></div><div style="display:contents" dir="auto"><p id="5f7b589c-d01e-4665-a70d-7f7a3c77574f" class="">Ждём вас! 🏟️</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="260acdd2-5fa1-497e-a282-903e7fe24376" class="toggle"><li><details open=""><summary>📨 Шаблон 3 — Ответ новому клиенту</summary><div style="display:contents" dir="auto"><p id="955bd48f-dfcf-45c7-9be0-2c45ce5e8bab" class="">Добрый день! 👋</p></div><div style="display:contents" dir="auto"><p id="144c561f-87d7-44fb-87c8-2ea9f5a2be60" class="">Стадион «Арена» — поле 8×8 с искусственным покрытием.</p></div><div style="display:contents" dir="auto"><p id="4a98e760-2bbf-496e-95bb-42fac4928278" class="">💰 Стоимость аренды: [цена] руб./час</p></div><div style="display:contents" dir="auto"><p id="9aba0f16-f328-4f29-921b-5a4e140299ec" class="">📅 Свободные слоты: [указать актуальные слоты перед отправкой]</p></div><div style="display:contents" dir="auto"><p id="cd051d8f-c38d-4ae1-88c7-cd8141ad2d01" class="">Основные правила:</p></div><div style="display:contents" dir="auto"><ul id="b0295232-b4bf-4360-b0ac-e972ce65521c" class="bulleted-list"><li style="list-style-type:disc">Минимальная аренда — 1 час</li></ul></div><div style="display:contents" dir="auto"><ul id="80aa17c4-03f5-4934-a3c6-d1f22db9f703" class="bulleted-list"><li style="list-style-type:disc">Обувь: сороконожки или кроссовки</li></ul></div><div style="display:contents" dir="auto"><ul id="a4fd4988-37b5-4283-8183-3259a99c4996" class="bulleted-list"><li style="list-style-type:disc">Предоплата для первого бронирования — 50%</li></ul></div><div style="display:contents" dir="auto"><ul id="54006d45-01ad-40e1-8e64-8f3f3d7a964b" class="bulleted-list"><li style="list-style-type:disc">Отмена менее чем за 24 часа — без возврата</li></ul></div><div style="display:contents" dir="auto"><p id="3d47e435-b1b7-4a85-b9bb-5b854bb17707" class="">Для брони напишите желаемую дату и время — уточним доступность! ✅</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="305f57f8-23b5-4865-9891-4b38608cf9f4" class="toggle"><li><details open=""><summary>📨 Шаблон 4 — Отмена по инициативе стадиона</summary><div style="display:contents" dir="auto"><p id="801bec2c-87fd-44d9-bc00-c9d1923814c5" class="">⚠️ Уважаемый [имя],</p></div><div style="display:contents" dir="auto"><p id="b1be2067-bd96-4ca6-b215-ff23bfe15359" class="">К сожалению, вынуждены сообщить, что ваша игра [дата] в [время] не может состояться по техническим причинам.</p></div><div style="display:contents" dir="auto"><p id="eb9cd48d-5a75-4170-b6b6-962d1106513e" class="">Мы предлагаем:</p></div><div style="display:contents" dir="auto"><ul id="5bcdc651-bd7c-49b6-a8e2-5236e61a3a46" class="bulleted-list"><li style="list-style-type:disc">Перенос на [альтернативная дата/время]</li></ul></div><div style="display:contents" dir="auto"><ul id="bd8c0f1a-fd9b-4354-b567-7cd7c012fa9d" class="bulleted-list"><li style="list-style-type:disc">Полный возврат предоплаты</li></ul></div><div style="display:contents" dir="auto"><p id="672b0190-69e4-46f7-9cf9-4fb38cabc3cd" class="">Приносим искренние извинения за неудобство. Пожалуйста, сообщите, какой вариант вам подходит.</p></div><div style="display:contents" dir="auto"><p id="ddba66a5-b459-4e02-97aa-8dfd97ffe2f3" class="">[Имя управляющего], стадион «Арена»</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="bd157095-00ac-4557-af71-4f9e37e2d6bd" class="toggle"><li><details open=""><summary>📨 Шаблон 5 — Предупреждение клиенту с историей нарушений</summary><div style="display:contents" dir="auto"><p id="5edb219a-7531-45e1-a567-f47307e829c0" class="">Добрый день!</p></div><div style="display:contents" dir="auto"><p id="1e7124e8-baca-4b6a-a0b8-d6e85823e5c9" class="">Хотим обратить ваше внимание, что у вас зафиксированы [неявка / нарушение правил] [дата].</p></div><div style="display:contents" dir="auto"><p id="76f72899-1682-4e27-bdb7-f38badbbe3ec" class="">В соответствии с нашими правилами, следующие бронирования будут возможны только при <strong>100% предоплате</strong>.</p></div><div style="display:contents" dir="auto"><p id="2204e3ce-323a-4266-b65f-c96f68d7a9f4" class="">Если у вас есть вопросы — мы готовы обсудить.</p></div><div style="display:contents" dir="auto"><p id="21f58f35-f76a-4bca-ba00-80bcf55a4656" class="">Стадион «Арена»</p></div></details></li></ul></div><div style="display:contents" dir="auto"><hr id="a41a4bc3-8fb3-411f-887d-ef01d1e56a9c"/></div><div style="display:contents" dir="auto"><h1 id="b57e7776-3b00-4e61-9242-902e338c81cc" class="">ЧАСТЬ 2. ПАМЯТКИ НА ОБЪЕКТЕ</h1></div><div style="display:contents" dir="auto"><h2 id="023008af-ae31-4afe-b2ba-e3d1952836fa" class="">2.1 Перечень материалов</h2></div><div style="display:contents" dir="auto"><p id="02191eac-f17d-4842-9ec9-f7ba0a0b920f" class="">На объекте размещаются следующие информационные материалы:</p></div><div style="display:contents" dir="ltr"><table id="adc1b18e-503a-41cb-b237-7f08398e698a" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="42d70fd2-36dc-4141-8c97-7ddb81b954b3"><th id="LYgi" class="simple-table-header-color simple-table-header">Материал</th><th id="yalZ" class="simple-table-header-color simple-table-header">Место размещения</th><th id="fIY=" class="simple-table-header-color simple-table-header">Формат</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="d082cbe7-c432-4cb2-9e82-cb2579f7686a"><td id="LYgi" class="">Правила поведения на поле</td><td id="yalZ" class="">Вход на поле (с обеих сторон)</td><td id="fIY=" class="">А3, ламинированный</td></tr></div><div style="display:contents" dir="ltr"><tr id="69437464-0577-46cf-b580-fd208a142a35"><td id="LYgi" class="">Правила пользования раздевалкой</td><td id="yalZ" class="">Внутри каждой раздевалки</td><td id="fIY=" class="">А4, ламинированный</td></tr></div><div style="display:contents" dir="ltr"><tr id="6e3da3d9-78c9-40fa-b8ed-135cc7d87433"><td id="LYgi" class="">Запрет на уличную обувь</td><td id="yalZ" class="">Вход на поле</td><td id="fIY=" class="">Пиктограмма + текст</td></tr></div><div style="display:contents" dir="ltr"><tr id="ed83d97e-9ae2-4a60-a2a0-645c517b8c45"><td id="LYgi" class="">Информация о возврате и бронировании</td><td id="yalZ" class="">Стойка рецепшн</td><td id="fIY=" class="">А4 / флаер</td></tr></div><div style="display:contents" dir="ltr"><tr id="cd1d05bf-6146-4ec1-bb3f-5b3c2b86ccef"><td id="LYgi" class="">Экстренные контакты и инструкция при травме</td><td id="yalZ" class="">Рецепшн, раздевалки</td><td id="fIY=" class="">А4</td></tr></div><div style="display:contents" dir="ltr"><tr id="80a0e40a-4ae5-459d-92a0-69b61923a159"><td id="LYgi" class="">QR-код на полные правила (сайт/Notion)</td><td id="yalZ" class="">Стенд рецепшн, вход</td><td id="fIY=" class="">Наклейка</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="0f5ec90f-1ef0-493e-8b24-35d290115627" class="">2.2 Краткая памятка на поле (текст для печати)</h2></div><div style="display:contents" dir="auto"><hr id="c35c63be-4548-4b31-9e4d-aaa4b4673203"/></div><div style="display:contents" dir="auto"><p id="2aa11e5b-7fcb-4c75-863f-fbd6bd03d9eb" class=""><strong>⚽ ПРАВИЛА СТАДИОНА «АРЕНА»</strong></p></div><div style="display:contents" dir="auto"><p id="a2ef579d-dec2-448e-b2bb-a1c509fae1f6" class="">✅ Разрешено:</p></div><div style="display:contents" dir="auto"><ul id="0d992828-09d0-4483-94bf-991b94228354" class="bulleted-list"><li style="list-style-type:disc">Сороконожки и кроссовки</li></ul></div><div style="display:contents" dir="auto"><ul id="64960d6a-65cf-4515-979a-614cdebd36b8" class="bulleted-list"><li style="list-style-type:disc">Спортивная форма</li></ul></div><div style="display:contents" dir="auto"><ul id="5e58e434-3d7c-4619-b21a-47b43269c00c" class="bulleted-list"><li style="list-style-type:disc">Съёмка для личного использования</li></ul></div><div style="display:contents" dir="auto"><p id="319a8e93-da07-48a0-ac36-8aabec1ce037" class="">❌ Запрещено:</p></div><div style="display:contents" dir="auto"><ul id="fa2569b8-4bc7-4c1e-990c-4f8be15c1f5c" class="bulleted-list"><li style="list-style-type:disc">Уличная обувь, шипы</li></ul></div><div style="display:contents" dir="auto"><ul id="d677f41e-ffaf-47e1-a365-3c4d86070fa6" class="bulleted-list"><li style="list-style-type:disc">Алкоголь и курение</li></ul></div><div style="display:contents" dir="auto"><ul id="e4442f9c-b245-42de-9032-a3ada821f0f8" class="bulleted-list"><li style="list-style-type:disc">Агрессия и грубая игра</li></ul></div><div style="display:contents" dir="auto"><ul id="0c78720a-d936-4bf9-baa6-0e4d4673579d" class="bulleted-list"><li style="list-style-type:disc">Въезд на поле на самокате / велосипеде</li></ul></div><div style="display:contents" dir="auto"><ul id="186a8e13-3afc-4f54-bf51-98a060017798" class="bulleted-list"><li style="list-style-type:disc">Съёмка в раздевалках</li></ul></div><div style="display:contents" dir="auto"><p id="19130078-4aaa-4170-b4ab-6f48f129acd0" class="">Выход на поле — за 5 минут до начала  </p></div><div style="display:contents" dir="auto"><p id="f6c27969-42e9-47c5-bb46-8ce812873202" class="">Освобождение поля — строго по окончании слота</p></div><div style="display:contents" dir="auto"><p id="615b37e8-7c81-43fd-b597-f241b7161eb7" class="">Вопросы и нарушения → администратор на рецепшн</p></div><div style="display:contents" dir="auto"><hr id="8ca1cc57-3f99-4329-a724-f9c33fa29f03"/></div><div style="display:contents" dir="auto"><h2 id="5f7ad10b-5660-4b15-85a7-f7bda6f10f59" class="">2.3 Памятка в раздевалке (текст для печати)</h2></div><div style="display:contents" dir="auto"><hr id="7939a3ac-a020-4a3e-b37b-ffef4480b66e"/></div><div style="display:contents" dir="auto"><p id="257bbb56-eab1-4d1f-bc77-38ced4eb645f" class=""><strong>🚿 РАЗДЕВАЛКА — ПРАВИЛА</strong></p></div><div style="display:contents" dir="auto"><ul id="0cf3a766-505d-4eeb-961c-83a90c230d32" class="bulleted-list"><li style="list-style-type:disc">Убери за собой: мусор в урну, мокрые полотенца убрать</li></ul></div><div style="display:contents" dir="auto"><ul id="93e3f3ad-5272-421f-82e6-bf5620ce3bf2" class="bulleted-list"><li style="list-style-type:disc">Ценные вещи — при себе. Стадион за пропажу не отвечает.</li></ul></div><div style="display:contents" dir="auto"><ul id="f0600206-2e4e-4984-99bf-e1bc5e1cc35c" class="bulleted-list"><li style="list-style-type:disc">Курение и алкоголь — запрещены</li></ul></div><div style="display:contents" dir="auto"><ul id="6b7d932d-866d-448f-9e6c-10ac311097b0" class="bulleted-list"><li style="list-style-type:disc">Съёмка — строго запрещена</li></ul></div><div style="display:contents" dir="auto"><ul id="bb39bd4f-7f1b-47c3-8d48-5bf26d668f6f" class="bulleted-list"><li style="list-style-type:disc">Раздевалку сдать администратору по окончании</li></ul></div><div style="display:contents" dir="auto"><p id="f3345c55-af22-4e98-8d7f-7ae309883235" class="">При обнаружении поломки или загрязнения — сообщи на рецепшн</p></div><div style="display:contents" dir="auto"><hr id="e9dfdec6-0410-47d3-a435-afb1a66f7de0"/></div><div style="display:contents" dir="auto"><h1 id="b92acdbe-ef4f-4d0f-9bcf-bb3ad01fa163" class="">ЧАСТЬ 3. ИНСТРУКТАЖ ПЕРСОНАЛА</h1></div><div style="display:contents" dir="auto"><h2 id="297e32bc-8058-4858-8d54-6baf90c868a7" class="">3.1 Кто проходит инструктаж</h2></div><div style="display:contents" dir="auto"><ul id="2b4b77fc-2a03-43a4-aac6-12db177b93eb" class="bulleted-list"><li style="list-style-type:disc">Все администраторы — до первой смены</li></ul></div><div style="display:contents" dir="auto"><ul id="aefcb0d1-5916-43d9-9f87-bc6ab0c27d29" class="bulleted-list"><li style="list-style-type:disc">Новые сотрудники — в первые 3 дня работы</li></ul></div><div style="display:contents" dir="auto"><ul id="5cb49d02-5a63-4fff-ba16-1c43c306da25" class="bulleted-list"><li style="list-style-type:disc">Весь персонал — повторный инструктаж раз в 3 месяца</li></ul></div><div style="display:contents" dir="auto"><h2 id="caf62a25-3824-4c52-be7d-5533801a5db9" class="">3.2 Что входит в инструктаж</h2></div><div style="display:contents" dir="auto"><p id="e9e71826-1c54-495a-a868-9ff02d75c21e" class=""><strong>Блок 1. Правила для клиентов (теория)</strong></p></div><div style="display:contents" dir="auto"><ul id="f5dc35a4-083e-47b8-8856-3402d8b8dcea" class="bulleted-list"><li style="list-style-type:disc">Полный текст правил поведения на стадионе</li></ul></div><div style="display:contents" dir="auto"><ul id="c2f340af-2cda-49de-80df-6b5276fb813c" class="bulleted-list"><li style="list-style-type:disc">Регламент бронирования, оплаты и отмен</li></ul></div><div style="display:contents" dir="auto"><ul id="ebdba401-a7f1-4363-b28a-23b8921030eb" class="bulleted-list"><li style="list-style-type:disc">Регламент для лиг, школ, корпоративов</li></ul></div><div style="display:contents" dir="auto"><ul id="bcca9c83-e35a-4a0d-a88c-2f41fa20ce0b" class="bulleted-list"><li style="list-style-type:disc">Медиа-регламент</li></ul></div><div style="display:contents" dir="auto"><p id="fa7f4bdd-f25f-4a1d-879a-281c176d4b7a" class=""><strong>Блок 2. Практика работы с клиентами</strong></p></div><div style="display:contents" dir="auto"><ul id="2e856e5c-f613-4cb3-9a8c-f96ca05547de" class="bulleted-list"><li style="list-style-type:disc">Как объяснить правило без конфликта</li></ul></div><div style="display:contents" dir="auto"><ul id="1d5fb501-edb8-4da5-a286-e71c3d673474" class="bulleted-list"><li style="list-style-type:disc">Как реагировать на нарушение (алгоритм)</li></ul></div><div style="display:contents" dir="auto"><ul id="f6fe9202-cea9-4546-9f36-8b169c848bb2" class="bulleted-list"><li style="list-style-type:disc">Когда звать управляющего</li></ul></div><div style="display:contents" dir="auto"><ul id="50fc07e9-84f7-43b3-8afa-e57c5c45f151" class="bulleted-list"><li style="list-style-type:disc">Как использовать шаблоны сообщений</li></ul></div><div style="display:contents" dir="auto"><p id="d7fa7e42-e134-4bbf-9546-5edc54da6607" class=""><strong>Блок 3. Нестандартные ситуации</strong></p></div><div style="display:contents" dir="auto"><ul id="a9d598ad-168a-44fa-a935-c67bf845950f" class="bulleted-list"><li style="list-style-type:disc">Клиент отказывается выполнять правила</li></ul></div><div style="display:contents" dir="auto"><ul id="2f75eddc-43a9-4f00-90fe-45a8b29fea62" class="bulleted-list"><li style="list-style-type:disc">Конфликт между командами</li></ul></div><div style="display:contents" dir="auto"><ul id="ba808a26-4803-43e2-923b-07f6dab4316d" class="bulleted-list"><li style="list-style-type:disc">Нарушение, требующее удаления с объекта</li></ul></div><div style="display:contents" dir="auto"><ul id="b6316ceb-9658-4ca5-abc9-c6ff305297ac" class="bulleted-list"><li style="list-style-type:disc">Травма на поле</li></ul></div><div style="display:contents" dir="auto"><h2 id="0d0c582b-4e0e-439f-9223-bf1d82c897e5" class="">3.3 Алгоритм реакции администратора на нарушение</h2></div><div style="display:contents" dir="auto"><ol type="1" id="68bf4043-6e1f-4673-a0d7-80e05b08c102" class="numbered-list" start="1"><li><strong>Зафиксировать</strong> — отметить нарушение и время</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="85f334dd-ecff-497c-9bcd-baa9fb293162" class="numbered-list" start="2"><li><strong>Подойти спокойно</strong> — без агрессии и угроз</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="d7654a55-2ea4-4341-8fac-e2a45d0a5240" class="numbered-list" start="3"><li><strong>Назвать правило</strong> — «У нас на объекте запрещено [действие]»</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="0bc80ffd-2ee0-4d96-9712-e4a2cc4a4bb9" class="numbered-list" start="4"><li><strong>Дать возможность исправить</strong> — предупреждение</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="e01b5234-d00f-4522-a26d-0c501b65cb1f" class="numbered-list" start="5"><li><strong>При повторе</strong> — предупредить об удалении</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="826676e0-7874-4511-a48f-9768f07f665d" class="numbered-list" start="6"><li><strong>При удалении</strong> — позвать управляющего, зафиксировать в журнале</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="b9d2cf4d-ba91-4392-a69a-568fdc7ed9a8" class="numbered-list" start="7"><li><strong>Не вступать в спор</strong> — спорные вопросы решает управляющий</li></ol></div><div style="display:contents" dir="auto"><blockquote id="ee1c5a81-0f0e-4a88-98ab-6d1b39f3a4f6" class="">⚠️ Администратор не должен принимать решение об удалении клиента самостоятельно, если клиент не создаёт явную угрозу безопасности. В остальных случаях — вызов управляющего.</blockquote></div><div style="display:contents" dir="auto"><h2 id="3e31a853-54f2-4aad-bb3d-839e6c252072" class="">3.4 Аттестация по правилам</h2></div><div style="display:contents" dir="auto"><p id="17ddd9df-2569-47de-b146-976eb91dd171" class="">После инструктажа администратор отвечает на 10 вопросов-кейсов. Примеры:</p></div><div style="display:contents" dir="auto"><ul id="69dbb489-ede4-4371-9bdb-ec5d6978e585" class="bulleted-list"><li style="list-style-type:disc">Клиент вышел на поле в уличных кроссовках. Ваши действия?</li></ul></div><div style="display:contents" dir="auto"><ul id="7655b839-0289-43d5-955a-de3e0f455ddd" class="bulleted-list"><li style="list-style-type:disc">Команда задержалась на поле на 10 минут после окончания слота. Ваши действия?</li></ul></div><div style="display:contents" dir="auto"><ul id="b6f1b408-7a68-43b2-95d9-51ef866d5041" class="bulleted-list"><li style="list-style-type:disc">Клиент требует возврат денег за отмену за 3 часа до игры. Ваши действия?</li></ul></div><div style="display:contents" dir="auto"><ul id="cdefe385-6471-4114-9a8f-6525ce3067b3" class="bulleted-list"><li style="list-style-type:disc">Родитель зашёл в раздевалку, где переодеваются дети другой команды. Ваши действия?</li></ul></div><div style="display:contents" dir="auto"><ul id="e1ba81bf-af2b-420c-8309-386765cc4ef3" class="bulleted-list"><li style="list-style-type:disc">Клиент снимает на камеру детскую тренировку без спроса. Ваши действия?</li></ul></div><div style="display:contents" dir="auto"><p id="285e42d5-307b-4c54-8fcd-9cfcd3e749b5" class="">Для допуска к самостоятельной смене необходимо <strong>ответить правильно на 8 из 10 вопросов</strong>.</p></div><div style="display:contents" dir="auto"><h2 id="4f1ae70d-ed06-409a-8c59-06ffef4b86d1" class="">3.5 Обновление правил</h2></div><div style="display:contents" dir="auto"><p id="49774f36-c57d-4a18-b6a0-0636f99b5d9d" class="">При изменении любого регламента:</p></div><div style="display:contents" dir="auto"><ul id="49966042-1af9-4522-80c8-eae99c9189ab" class="bulleted-list"><li style="list-style-type:disc">Управляющий уведомляет команду в рабочем чате</li></ul></div><div style="display:contents" dir="auto"><ul id="37f8d0cd-16d4-4f59-bca7-6a4d128a501c" class="bulleted-list"><li style="list-style-type:disc">Все сотрудники подтверждают ознакомление</li></ul></div><div style="display:contents" dir="auto"><ul id="2510d5b8-e8b1-447e-a2fa-a4db3d78b1b5" class="bulleted-list"><li style="list-style-type:disc">Обновлённая версия размещается в Notion и распечатывается на объекте</li></ul></div><div style="display:contents" dir="auto"><ul id="083041be-7251-4d46-a86b-68b7798b8cac" class="bulleted-list"><li style="list-style-type:disc">Дата обновления фиксируется в шапке документа</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

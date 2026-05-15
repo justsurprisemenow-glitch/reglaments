@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>🗓️ 2.2 Сценарии работы стадиона</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="321beaa8-6364-8153-9e2f-e3b4529d568f" class="page sans"><header><h1 class="page-title" dir="auto">🗓️ 2.2 Сценарии работы стадиона</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="84d78c4a-6a44-4dfa-9647-6dc62c3f081d" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="1722c823-4d41-4af1-be27-f1702f87fa12" class="">💡 Этот раздел описывает, как именно работает стадион в каждом из типовых режимов. Каждый сценарий — это пошаговый алгоритм для команды: кто что делает, в каком порядке, на что обращать внимание.</blockquote></div><div style="display:contents" dir="auto"><p id="8d2311d6-213f-470d-bc44-5a0b74b5f59a" class=""><strong>Версия:</strong> 1.0 | <strong>Статус:</strong> Действующий | <strong>Ответственный:</strong> Администратор стадиона / Операционная команда</p></div><div style="display:contents" dir="auto"><hr id="3de8e1f5-f103-40c9-b890-e1ac1236a5de"/></div><div style="display:contents" dir="auto"><h2 id="e6d3016f-2e52-4562-b966-6ff20f81fa75" class="">ОГЛАВЛЕНИЕ</h2></div><div style="display:contents" dir="auto"><ol type="1" id="97df8397-cdb5-4e94-b8ca-b98a68ea67b8" class="numbered-list" start="1"><li>Обычный будний день</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9f240853-c3c9-4e6f-b566-dc0b1d4a53b8" class="numbered-list" start="2"><li>Выходной день</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="dc165d62-1270-4fcf-abf0-b1f5e49da5e5" class="numbered-list" start="3"><li>Турнирный день</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="30a57149-fd27-4ec1-a4fa-505109633193" class="numbered-list" start="4"><li>Корпоративное мероприятие</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="c661d162-2ccf-454b-83ea-e9cf3fbc4455" class="numbered-list" start="5"><li>Детские группы и футбольные школы</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7937da82-356a-4511-824a-fe01c9824276" class="numbered-list" start="6"><li>Технический день</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="56e9b05a-d3b2-42e3-ac9e-89db5367ee78" class="numbered-list" start="7"><li>Экстренное закрытие</li></ol></div><div style="display:contents" dir="auto"><hr id="e2ddd5bd-3a95-4605-81ad-580a758eb1f4"/></div><div style="display:contents" dir="auto"><h1 id="878fb93a-f8b9-4025-a98f-c2c1e1db0fb1" class="">СЦЕНАРИЙ 1. ОБЫЧНЫЙ БУДНИЙ ДЕНЬ</h1></div><div style="display:contents" dir="auto"><blockquote id="690bf9be-64a6-4466-b97f-4d598eb0a578" class=""><strong>Когда применяется:</strong> понедельник — пятница, стандартная загрузка. Основной режим работы стадиона.</blockquote></div><div style="display:contents" dir="auto"><h2 id="2ba1f441-0ff7-4aad-bc64-7ba6ce4e60ac" class="">Характеристики дня</h2></div><div style="display:contents" dir="ltr"><table id="3364b40a-1d05-4678-b606-9f3643208bd1" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="a6e31cb4-739a-46e5-bc78-ee455a9e6c06"><th id="Hauj" class="simple-table-header-color simple-table-header">Параметр</th><th id="|{[V" class="simple-table-header-color simple-table-header">Значение</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="d7896b24-a543-4c48-a170-19787f4118ba"><td id="Hauj" class="">Ожидаемая загрузка</td><td id="|{[V" class="">40–70% слотов</td></tr></div><div style="display:contents" dir="ltr"><tr id="7beacf6b-b24d-4009-8da9-61cac4c0fef3"><td id="Hauj" class="">Тип клиентов</td><td id="|{[V" class="">Разовые брони, регулярные команды, школы</td></tr></div><div style="display:contents" dir="ltr"><tr id="0fdedc6e-2075-4cc2-9442-8e42b53f8643"><td id="Hauj" class="">Режим работы</td><td id="|{[V" class="">По расписанию</td></tr></div><div style="display:contents" dir="ltr"><tr id="3e729290-8415-47f6-bc98-8838172881a7"><td id="Hauj" class="">Смен</td><td id="|{[V" class="">1–2</td></tr></div><div style="display:contents" dir="ltr"><tr id="8b1301a0-ef3c-43f9-b055-ad1124f8e463"><td id="Hauj" class="">Ключевой риск</td><td id="|{[V" class="">Неявки, опоздания</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="f7b2cc97-e906-46ee-8e97-ad6aa9ad6a31" class="">Хронология дня</h2></div><div style="display:contents" dir="auto"><h3 id="3f222fbd-dbd9-4495-927b-e4d3f9d64b3c" class="">Открытие (за 30 минут до первого слота)</h3></div><div style="display:contents" dir="auto"><ul id="768128e8-d257-4907-9e1a-fa8e069ed4e8" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Пройти чек-лист открытия (см. раздел 2.3)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="12c7499f-d3a0-48a5-8a79-50ec1f3e6352" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить расписание: кто, когда, оплачено ли</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="4d612dd6-99f6-4559-8cca-d386a4f0acc6" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что поле чистое и готово к использованию</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f84b26df-5fd4-4251-aa5b-daf0ad7ca1ae" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Включить освещение, если нужно</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="82253396-6984-4439-acb4-75330e5c31cf" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что раздевалки открыты и чисты</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="28f0d56a-78e3-4640-813a-74df3c744a3e" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Рабочее место администратора готово: телефон заряжен, система открыта</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="dfa2c80d-468e-4def-b3b5-f0f815309bf5" class="">В течение дня (каждый слот)</h3></div><div style="display:contents" dir="auto"><ul id="88bb3c49-8812-4811-8199-642fb2f4aba6" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">За 10 минут до начала — убедиться, что предыдущая команда покинула поле</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8312006b-5bb2-434b-89ce-e1f75c5c0c8d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Встретить команду на входе, проверить бронирование</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="999cd071-fd82-446c-9ec9-79640879c19b" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Объяснить правила (кратко — новым клиентам, кивок — постоянным)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="68ed615c-b773-44e3-9a9b-06adaa4bde79" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Открыть раздевалку по запросу</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e41ad5c9-93fd-423f-a88e-78e9873fbe8b" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">В конце слота — мягко предупредить об окончании времени</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="aaa07973-47c7-41ab-8f42-65d0893f1657" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">После ухода команды — быстрый осмотр поля и раздевалки</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="3433f406-64f0-485e-b3a1-2b1777ff42f9" class="">Работа с неявками</h3></div><div style="display:contents" dir="auto"><ul id="0b787b8b-00ff-4e0e-bf0f-88e2b0b2fbac" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Клиент не пришёл через 15 минут после начала — попытаться дозвониться</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="68447e02-1b03-4d6c-83e7-51e99ab1a763" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Через 20 минут — слот считается неявкой, фиксируется в журнале</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="40f8c54c-ff5a-4898-aedd-26ea8dd5f87d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Слот можно предложить ожидающим (если есть)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="1e87a37c-0e3a-4e80-8d25-5fdd585db185" class="">Закрытие</h3></div><div style="display:contents" dir="auto"><ul id="c0e19349-84ab-4ff7-a5fd-b8a20666a238" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Пройти чек-лист закрытия (см. раздел 2.3)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="fde97c74-f1b1-41c9-bbf2-447c74e70c18" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Заполнить журнал смены: загрузка, выручка, инциденты, замечания</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="13a39ac6-2758-4d8d-8131-8bca37c80852" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Передать смену или сдать объект</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="033b53f6-9ae6-468f-ae87-beffa0ce6015" class="">Типичные ситуации и решения</h2></div><div style="display:contents" dir="ltr"><table id="6a5cea61-2592-4e9a-ab47-6dcc5e9f7873" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="efe5b367-a7a2-4e6d-858b-aa5b34a78c23"><th id="eLr]" class="simple-table-header-color simple-table-header">Ситуация</th><th id=":F{_" class="simple-table-header-color simple-table-header">Действие</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="fc0444e5-3c97-4a79-a0d1-3d2d0fac9e09"><td id="eLr]" class="">Клиент опоздал на 10 минут</td><td id=":F{_" class="">Слот не продлевается. Мягко напомнить о следующем бронировании</td></tr></div><div style="display:contents" dir="ltr"><tr id="1cdb2646-5bd9-4b1d-a57f-207c8afd1d80"><td id="eLr]" class="">Клиент хочет продлить время</td><td id=":F{_" class="">Проверить, свободен ли следующий слот. Если да — возможно продление, оплата сразу</td></tr></div><div style="display:contents" dir="ltr"><tr id="70bf1483-5a5f-44d7-b65a-58674d657431"><td id="eLr]" class="">Конфликт между командами по времени</td><td id=":F{_" class="">Обратиться к системе бронирования. Правы данные в системе</td></tr></div><div style="display:contents" dir="ltr"><tr id="aae66dd3-9e1c-44a2-b865-d13543168e2d"><td id="eLr]" class="">Нарушение правил на поле</td><td id=":F{_" class="">Устное предупреждение → при повторе фиксация в журнале</td></tr></div><div style="display:contents" dir="ltr"><tr id="255be523-d164-45ab-b09c-bd0225e6fa89"><td id="eLr]" class="">Технический сбой (свет, вода)</td><td id=":F{_" class="">Сообщить управляющему, зафиксировать в журнале</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="dcaf0a42-2953-4b07-afe0-fcf5f630ff9d"/></div><div style="display:contents" dir="auto"><h1 id="51a4b6de-c9b2-426d-983c-310f70fd2db0" class="">СЦЕНАРИЙ 2. ВЫХОДНОЙ ДЕНЬ</h1></div><div style="display:contents" dir="auto"><blockquote id="caf1896a-292e-4c11-9690-7683553c84d4" class=""><strong>Когда применяется:</strong> суббота — воскресенье. Повышенная загрузка, больше новых клиентов, семьи с детьми.</blockquote></div><div style="display:contents" dir="auto"><h2 id="d497137e-d518-46c5-903d-45d2378b3264" class="">Характеристики дня</h2></div><div style="display:contents" dir="ltr"><table id="14457f33-42d3-4818-9872-1b93e1258f3a" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="852ef4be-dce2-4dfa-b929-a2feef77b7ec"><th id=";Kv|" class="simple-table-header-color simple-table-header">Параметр</th><th id="FF&gt;V" class="simple-table-header-color simple-table-header">Значение</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="7ce7c1b9-fe07-4347-98ae-ec1482c96c10"><td id=";Kv|" class="">Ожидаемая загрузка</td><td id="FF&gt;V" class="">80–100% слотов</td></tr></div><div style="display:contents" dir="ltr"><tr id="91b70134-0de9-4f23-ab6a-f5bb3f756b3c"><td id=";Kv|" class="">Тип клиентов</td><td id="FF&gt;V" class="">Разовые брони, любители, семьи</td></tr></div><div style="display:contents" dir="ltr"><tr id="20642a20-4fa4-41ff-a421-30d622304fa9"><td id=";Kv|" class="">Режим работы</td><td id="FF&gt;V" class="">Плотный, без пауз</td></tr></div><div style="display:contents" dir="ltr"><tr id="e0b9ff11-cd52-4b08-8be4-9f7a474027af"><td id=";Kv|" class="">Смен</td><td id="FF&gt;V" class="">2 (желательно)</td></tr></div><div style="display:contents" dir="ltr"><tr id="1f3b08c9-1df8-44ec-9197-af3bec11a372"><td id=";Kv|" class="">Ключевой риск</td><td id="FF&gt;V" class="">Перегрузка, конфликты между командами, нехватка времени на уборку</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="1afad5db-664c-4847-831c-8053b0e2a071" class="">Подготовка (вечер пятницы / утро выходного)</h2></div><div style="display:contents" dir="auto"><ul id="81db3bad-ada6-4337-b46c-17b231ff28cc" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить расписание на весь день: все слоты, типы клиентов, особые пометки</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="cb60db0e-6f4d-479f-bdc9-e82f10e2e9e7" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что расходники пополнены (мыло, бумага, пакеты)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="b7fa2b0d-12b4-4cf7-9ce2-2f860fcf3227" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить инвентарь (мячи, манишки — если в аренде)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="3526ff5d-a083-41e0-bbc7-a6e84d4e1337" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Подтвердить наличие сменщика, если смена делится</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="537396f4-3064-48d2-9597-f6e73ba4354a" class="">Ключевые отличия от буднего дня</h2></div><div style="display:contents" dir="auto"><p id="f8729a43-4f72-4a47-a2b9-22c3a3225d37" class=""><strong>Строгий тайминг.</strong> В выходной каждая минута на счету — команды идут одна за другой. Предупреждение об окончании времени — за 5 минут.</p></div><div style="display:contents" dir="auto"><p id="e27b0522-9982-42d5-839c-e594a4997c41" class=""><strong>Быстрая уборка между слотами.</strong> На переход между командами — не более 5–7 минут. Основная уборка — в конце дня.</p></div><div style="display:contents" dir="auto"><p id="310a1235-9979-42a6-bed0-8a527094e3d6" class=""><strong>Больше новых клиентов.</strong> Кратко объяснять правила каждой новой команде. Держать памятку на входе.</p></div><div style="display:contents" dir="auto"><p id="f0ed04a4-6085-4ee1-8877-61999bcb65f7" class=""><strong>Дети и семьи.</strong> В выходные больше детей. Следить за соблюдением правил для зрителей (не заходить на поле).</p></div><div style="display:contents" dir="auto"><h2 id="55538b27-25a2-40fa-b48d-1dfd360a0d94" class="">Хронология дня</h2></div><div style="display:contents" dir="auto"><h3 id="792bd6ca-59fe-4c25-ba50-065d5f7ba2f7" class="">Открытие (за 45 минут до первого слота)</h3></div><div style="display:contents" dir="auto"><ul id="b8b5d9bd-586f-4c21-8abd-fe178b4ccb26" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Полный чек-лист открытия</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="832e15a3-13a0-4b76-922d-1309777a28a7" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Расписание на видном месте или загружено в рабочее устройство</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="df685004-ac20-4f12-bc01-f4e5b4cfeae1" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить туалеты — пополнить расходники</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="ed6d6c9f-0ac4-442d-8962-d7e08d567b78" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться в наличии сдачи в кассе (если оплата наличными)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="de844dc6-9898-4322-bde9-92bf3fd2faeb" class="">Между слотами</h3></div><div style="display:contents" dir="auto"><ul id="ecc63104-c443-4b2b-bbb1-4fff293c89d2" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Вежливо попросить покинуть поле за 5 минут до конца</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="3959bd64-4076-4886-88ad-f4a86a70325d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Пропустить следующую команду только после ухода предыдущей</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e6452de1-122d-4880-bf77-20ddfb040ad7" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Быстро осмотреть поле: нет ли мусора, посторонних предметов</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="ec3993e0-f0f4-44a0-a655-2015947cf5f7" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Открыть/закрыть раздевалку по схеме</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="d221afce-895b-4382-959c-4ac4ed191252" class="">Передача смены (если есть сменщик)</h3></div><div style="display:contents" dir="auto"><ul id="060bf525-c857-4c6f-9aa8-74f637467c0e" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Устно передать статус: кто следующий, были ли инциденты</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e7722d41-78e3-41c0-bb32-a74b5d6a5ee7" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Сменщик подписывает журнал</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="b8f0b90c-0a32-4a28-974d-165c18c1329d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Кассовый остаток передаётся по счёту</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="e81f45a2-c661-4c38-8656-e03de9ada63f" class="">Закрытие</h3></div><div style="display:contents" dir="auto"><ul id="7fb9d25e-a2c9-47d8-8e27-ce08d0496d68" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Полный чек-лист закрытия</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="9be518c7-d200-46b2-bbf4-5bf685a2407f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Журнал смены: загрузка за день, выручка, инциденты, состояние объекта</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><hr id="7f81f403-86f0-4f6b-b0bc-7f8dfed8525c"/></div><div style="display:contents" dir="auto"><h1 id="95b6d592-235c-48f6-bcae-633f44e5753e" class="">СЦЕНАРИЙ 3. ТУРНИРНЫЙ ДЕНЬ</h1></div><div style="display:contents" dir="auto"><blockquote id="81b1b85e-a4d1-4cfc-a972-9a687c9c2381" class=""><strong>Когда применяется:</strong> организованные соревнования — от мини-лиг до разовых турниров. Требует предварительной подготовки и усиленного контроля.</blockquote></div><div style="display:contents" dir="auto"><h2 id="b1e8a629-48f4-410e-985e-f49db75ac101" class="">Характеристики дня</h2></div><div style="display:contents" dir="ltr"><table id="1a4fd904-972b-4428-a59d-567412a69d0d" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="c3578715-7225-421d-a4a5-e481899d9101"><th id="Lw=u" class="simple-table-header-color simple-table-header">Параметр</th><th id="HYYO" class="simple-table-header-color simple-table-header">Значение</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="72f45b2d-6a32-46c1-bf99-83f3f995dbe1"><td id="Lw=u" class="">Нагрузка</td><td id="HYYO" class="">Пиковая — весь день одна структура</td></tr></div><div style="display:contents" dir="ltr"><tr id="cef1db2a-ee71-45c7-8423-ed8afadb2c49"><td id="Lw=u" class="">Участников</td><td id="HYYO" class="">От 20 до 100+ человек</td></tr></div><div style="display:contents" dir="ltr"><tr id="e31dc196-e4d8-48ef-a2f0-710fd3c8db47"><td id="Lw=u" class="">Организатор</td><td id="HYYO" class="">Внешний (лига) или стадион</td></tr></div><div style="display:contents" dir="ltr"><tr id="86d55ad0-ffff-473a-8940-6de5879186bb"><td id="Lw=u" class="">Ответственный</td><td id="HYYO" class="">Операционная команда + администратор</td></tr></div><div style="display:contents" dir="ltr"><tr id="cb9e10ba-606b-4fd7-b668-79094f168de0"><td id="Lw=u" class="">Ключевые риски</td><td id="HYYO" class="">Задержки расписания, конфликты, травмы</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="554cbafc-be45-4c14-aec9-acc8663d246f" class="">Подготовка (за 2–3 дня)</h2></div><div style="display:contents" dir="auto"><ul id="94bd56d0-a960-4a04-9a34-d76b9bebae48" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Получить расписание матчей от организатора</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="60895170-303d-4337-a444-40aa0c622def" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Согласовать время открытия / закрытия</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="81ea0f3e-0c80-4c80-82c0-e1dd37a598ca" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Уточнить: есть ли судья? Кто ведёт протоколы?</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f9fff88b-8f10-4c9c-b2cb-099e1e99c1d5" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Уточнить: нужна ли аренда инвентаря (мячи, манишки, конусы)?</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="58cbe036-1298-452e-8035-c96da560918c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить доступность и чистоту всех зон (включая зону для зрителей)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e0af615a-91cf-498d-8094-32749797d8a8" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Согласовать схему оплаты с организатором</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1cfc0263-6ae6-4a01-889c-f363f67ac0b5" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Уведомить команду: режим дня, время прихода</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="6fee777b-4c82-4dfc-a405-1c2dcd1224f3" class="">Подготовка в день турнира (за 60 минут до старта)</h2></div><div style="display:contents" dir="auto"><ul id="8bbfb16d-48cf-4263-812b-199fbf26782f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Чек-лист открытия + дополнительная проверка поля</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="a0d4a65e-2e3c-4ad9-880c-4ee85a7770c9" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Разметить / проверить разметку (линии, центр, штрафные)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="c3722cbe-bc3b-4d20-875c-7a1fe89aa5a6" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Подготовить зону для команд (скамейки, вешалки если есть)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e771a800-c823-49b5-9c81-2f2e72c4bc81" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Разложить инвентарь (мячи, конусы — если нужны)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="47d6a2a3-d61a-437e-84b4-60b4c00eb74b" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что туалеты и раздевалки готовы к повышенной нагрузке</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="bd2bc642-0e71-45af-8920-eaee24872f9d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Контакт организатора — под рукой</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="d3a792b7-d91b-4a10-b84a-d27cab3cd7b6" class="">В ходе турнира</h2></div><div style="display:contents" dir="auto"><h3 id="1e23a6fd-d5ed-45f3-ab11-1eb850ad9801" class="">Роли администратора</h3></div><div style="display:contents" dir="auto"><ul id="742bc88d-b1e1-4ddf-a51c-8cb2c2408917" class="bulleted-list"><li style="list-style-type:disc">Контроль тайминга: следить за расписанием матчей</li></ul></div><div style="display:contents" dir="auto"><ul id="c47fb7a9-bf66-4768-b992-457e067c3900" class="bulleted-list"><li style="list-style-type:disc">Не допускать посторонних на поле во время игры</li></ul></div><div style="display:contents" dir="auto"><ul id="f9d62804-02a9-4266-ac40-8719be6a6fbe" class="bulleted-list"><li style="list-style-type:disc">Быть точкой контакта для организатора</li></ul></div><div style="display:contents" dir="auto"><ul id="f73878a9-9f89-4832-a859-deed4be4a07e" class="bulleted-list"><li style="list-style-type:disc">Реагировать на инциденты (травмы, конфликты)</li></ul></div><div style="display:contents" dir="auto"><h3 id="c56be0a6-34f7-4621-8ece-5453fcd7a7df" class="">Задержки расписания</h3></div><div style="display:contents" dir="auto"><ul id="c7c26f40-5e20-430d-a1d8-45782555ca06" class="bulleted-list"><li style="list-style-type:disc">Если матч затягивается более чем на 10 минут — сообщить организатору</li></ul></div><div style="display:contents" dir="auto"><ul id="5c6a96d7-84cb-474e-b56e-2839ea44bcab" class="bulleted-list"><li style="list-style-type:disc">Организатор принимает решение: сократить время / перенести / доиграть</li></ul></div><div style="display:contents" dir="auto"><ul id="27e27c6e-070f-4238-b27a-2a37f700b7d1" class="bulleted-list"><li style="list-style-type:disc">Фиксировать все изменения в журнале</li></ul></div><div style="display:contents" dir="auto"><h3 id="fbd8136c-4ad1-4448-8a6e-bf260d7400c5" class="">Питание и перерывы</h3></div><div style="display:contents" dir="auto"><ul id="2b9ae2af-2ab3-4e34-9dd0-4b55b2bdc13e" class="bulleted-list"><li style="list-style-type:disc">Если есть кафе/буфет — убедиться, что он работает</li></ul></div><div style="display:contents" dir="auto"><ul id="edd3800c-a307-4a57-829c-d2c149ee8f3e" class="bulleted-list"><li style="list-style-type:disc">Напоминать участникам: еда и напитки — не на поле</li></ul></div><div style="display:contents" dir="auto"><h2 id="d39e4c6d-0584-44d0-a4f1-3a0daacc5988" class="">После турнира</h2></div><div style="display:contents" dir="auto"><ul id="6c773f51-0575-4cf4-9d91-c70c37ced911" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Собрать инвентарь, пересчитать</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8b5f9233-3fc5-4dbc-a1ee-35c33234544a" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить поле — нет ли забытых вещей, повреждений</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="7a694c4a-7617-48e3-b0fe-6744b0a8a1bf" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Провести уборку раздевалок и туалетов</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="6b559327-b328-4a5a-a800-5feff1e52564" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Заполнить журнал: количество матчей, участников, инциденты</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="930dbf69-13cb-4e9a-a561-7ce075e9453f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Получить подтверждение от организатора о завершении</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="40baf220-a32e-4536-81e8-cd129600be44" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Чек-лист закрытия</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><hr id="288136b2-b553-4157-9337-c978ebef8a1d"/></div><div style="display:contents" dir="auto"><h1 id="2fa95d00-a051-4d8b-ad06-a1aacee6eb28" class="">СЦЕНАРИЙ 4. КОРПОРАТИВНОЕ МЕРОПРИЯТИЕ</h1></div><div style="display:contents" dir="auto"><blockquote id="bf3a9784-84c3-476b-bb12-d83132aa455a" class=""><strong>Когда применяется:</strong> корпоративы, тимбилдинги, корпоративные турниры. Клиент — юридическое лицо или ИП.</blockquote></div><div style="display:contents" dir="auto"><h2 id="0c913ae7-515c-48af-b1b4-b62d3db8e895" class="">Характеристики дня</h2></div><div style="display:contents" dir="ltr"><table id="c79f4ffc-6044-4f16-8b4a-406e0fc4e1cc" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="727a0be0-d274-47d9-9b3f-5c3c86dad609"><th id="UiXS" class="simple-table-header-color simple-table-header">Параметр</th><th id="J&lt;FM" class="simple-table-header-color simple-table-header">Значение</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="5a3b3db1-5012-448f-a6a9-da7f3810f6bf"><td id="UiXS" class="">Минимальный блок</td><td id="J&lt;FM" class="">3 часа</td></tr></div><div style="display:contents" dir="ltr"><tr id="eec4f556-cf04-4fe3-8c3c-f27b80232c90"><td id="UiXS" class="">Участников</td><td id="J&lt;FM" class="">10–50 человек</td></tr></div><div style="display:contents" dir="ltr"><tr id="7306b741-f8e4-45c3-95f8-3a2a2561695d"><td id="UiXS" class="">Организатор</td><td id="J&lt;FM" class="">Ответственный от компании</td></tr></div><div style="display:contents" dir="ltr"><tr id="c18aa76f-5a41-46c6-a0b8-068f1d1a6718"><td id="UiXS" class="">Особенность</td><td id="J&lt;FM" class="">Выше требования к сервису, часто нужны доп. услуги</td></tr></div><div style="display:contents" dir="ltr"><tr id="6b38e503-a33a-49a8-8b27-f8a476a200b8"><td id="UiXS" class="">Ключевые риски</td><td id="J&lt;FM" class="">Опоздание группы, запросы сверх договора</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="774ec8f6-6873-496c-9ef1-769d8cec18dd" class="">Подготовка (за 3–7 дней)</h2></div><div style="display:contents" dir="auto"><ul id="eb7c36db-a28e-420f-8640-99e2029f1845" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Уточнить у ответственного: количество участников, пожелания, программу</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="00193576-f11a-4017-b26b-5d71846ad6da" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Согласовать список доп. услуг: судья, фото, питание, ведущий</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="834580e7-2514-4ead-a366-c6a90084506f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Подготовить договор и проверить оплату (50%+50% по регламенту)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="fa3de43c-e2dc-4821-83cf-3bb6467bfa51" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Уточнить: есть ли несовершеннолетние участники?</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="de1caa51-0f59-4a6e-b224-05066a70c539" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Согласовать схему парковки (если актуально)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="60e2c04e-fead-4fc7-9fcc-34c31faeaf33" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить готовность всех заказанных услуг</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="68d6f5a6-1fc1-42c9-9f5e-6c8b14d466a3" class="">В день мероприятия (за 45 минут до начала)</h2></div><div style="display:contents" dir="auto"><ul id="06c35142-87be-425f-90bb-64425542daa4" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Чек-лист открытия</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f036942c-a783-43bd-87e8-870b47a6d488" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Подготовить поле согласно формату мероприятия</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="4fc31453-bf3a-4b56-863a-6d75ef2c4490" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что раздевалки готовы к большой группе</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="88ada6d3-a1da-42a9-b41f-fe9716c9c421" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить наличие всех заказанных опций</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="5ff2cb90-fbc7-4c6f-8cc2-f78db91f01a3" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Определить встречающего — кто встречает группу на входе</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="412353cf-7c95-467a-a996-82135cbd3391" class="">Встреча и проведение</h2></div><div style="display:contents" dir="auto"><p id="04205f2f-5a09-4e65-89be-f5a0da5cc8d8" class=""><strong>Встреча группы:</strong></p></div><div style="display:contents" dir="auto"><ul id="fc6cae34-7a94-496e-ad26-93b3569bbe26" class="bulleted-list"><li style="list-style-type:disc">Встретить ответственного от компании у входа</li></ul></div><div style="display:contents" dir="auto"><ul id="88387c0e-f18e-408e-8806-99c8d128ed05" class="bulleted-list"><li style="list-style-type:disc">Провести краткий инструктаж по безопасности (обязательно)</li></ul></div><div style="display:contents" dir="auto"><ul id="d0c0ba44-4f82-4ec0-9bfb-303d5f698bcc" class="bulleted-list"><li style="list-style-type:disc">Показать раздевалки, туалеты, зоны прохода</li></ul></div><div style="display:contents" dir="auto"><ul id="491a77e8-3c25-4e10-9a4c-97dbb165d33c" class="bulleted-list"><li style="list-style-type:disc">Передать слово организатору или ведущему (если есть)</li></ul></div><div style="display:contents" dir="auto"><p id="5af1cbb6-c23c-4205-897a-fbd57b657f0a" class=""><strong>В ходе мероприятия:</strong></p></div><div style="display:contents" dir="auto"><ul id="b5bc5368-72dc-4a88-8994-57459faddee1" class="bulleted-list"><li style="list-style-type:disc">Администратор остаётся на объекте и доступен</li></ul></div><div style="display:contents" dir="auto"><ul id="5a5c781c-1609-4888-973c-bb5630480c8f" class="bulleted-list"><li style="list-style-type:disc">Контролировать тайминг — мягко сигнализировать за 15 минут до конца</li></ul></div><div style="display:contents" dir="auto"><ul id="998dbbcb-5f9c-41f5-9844-09a1479a938d" class="bulleted-list"><li style="list-style-type:disc">Не вмешиваться в программу мероприятия без запроса</li></ul></div><div style="display:contents" dir="auto"><ul id="c2151bc8-158c-453d-9475-43c196bd0d88" class="bulleted-list"><li style="list-style-type:disc">Фиксировать любые нестандартные запросы или инциденты</li></ul></div><div style="display:contents" dir="auto"><p id="2aa819c5-a798-4cf4-bb71-9ce1483bfd4d" class=""><strong>Завершение:</strong></p></div><div style="display:contents" dir="auto"><ul id="e53c0bf6-aa7e-4aff-bd4b-766cad775b4d" class="bulleted-list"><li style="list-style-type:disc">Убедиться, что группа освободила все зоны</li></ul></div><div style="display:contents" dir="auto"><ul id="f183893e-1bf8-4960-9c47-d0e2b7c4e5ac" class="bulleted-list"><li style="list-style-type:disc">Принять объект от ответственного — состояние поля, раздевалок</li></ul></div><div style="display:contents" dir="auto"><ul id="ecbe9c68-2b8f-4bf9-a802-1585249c8773" class="bulleted-list"><li style="list-style-type:disc">Провести расчёт (остаток оплаты — если не оплачено заранее)</li></ul></div><div style="display:contents" dir="auto"><ul id="c52b0ab6-04d2-4a57-816c-0f423c138453" class="bulleted-list"><li style="list-style-type:disc">Получить контакт для обратной связи</li></ul></div><div style="display:contents" dir="auto"><h2 id="b8d29c44-ae6d-4459-b850-c36406db531f" class="">После мероприятия</h2></div><div style="display:contents" dir="auto"><ul id="eb926df3-3d88-491f-a3a1-64d92d902bff" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Полная уборка раздевалок и поля</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="0624c4d0-5609-4c5d-bdc9-beb931405214" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Осмотр на предмет повреждений или забытых вещей</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="add97fb8-da00-4489-9b30-fcffecafe004" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Журнал смены: тип, количество участников, доп. услуги, инциденты</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="efcc5248-e78b-48d0-afd1-9621cdffbc42" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">При наличии повреждений — зафиксировать фото и сообщить управляющему</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="9a2af527-418c-4415-87e0-fd1358b0142c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Чек-лист закрытия</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><hr id="50595056-0835-42bf-83a8-155b15af9906"/></div><div style="display:contents" dir="auto"><h1 id="90b3aa59-e4b5-4d10-9a25-52c5b11a5f9f" class="">СЦЕНАРИЙ 5. ДЕТСКИЕ ГРУППЫ И ФУТБОЛЬНЫЕ ШКОЛЫ</h1></div><div style="display:contents" dir="auto"><blockquote id="11363f7f-2be7-4c5a-810a-141f013ed536" class=""><strong>Когда применяется:</strong> регулярные тренировки детских секций и футбольных школ. Повышенные требования к безопасности.</blockquote></div><div style="display:contents" dir="auto"><h2 id="d94a7d51-cc83-46ce-aabc-30f66222fc34" class="">Характеристики</h2></div><div style="display:contents" dir="ltr"><table id="4646cfa7-5aaf-425d-8537-00c69e4c4906" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="9a6a028b-d68b-4b4c-9635-88549c1e2945"><th id="BG;i" class="simple-table-header-color simple-table-header">Параметр</th><th id="td^N" class="simple-table-header-color simple-table-header">Значение</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="214501e6-2e08-4886-a0df-16ea0bf82ed4"><td id="BG;i" class="">Возраст участников</td><td id="td^N" class="">До 17 лет</td></tr></div><div style="display:contents" dir="ltr"><tr id="f2547fde-a69e-4a02-9b75-3b416b056f45"><td id="BG;i" class="">Сопровождение</td><td id="td^N" class="">Тренер (обязательно), родители (по желанию)</td></tr></div><div style="display:contents" dir="ltr"><tr id="d095df46-19c3-41f2-abcf-ee18a95eb578"><td id="BG;i" class="">Тип брони</td><td id="td^N" class="">Регулярная, по договору</td></tr></div><div style="display:contents" dir="ltr"><tr id="fb2ef803-74d5-408f-8be3-a426230f0ab5"><td id="BG;i" class="">Ключевые риски</td><td id="td^N" class="">Безопасность детей, поведение родителей, травмы</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="a3a8abed-8c33-4cdf-8b9f-4b9ca3b68694" class="">Особые правила для детских групп</h2></div><div style="display:contents" dir="auto"><blockquote id="70aff63d-2832-48ae-a5e7-a84831ade0cb" class="">⚠️ Несовершеннолетние без тренера или взрослого сопровождающего на поле <strong>не допускаются</strong>.</blockquote></div><div style="display:contents" dir="auto"><ul id="36646d53-57ad-4dba-be3b-bc5f36736d3e" class="bulleted-list"><li style="list-style-type:disc">На каждое занятие назначен ответственный тренер</li></ul></div><div style="display:contents" dir="auto"><ul id="3e05e5b9-3a18-4dac-94ff-61d5e173699e" class="bulleted-list"><li style="list-style-type:disc">У школы должны быть согласия родителей на детей до 14 лет</li></ul></div><div style="display:contents" dir="auto"><ul id="ad60b9a2-7df5-47f4-b4c0-58f5ac1afd9f" class="bulleted-list"><li style="list-style-type:disc">Родители — только в зоне ожидания, не на поле</li></ul></div><div style="display:contents" dir="auto"><ul id="a9952fa1-1147-4fa4-980f-538abc42f2a4" class="bulleted-list"><li style="list-style-type:disc">Дети до 14 лет не остаются без взрослого на объекте</li></ul></div><div style="display:contents" dir="auto"><h2 id="0f3c50ca-683d-4e20-9c9e-2f0b5be5ba2b" class="">Подготовка к тренировке</h2></div><div style="display:contents" dir="auto"><ul id="49d16709-0f11-4276-98d5-9699a0c20efe" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить, что тренер в расписании и слот оплачен</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f0e62fb0-1cba-48f0-a637-b68642431d93" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">За 10 минут до тренировки открыть поле и раздевалки</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="9e8565a0-4dc9-4970-a155-95103bfee978" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что поле безопасно: нет посторонних предметов, освещение работает</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="835957f0-84a0-4008-8675-1a44f7f13687" class="">Встреча группы</h2></div><div style="display:contents" dir="auto"><ul id="34bf9a19-e066-4dd4-9de9-1a5a590f3902" class="bulleted-list"><li style="list-style-type:disc">Встретить тренера — подтвердить бронирование</li></ul></div><div style="display:contents" dir="auto"><ul id="b5014cc6-e34b-4a1c-a01a-25cf3fc2bdc5" class="bulleted-list"><li style="list-style-type:disc">Тренер — единственный, кто отвечает за детей на поле</li></ul></div><div style="display:contents" dir="auto"><ul id="e75284a3-cce0-4ed7-b07e-669b4e9d1afe" class="bulleted-list"><li style="list-style-type:disc">Родителей направить в зону ожидания</li></ul></div><div style="display:contents" dir="auto"><ul id="21f2340b-e6a2-4f53-9ac3-4d5437bfb04e" class="bulleted-list"><li style="list-style-type:disc">Новым группам — кратко объяснить правила</li></ul></div><div style="display:contents" dir="auto"><h2 id="44a22d63-e96e-41bf-ae00-45e394e99799" class="">В ходе тренировки</h2></div><div style="display:contents" dir="auto"><ul id="b43c5b25-970b-4513-974d-0d8d9f41e851" class="bulleted-list"><li style="list-style-type:disc">Администратор остаётся доступным, но не вмешивается в процесс тренировки</li></ul></div><div style="display:contents" dir="auto"><ul id="16b56cd3-d9fb-4ad1-b0ae-838664021a20" class="bulleted-list"><li style="list-style-type:disc">Следить за поведением родителей в зоне ожидания</li></ul></div><div style="display:contents" dir="auto"><ul id="04b99245-51c0-45c6-b7be-faf156bc873c" class="bulleted-list"><li style="list-style-type:disc">При любом инциденте (травма, конфликт) — немедленно подойти</li></ul></div><div style="display:contents" dir="auto"><ul id="d126fcff-07b6-43cb-be46-63edda31e8fa" class="bulleted-list"><li style="list-style-type:disc">При травме ребёнка — немедленно уведомить тренера и родителя, следовать процедуре травмы</li></ul></div><div style="display:contents" dir="auto"><h2 id="73e28701-1bd1-4625-b8b8-d6500c23c8f3" class="">Завершение тренировки</h2></div><div style="display:contents" dir="auto"><ul id="6bf2dd04-0479-4fc0-9c8e-3dca62382a83" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что все дети покинули объект с сопровождающим</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f5f71c3f-d0dd-4b13-8538-54fd7b78e245" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Осмотр раздевалок — нет ли забытых вещей</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="7890e35c-3c03-42fb-b73e-30c137575fbe" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Быстрый осмотр поля</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8e23f083-62c7-4257-9eb2-7052f5a3ccf1" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Фиксация в журнале: группа, тренер, время, инциденты если были</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="292d500f-66c6-46e3-9816-e05d7dc0261f" class="">Алгоритм при травме ребёнка</h2></div><div style="display:contents" dir="auto"><ol type="1" id="354a31e2-51f8-4752-88bd-11b793b01c3c" class="numbered-list" start="1"><li>Остановить тренировку</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="4ecd5901-3dab-4ee4-b58e-d147a9dcf714" class="numbered-list" start="2"><li>Позвать тренера — он первый ответственный</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="eff0f7dc-a4fd-4614-b74b-f8e6184db6d0" class="numbered-list" start="3"><li>Оценить тяжесть — при подозрении на серьёзную травму вызвать 103</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="277c3b4c-eb75-461d-82ee-e8d511a028a0" class="numbered-list" start="4"><li>Немедленно уведомить родителя (тренер или администратор)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="6af17fca-d3f3-4bb5-949e-0e2289a362ba" class="numbered-list" start="5"><li>Заполнить акт о травме</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="77583329-f342-4f48-b676-9ca9e83b1d78" class="numbered-list" start="6"><li>Уведомить управляющего</li></ol></div><div style="display:contents" dir="auto"><hr id="e210c649-eea4-4fae-9877-7637ae77dc37"/></div><div style="display:contents" dir="auto"><h1 id="bc7aa6c0-80d6-4076-bd83-0c11c606bd49" class="">СЦЕНАРИЙ 6. ТЕХНИЧЕСКИЙ ДЕНЬ</h1></div><div style="display:contents" dir="auto"><blockquote id="cc6c84ca-772c-417b-a2a1-4adbe1298387" class=""><strong>Когда применяется:</strong> плановое техническое обслуживание, ремонт, профилактика покрытия, генеральная уборка. Объект закрыт для клиентов.</blockquote></div><div style="display:contents" dir="auto"><h2 id="a1f3d619-63b1-4be6-a074-0a8622a1652a" class="">Характеристики</h2></div><div style="display:contents" dir="ltr"><table id="96d6771e-d815-47c6-9f95-1dcbc49dad65" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="394c550f-a3a3-4dc2-a187-263ef5899781"><th id="uZbz" class="simple-table-header-color simple-table-header">Параметр</th><th id="PvO;" class="simple-table-header-color simple-table-header">Значение</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="4625001d-3ae9-4f37-a8b5-918cd2deb7bb"><td id="uZbz" class="">Доступ клиентов</td><td id="PvO;" class="">Закрыт</td></tr></div><div style="display:contents" dir="ltr"><tr id="20bb601e-37dc-4d90-8726-e5711eed2872"><td id="uZbz" class="">Инициатор</td><td id="PvO;" class="">Управляющий</td></tr></div><div style="display:contents" dir="ltr"><tr id="2a176bc7-5cf4-4b49-a56e-6c6883c1b8a7"><td id="uZbz" class="">Уведомление клиентов</td><td id="PvO;" class="">За 48+ часов</td></tr></div><div style="display:contents" dir="ltr"><tr id="b5955982-0dab-4653-9ae8-f59e301e8110"><td id="uZbz" class="">Ответственный</td><td id="PvO;" class="">Операционная команда</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="cf1dd368-e5bd-44fc-9bc8-c520f85c8b49" class="">Подготовка (за 2–7 дней)</h2></div><div style="display:contents" dir="auto"><ul id="62cca2dd-6e13-4136-bb6f-f10e46b30778" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Управляющий утверждает дату технического дня</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e3798123-29f5-4ed3-a978-4db2c7786aff" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Все брони на этот день переносятся или возвращаются (по регламенту отмен)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="0c218dcc-e9ed-4654-b4d1-281ac79a0385" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Клиенты уведомляются о переносе</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8c9fae2b-3498-452b-807f-dff4691e4ef7" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Составляется список работ на день</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1536e646-3996-47a2-ba0c-fe56f5e12648" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Подрядчики (если нужны) подтверждают присутствие</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="090dcb4f-8ed7-481a-8f9a-8d661e612282" class="">В день (открытие объекта для работ)</h2></div><div style="display:contents" dir="auto"><ul id="e508f12c-8e0f-4670-a759-cc97bb053b17" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">На входе — пометка / табличка: «Технический день, стадион закрыт»</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="9d622c2f-f62c-4bfd-a3b9-4d3bff388ade" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что клиентских броней на сегодня нет</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="27fd8fc3-6d1c-44d2-a8c1-cc54dbf93046" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Список работ у каждого исполнителя</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="8464f421-1005-4899-9af2-986e2dd68d70" class="">Типовые задачи технического дня</h2></div><div style="display:contents" dir="auto"><p id="5b68ee94-8957-4cef-89a1-3c232be388e9" class=""><strong>Покрытие поля:</strong></p></div><div style="display:contents" dir="auto"><ul id="a785bc78-eb5f-43c3-a800-0e14a49d0b73" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Расчёс искусственного газона</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="defd318e-5277-40f5-9936-92db56e2f5f4" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Дозасыпка гранул (при необходимости)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="bd17f45b-1c87-4829-bbcd-00e4aea02e43" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверка целостности покрытия, швов, крепления</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="b18ac8f1-6ec9-45cf-86d8-58ca5d6113c4" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Обработка проблемных зон</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="b9d52df7-58cc-4a7f-afe3-0cc04368a35a" class=""><strong>Раздевалки и душевые:</strong></p></div><div style="display:contents" dir="auto"><ul id="ce09aff4-bac9-4f56-b6be-46894f956795" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Генеральная уборка: полы, стены, потолок</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="0c63aa05-c818-48c5-90b4-ba34035acbb5" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Дезинфекция душевых кабин и сантехники</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="5b549a6b-7c10-4be1-905a-007fc0e587d4" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверка сантехники, устранение течей</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="85a3b2a1-906c-41d4-b109-17ca8b959ac8" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Пополнение расходников</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="3d43d271-4f9c-4bba-815e-8d4315d6e264" class=""><strong>Электрика и освещение:</strong></p></div><div style="display:contents" dir="auto"><ul id="8112512c-77fb-4e89-b01c-7b59dd87c7df" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверка всех светильников</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="93e11789-720e-4247-b66f-e5e9cdc99345" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Замена перегоревших ламп</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8a5e58e6-79e9-4139-a16b-969e9ffb7736" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверка распределительных щитов</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="efc21e8b-7044-4115-a2a9-0c72c737fdd0" class=""><strong>Общие зоны:</strong></p></div><div style="display:contents" dir="auto"><ul id="b627af6a-5312-40a8-a1eb-5208b7690f16" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Мойка ограждений и ворот</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="26550d9b-61c4-4aa1-8dae-b3dcdc8ec28a" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Уборка трибун/зоны ожидания</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="42fb75ef-7ab9-4a64-b78f-e6ce593a0791" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверка указателей и навигации</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="809a15c0-6181-47c7-b1fb-282e3f3016cb" class=""><strong>Инвентарь:</strong></p></div><div style="display:contents" dir="auto"><ul id="3a5d5c3e-6b8c-4038-9073-ea669a66b7ba" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Ревизия мячей, манишек, конусов</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2864820f-7315-4ff7-93da-1b42f36a83c0" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Списание изношенного инвентаря</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="b2cef575-ce86-4c2c-920a-46242bfac82f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Закупка недостающего</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="48f659fa-c2f2-4f6d-aff1-8a176465b794" class="">Завершение технического дня</h2></div><div style="display:contents" dir="auto"><ul id="6853674a-5c97-4d7f-ad29-851dd4b685fb" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Подписать акт выполненных работ (если были подрядчики)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="bc9f548c-99fb-4096-84a4-f7da9de833fc" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Осмотр объекта — всё готово к работе</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2e6760ad-338c-47a6-bffa-73a1a4f7239c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Фото состояния объекта после работ</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="a22b0a8b-10f0-472c-af14-0b72438d3e7f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Журнал смены: что сделано, что выявлено, что требует внимания</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="66cbb50c-7e10-402d-b135-11a4cab956a2" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Управляющий принимает объект</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><hr id="a2916875-8f30-4a98-bf9b-03b465a25c6c"/></div><div style="display:contents" dir="auto"><h1 id="8e985934-33b7-47b5-a4bf-139247fd2003" class="">СЦЕНАРИЙ 7. ЭКСТРЕННОЕ ЗАКРЫТИЕ</h1></div><div style="display:contents" dir="auto"><blockquote id="85d4d5c0-ae29-4a9c-b551-d29e4b9df887" class=""><strong>Когда применяется:</strong> авария, ЧС, форс-мажор, угроза безопасности. Требует немедленного действия.</blockquote></div><div style="display:contents" dir="auto"><blockquote id="b0671e8b-b2ab-4502-8feb-7cf184e66063" class="">⚠️ <strong>ПЕРВООЧЕРЕДНАЯ ЗАДАЧА — БЕЗОПАСНОСТЬ ЛЮДЕЙ. Имущество вторично.</strong></blockquote></div><div style="display:contents" dir="auto"><h2 id="f577721c-76b2-4504-8709-9e8e847d5f02" class="">Основания для экстренного закрытия</h2></div><div style="display:contents" dir="ltr"><table id="b14bdfef-7281-4f40-a6cb-b56a825edad5" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="98b1ce96-34c3-41e5-a96f-dabe5c4e1f28"><th id="icCm" class="simple-table-header-color simple-table-header">Причина</th><th id="X@eA" class="simple-table-header-color simple-table-header">Примеры</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="83d4bcf2-6486-4b84-ac55-c8eebb5af10d"><td id="icCm" class="">Аварийная ситуация</td><td id="X@eA" class="">Прорыв трубы, аварийное отключение электричества</td></tr></div><div style="display:contents" dir="ltr"><tr id="1392d933-58ce-4b9b-b4c5-bff56b60f31f"><td id="icCm" class="">Угроза безопасности</td><td id="X@eA" class="">Пожар, задымление, угроза обрушения</td></tr></div><div style="display:contents" dir="ltr"><tr id="628c0f70-cb81-499e-bb45-f0159475ac2c"><td id="icCm" class="">Форс-мажор</td><td id="X@eA" class="">Стихийное бедствие, экстремальные погодные условия</td></tr></div><div style="display:contents" dir="ltr"><tr id="9797227e-e408-46e9-8f61-d3d5dc22803d"><td id="icCm" class="">Распоряжение властей</td><td id="X@eA" class="">Требование экстренных служб</td></tr></div><div style="display:contents" dir="ltr"><tr id="665bf3cd-b420-4cff-8dc6-72e94fdb653f"><td id="icCm" class="">Массовый конфликт</td><td id="X@eA" class="">Драка, угроза насилия</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="591bd13a-a96b-44e5-82f5-d6c0d8256566" class="">АЛГОРИТМ ДЕЙСТВИЙ</h2></div><div style="display:contents" dir="auto"><h3 id="3c7024f7-8059-43d0-a0f3-16b315963a0c" class="">ШАГ 1. Оцени ситуацию (немедленно)</h3></div><div style="display:contents" dir="auto"><ul id="89fb4428-1da1-4672-a189-8864ebb604c6" class="bulleted-list"><li style="list-style-type:disc">Есть ли угроза жизни людей?</li></ul></div><div style="display:contents" dir="auto"><ul id="f087677b-da9c-4443-a689-534f554a7e0d" class="bulleted-list"><li style="list-style-type:disc">Если ДА — вызови 112, начинай эвакуацию</li></ul></div><div style="display:contents" dir="auto"><ul id="6a49010b-cb0a-4396-945b-9ad842c9703b" class="bulleted-list"><li style="list-style-type:disc">Если НЕТ — переходи к шагу 2</li></ul></div><div style="display:contents" dir="auto"><h3 id="72c3d6e2-40e6-4910-8231-53ed0067fab1" class="">ШАГ 2. Останови игру и объяви</h3></div><div style="display:contents" dir="auto"><ul id="efbc2711-31bd-49cd-b071-0a6a294f06ea" class="bulleted-list"><li style="list-style-type:disc">Выйди на поле или используй громкую речь</li></ul></div><div style="display:contents" dir="auto"><ul id="90d453b4-23c1-4e27-9825-3f73f5f3cce8" class="bulleted-list"><li style="list-style-type:disc">Спокойно и чётко: «Просьба остановить игру и покинуть поле»</li></ul></div><div style="display:contents" dir="auto"><ul id="ff273f9e-882f-4ea3-b0ab-044223fa2c80" class="bulleted-list"><li style="list-style-type:disc">Не создавай панику — говори уверенно</li></ul></div><div style="display:contents" dir="auto"><h3 id="2b2a84ca-ee78-4358-b2d8-afcfa5079891" class="">ШАГ 3. Эвакуируй людей</h3></div><div style="display:contents" dir="auto"><ul id="4fa80c9b-7d07-466d-b908-6ffc1c8c9338" class="bulleted-list"><li style="list-style-type:disc">Направляй к выходу по плану эвакуации</li></ul></div><div style="display:contents" dir="auto"><ul id="a5aaaa91-27b1-489f-881e-0461a14c5dd6" class="bulleted-list"><li style="list-style-type:disc">Убедись, что раздевалки освобождены</li></ul></div><div style="display:contents" dir="auto"><ul id="74cc8dba-4292-403a-8f7c-41a04addc40c" class="bulleted-list"><li style="list-style-type:disc">Проверь все зоны: поле, раздевалки, туалеты, зона ожидания</li></ul></div><div style="display:contents" dir="auto"><ul id="b2a6ef42-c711-4308-a3d2-2cf51d8723a9" class="bulleted-list"><li style="list-style-type:disc">Последним покидает объект администратор</li></ul></div><div style="display:contents" dir="auto"><h3 id="a212a63a-0d59-490e-baa6-4cae1509895d" class="">ШАГ 4. Уведоми управляющего</h3></div><div style="display:contents" dir="auto"><ul id="e22172b9-5d1c-49ac-8730-7fe60a09cd5a" class="bulleted-list"><li style="list-style-type:disc">Позвони немедленно: [номер управляющего]</li></ul></div><div style="display:contents" dir="auto"><ul id="ad9e5d2d-2816-413d-97db-cdad9e52a8fe" class="bulleted-list"><li style="list-style-type:disc">Коротко: что произошло, сколько людей было, все ли эвакуированы</li></ul></div><div style="display:contents" dir="auto"><ul id="9dd78d1d-ac4f-4c9f-b7cc-fa9acb098d72" class="bulleted-list"><li style="list-style-type:disc">Управляющий принимает решение о дальнейших действиях</li></ul></div><div style="display:contents" dir="auto"><h3 id="cd6ed59e-0240-44a1-9149-e341740d43c7" class="">ШАГ 5. Уведоми клиентов</h3></div><div style="display:contents" dir="auto"><ul id="b3ab968b-a924-4444-be6e-873ce29eec9f" class="bulleted-list"><li style="list-style-type:disc">Клиентам, которые были на объекте — объяснить причину</li></ul></div><div style="display:contents" dir="auto"><ul id="9eb7872a-1f6e-4137-87ac-7a007dbd2063" class="bulleted-list"><li style="list-style-type:disc">Клиентам, которые должны были прийти — связаться и отменить</li></ul></div><div style="display:contents" dir="auto"><ul id="2b41067a-6d77-4364-8c44-d318c026c227" class="bulleted-list"><li style="list-style-type:disc">Шаблон сообщения: «Стадион «Арена» временно закрыт по техническим причинам. Ваше бронирование будет перенесено или возвращена оплата. Мы свяжемся с вами в течение [срок]. Приносим извинения за неудобство.»</li></ul></div><div style="display:contents" dir="auto"><h3 id="adb89ddd-287f-4643-8400-9f49d9923f3a" class="">ШАГ 6. Зафиксируй инцидент</h3></div><div style="display:contents" dir="auto"><ul id="32a64de7-9581-4515-b4b4-4dd8e1af0c9b" class="bulleted-list"><li style="list-style-type:disc">Заполни журнал инцидентов: время, причина, количество людей, действия, исход</li></ul></div><div style="display:contents" dir="auto"><ul id="5aa95a00-c149-42c8-ac95-30d21ab8fbfc" class="bulleted-list"><li style="list-style-type:disc">Сфотографируй место аварии (если безопасно)</li></ul></div><div style="display:contents" dir="auto"><ul id="727180f2-0f9a-4b98-9d1b-04f791c9ca1b" class="bulleted-list"><li style="list-style-type:disc">Не проводи никаких работ до разрешения управляющего или спецслужб</li></ul></div><div style="display:contents" dir="auto"><h3 id="7195eb40-9771-4663-8fda-1410c91ef4bd" class="">ШАГ 7. Открытие после устранения</h3></div><div style="display:contents" dir="auto"><ul id="05fa2175-2ac0-43c1-b08c-c35cfec9d05d" class="bulleted-list"><li style="list-style-type:disc">Объект открывается только после:<div style="display:contents" dir="auto"><ul id="7941d009-ecea-4441-932b-6b3ee6b79bf9" class="bulleted-list"><li style="list-style-type:circle">Устранения причины закрытия</li></ul></div><div style="display:contents" dir="auto"><ul id="01b1e9c9-63a6-4afd-8446-e626c0a9f5e7" class="bulleted-list"><li style="list-style-type:circle">Осмотра и разрешения управляющего</li></ul></div><div style="display:contents" dir="auto"><ul id="bd1da0bb-76c0-430d-8556-85f7fc2e56a3" class="bulleted-list"><li style="list-style-type:circle">При необходимости — разрешения профильных служб</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="55d43846-7518-4162-a097-10236e5b5a35" class="bulleted-list"><li style="list-style-type:disc">Все перенесённые брони обрабатываются по регламенту отмен</li></ul></div><div style="display:contents" dir="auto"><h2 id="47b8ed21-e00b-45d4-8064-a4ad0f6446dd" class="">Важные контакты</h2></div><div style="display:contents" dir="ltr"><table id="060d1520-d161-4034-a45a-3a90314d904b" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="6afea427-e013-4e55-b965-46adceea7a88"><th id="PYEH" class="simple-table-header-color simple-table-header">Служба</th><th id="JgO&lt;" class="simple-table-header-color simple-table-header">Номер</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1327d904-9924-422e-80b2-7d55e9bbec04"><td id="PYEH" class="">Единый экстренный</td><td id="JgO&lt;" class=""><strong>112</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="7ca2a40e-2e05-46e2-b308-63e17f421c8d"><td id="PYEH" class="">Скорая помощь</td><td id="JgO&lt;" class=""><strong>103</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="43ed5cc4-ed01-4d5b-b5da-a3fa73739bcc"><td id="PYEH" class="">Пожарная охрана</td><td id="JgO&lt;" class=""><strong>101</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="9e2c74ad-b5f9-46f9-98a2-80bb1b21d129"><td id="PYEH" class="">Полиция</td><td id="JgO&lt;" class=""><strong>102</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="212c5db0-cdf2-497f-9fa1-d1ce35bd613c"><td id="PYEH" class="">Управляющий стадиона</td><td id="JgO&lt;" class=""><strong>[указать]</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="c7d87eff-c1e1-48bc-a77f-e66f27d0ba38"><td id="PYEH" class="">Руководитель проекта</td><td id="JgO&lt;" class=""><strong>[указать]</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="07a63a1f-a4e6-49a1-adc9-b141a06688ce"><td id="PYEH" class="">Аварийная служба (вода/газ)</td><td id="JgO&lt;" class=""><strong>[указать]</strong></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="2bcd2596-1027-4e79-8550-a91f122a6d3a"/></div><div style="display:contents" dir="auto"><h1 id="c741a7c6-6277-4733-b6d9-bfd63e087a5e" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="8eddc3d6-e8c2-4469-a34b-9272c729fd68" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="4541897c-651a-4850-b125-6099597ee38c"><th id="P}pj" class="simple-table-header-color simple-table-header">Дата</th><th id="am&lt;l" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="&gt;QMJ" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="d802b1e6-7210-4f6c-a038-a7a35eb78788"><td id="P}pj" class="">12.03.2026</td><td id="am&lt;l" class="">Создание документа</td><td id="&gt;QMJ" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

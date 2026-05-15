@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>🔑 2.3 Открытие и закрытие стадиона</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="321beaa8-6364-8107-94f8-e069107d77fb" class="page sans"><header><h1 class="page-title" dir="auto">🔑 2.3 Открытие и закрытие стадиона</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="2acfed7b-65f7-4740-b149-993c9331e07b" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="edcb5dd3-b93c-4606-b7cb-3c5ad50baa33" class="">💡 Этот раздел содержит пошаговые чек-листы для открытия и закрытия стадиона, а также регламент проверки оборудования. Выполняется администратором каждую смену без исключений.</blockquote></div><div style="display:contents" dir="auto"><p id="e742e143-26dc-4998-abdd-7b4865081e4a" class=""><strong>Версия:</strong> 1.0 | <strong>Статус:</strong> Действующий | <strong>Ответственный:</strong> Администратор стадиона</p></div><div style="display:contents" dir="auto"><hr id="8781d0be-5311-4896-8b8a-d7110def777e"/></div><div style="display:contents" dir="auto"><h2 id="6fb22ff1-1a90-4d3d-a38a-7eedff890f0f" class="">ОГЛАВЛЕНИЕ</h2></div><div style="display:contents" dir="auto"><ol type="1" id="6f253c12-b9ab-44af-9d9f-6a0101f0e089" class="numbered-list" start="1"><li><a href="https://www.notion.so#часть-1-чек-лист-открытия">Чек-лист открытия</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="ca4f7940-a057-4c00-a9ff-f390b1665ffb" class="numbered-list" start="2"><li><a href="https://www.notion.so#часть-2-чек-лист-закрытия">Чек-лист закрытия</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="fec1a1d1-b304-479e-b3db-6a75c55602c4" class="numbered-list" start="3"><li><a href="https://www.notion.so#часть-3-проверка-оборудования-при-открытии">Проверка оборудования при открытии</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="4ac7ff18-9547-4457-a87f-f0720e5c421a" class="numbered-list" start="4"><li><a href="https://www.notion.so#часть-4-проверка-оборудования-при-закрытии">Проверка оборудования при закрытии</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="50d769f3-f8cc-4a70-a3af-46260416a7a8" class="numbered-list" start="5"><li><a href="https://www.notion.so#часть-5-передача-смены">Передача смены</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="5ff4d3ee-7a5a-486e-9383-33e1f0f3b5e0" class="numbered-list" start="6"><li><a href="https://www.notion.so#часть-6-нестандартные-ситуации">Нестандартные ситуации при открытии/закрытии</a></li></ol></div><div style="display:contents" dir="auto"><hr id="bb219273-cf72-4f20-98e7-5ae074c564d1"/></div><div style="display:contents" dir="auto"><h1 id="f6a7a755-08b5-40b3-aeb3-ab9c529b8239" class="">ЧАСТЬ 1. ЧЕК-ЛИСТ ОТКРЫТИЯ</h1></div><div style="display:contents" dir="auto"><blockquote id="badc8e32-a128-460f-a0ed-80807dc7d498" class="">Выполняется <strong>за 30 минут до первого слота</strong>. При выходных и турнирных днях — за 45 минут.</blockquote></div><div style="display:contents" dir="auto"><h2 id="c4640c0d-bd1e-4c36-8bb3-bb8b87340702" class="">🔑 Доступ и периметр</h2></div><div style="display:contents" dir="auto"><ul id="6543681d-3e81-404b-9fef-ce27f3533b6d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Получить ключи / открыть замки по схеме доступа</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="bf858bd3-8058-40bb-99a1-098686bd7fcb" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Открыть главный вход</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f56b6c00-cad5-4570-94d5-b7327a40c97e" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить периметр: нет ли посторонних, повреждений ограждения</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="fc4d19d7-fd50-41b1-b5d9-4dfadc4f4c62" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Открыть ворота для автомобилей (если нужно)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="5254d478-0059-4bdc-a65d-62eec649c9e4" class="">⚽ Поле</h2></div><div style="display:contents" dir="auto"><ul id="555d369b-29dc-43a7-af0a-24099084da0d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Осмотреть покрытие: нет ли мусора, посторонних предметов, видимых повреждений</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="b2a4f03e-ff85-4a31-9dd8-09b3dc09a39d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить ворота: надёжно стоят, сетки целые</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f7ad6d27-52b8-4ac2-a941-5385a600999b" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что разметка видна</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="327acce4-741d-4eb8-974e-2c3aa67cbc75" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Нет луж или скоплений воды (после дождя)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="fa7f6056-8efb-4864-aaf5-fd91766b8f57" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Если есть замечания — зафиксировать и сообщить управляющему</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="6202cd20-4006-4d40-b169-c8e52c933724" class="">💡 Освещение</h2></div><div style="display:contents" dir="auto"><ul id="92a97bd6-438d-4913-9ed4-c5de0ffd3745" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Включить рабочее освещение поля (по расписанию / при необходимости)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="3607d85e-3d35-4762-8b72-9840334b9e7d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить: все светильники работают, нет тёмных зон</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="48d364be-6b92-453d-b005-ff43d32fcdba" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Включить освещение в раздевалках, коридорах, туалетах</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="9a52e57c-f402-4e31-9895-b3208a27159a" class="">🚿 Раздевалки и душевые</h2></div><div style="display:contents" dir="auto"><ul id="7a26f10c-7533-432e-b3ce-080ebd57f067" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Открыть раздевалки — проверить чистоту</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="922d7a0c-67f0-42b8-8770-0f0b63c9fc0c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить душевые: горячая и холодная вода есть, напор нормальный, слив работает</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8a59313f-068a-46ef-9b6e-e8cb180ee94e" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить шкафчики: замки исправны</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="570ead82-4515-4254-909b-f39f3ff1062c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Расходники: мыло, туалетная бумага, бумажные полотенца (если используются)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="ee6cd7f3-51e2-4dc0-8c86-8aca4a02b7bc" class="">🚻 Туалеты</h2></div><div style="display:contents" dir="auto"><ul id="9715c5b5-55cd-46cd-90a9-318e27f44c19" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить чистоту</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="10e966f8-c0bc-43cf-bd5b-694769127c3d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Смыв работает</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="d8a80075-65c8-4d65-acff-b6972df70d76" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Расходники пополнены</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="d5ed6867-521c-4d70-9c61-03cac4f5f25f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Нет засоров</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="b5d48d3f-c8f0-4b9d-addc-d151de515df9" class="">🩹 Безопасность</h2></div><div style="display:contents" dir="auto"><ul id="27807caa-a938-4246-8f43-76e9cd4b5b1c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Аптечка первой помощи: на месте, укомплектована</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="ca4ae545-4d53-46b4-9846-bbabd31f20ef" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Контакты экстренных служб: на видном месте</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="c9c264eb-fbc7-4ec4-8055-fda9c16e5d7d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">План эвакуации: размещён на своём месте</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="865c3886-aba6-400e-9b5d-23e797ab7d2e" class="">💻 Рабочее место администратора</h2></div><div style="display:contents" dir="auto"><ul id="b3bacc2c-6625-4e0d-ba16-c9bf732988fd" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Рабочее устройство включено и заряжено</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8504f537-b5a8-402c-93e7-c6fdfdf27aea" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Система бронирования открыта и работает</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="d32b699c-6f99-4ea0-82d7-23d8619dc6ee" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Расписание на сегодня загружено и проверено</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="5bb882b1-16f1-4545-8e0b-e8bca22565ed" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Телефон заряжен, связь есть</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="9116c84d-8e4c-4cc2-82c8-42dfa9fe4bd9" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Касса открыта (если нужно), сдача в наличии</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="2b70b64c-5ebd-4357-abfc-994a878ba1bf" class="">📋 Журнал</h2></div><div style="display:contents" dir="auto"><ul id="57be7ab3-9063-47d9-a26f-7fcaa9a72bea" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Открыть журнал смены — внести дату, время начала смены, имя администратора</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="bd2c27b8-7d99-4437-b153-f9bce27789d5" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Ознакомиться с записями предыдущей смены</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="353aedc0-292a-4b49-8045-e89c1021fb2e" class="">✅ Подтверждение готовности</h2></div><div style="display:contents" dir="auto"><ul id="82ec56af-8e40-4d63-a217-f50d82fb839e" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Объект готов к приёму клиентов</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="0da355e8-3750-426f-8754-5b954a1e828d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Уведомить управляющего (если требуется по регламенту)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><blockquote id="48c00a47-0c9c-4ab4-a54a-d603fd7a63b6" class=""><strong>Если объект не готов к открытию</strong> — немедленно сообщить управляющему. Самостоятельно откладывать открытие без уведомления запрещено.</blockquote></div><div style="display:contents" dir="auto"><hr id="10ce4562-756f-495a-994d-8c3dbf821ba8"/></div><div style="display:contents" dir="auto"><h1 id="1105c724-6620-4d6a-98d6-3f2fa5ace33d" class="">ЧАСТЬ 2. ЧЕК-ЛИСТ ЗАКРЫТИЯ</h1></div><div style="display:contents" dir="auto"><blockquote id="f61f8b9b-ab34-497d-916d-b1c0fa36c43e" class="">Выполняется <strong>после ухода последнего клиента</strong>. Не начинать закрытие, пока на объекте есть люди.</blockquote></div><div style="display:contents" dir="auto"><h2 id="d188a15e-1ca3-45b0-bbba-5e693c2470af" class="">🚶 Проверка людей</h2></div><div style="display:contents" dir="auto"><ul id="e6cb3185-4650-46fd-8583-a8371d016d23" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что все клиенты покинули поле</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="a984c843-ea07-4f05-8e5c-ff783bf541b2" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить раздевалки: нет ли людей, которые задержались</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="c9eae66f-d78d-44d3-aa1f-ac201e02db97" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить туалеты</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="04776468-be2a-49c2-99e0-db6ef87d7482" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить зону ожидания / трибуны</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="0bea5f60-767a-4b1c-b8be-2446a30300f0" class="">⚽ Поле</h2></div><div style="display:contents" dir="auto"><ul id="655392f4-d3c3-4f54-9969-83bf00fa2e5e" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Осмотреть поле: мусор, забытые вещи, повреждения покрытия</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f093a0b0-eb91-40b5-9889-93d0c971bcce" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убрать мусор, если есть</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="7e690b0d-a9cc-424c-ac8a-b847580350a2" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Закрыть / убрать ворота (если предусмотрено)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="013cd5fd-b325-4a35-9a2b-091b6d6cb07e" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Зафиксировать повреждения (фото + запись в журнал)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="0850c3bb-d6f2-4c9b-9e27-7f9bbd7080c5" class="">🚿 Раздевалки и душевые</h2></div><div style="display:contents" dir="auto"><ul id="4c7fd0f2-f48f-4cea-be9c-5b0a458bc894" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Осмотр на предмет забытых вещей</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="57d9e94c-6440-4399-b209-ff6749bab01c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Забытые вещи — в бокс находок, записать в журнал</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="6dc5caf6-2f9a-4527-919d-6cb7cfa77732" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Выключить воду, если нет автоматики</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="a9a0c6f2-e28f-4e2d-bf49-98d31ddeb3ab" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Выключить свет</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="c5f94190-e292-42c9-bce1-88c89e7e22d6" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Закрыть на замок</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="89bc52f0-02fb-4baa-aac4-9b076a8a8d0d" class="">🚻 Туалеты</h2></div><div style="display:contents" dir="auto"><ul id="8df85fac-580c-44e9-bf01-91b15333e998" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Осмотр, уборка при необходимости</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="46f1c044-6daf-4489-9c81-02b0e87ff96f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Выключить свет</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2cec05cb-98f8-49cd-aa20-b58dff067d13" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Закрыть</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="0489a1f1-73b0-4e9d-9a8a-eeb069aac4de" class="">💡 Освещение</h2></div><div style="display:contents" dir="auto"><ul id="c6731a3e-16e4-4596-b262-206d624100df" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Выключить освещение на поле</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f088adf8-b299-4eab-9fb8-1edb4444220e" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Выключить освещение во всех помещениях (кроме дежурного)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="60b605cc-2a3a-44b3-9db9-2bd962ee5fcf" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Проверить, что нигде не остался свет</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="f9408e65-5403-4d02-a8ce-ce8407b90837" class="">🔌 Электрика и оборудование</h2></div><div style="display:contents" dir="auto"><ul id="649f3dc6-4f38-4b08-90ee-03f6fa526cd6" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Выключить рабочие устройства / перевести в режим ожидания</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="92a34dcc-8a7a-4b35-91e1-d2c04d90e65c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Поставить на зарядку (телефон, планшет)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="9392f7cc-84b8-46b7-ab09-c0715c78fe26" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Касса закрыта, выручка передана по регламенту</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="090437e3-fc18-40dd-bd5b-d45c5bbb098b" class="">🔑 Закрытие доступов</h2></div><div style="display:contents" dir="auto"><ul id="04361bf3-82b2-4e4f-90e6-0a9e6c7a9f29" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Закрыть все внутренние двери</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="a57665ec-63e9-4760-b1d2-96a731ac4ac4" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Закрыть раздевалки</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2acd1187-cbac-4105-9fe7-554b8c0004cb" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Закрыть главный вход</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1488a365-05b2-4e0b-ae63-545123219fe6" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Закрыть ворота периметра</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f3bc5014-4a70-43b1-88c7-c4c0ed20a163" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Убедиться, что всё заперто — пройти по периметру</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="85ddba02-4cb7-4532-a70f-ac5a9e9b205b" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Сдать ключи по схеме (или сохранить по регламенту)</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="e36397fb-d1c4-408d-a448-9b5daa7385fe" class="">📋 Журнал смены</h2></div><div style="display:contents" dir="auto"><ul id="9907f040-f564-4322-b52e-79f8d187c255" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Заполнить итоги смены:</span><div class="indented"><div style="display:contents" dir="auto"><ul id="42b6f7df-d6b9-411d-995d-735501a563ab" class="bulleted-list"><li style="list-style-type:disc">Время закрытия</li></ul></div><div style="display:contents" dir="auto"><ul id="32ef7a5c-6661-4e87-a026-fc3b08ece84a" class="bulleted-list"><li style="list-style-type:disc">Количество игр / слотов</li></ul></div><div style="display:contents" dir="auto"><ul id="c9062b85-8c79-4403-8226-eb61ec9f7333" class="bulleted-list"><li style="list-style-type:disc">Общая загрузка (заполненных слотов из плановых)</li></ul></div><div style="display:contents" dir="auto"><ul id="dbd76ff2-7a5c-4282-8c37-bd4d5bacd3fc" class="bulleted-list"><li style="list-style-type:disc">Выручка за смену</li></ul></div><div style="display:contents" dir="auto"><ul id="f36097b8-0ed5-49e9-93cf-443663435abf" class="bulleted-list"><li style="list-style-type:disc">Неявки</li></ul></div><div style="display:contents" dir="auto"><ul id="e0ea8963-a320-4def-a0c8-38c588d86765" class="bulleted-list"><li style="list-style-type:disc">Инциденты (если были)</li></ul></div><div style="display:contents" dir="auto"><ul id="bc5d1029-081d-4ee7-8b1e-cac9aa436fd9" class="bulleted-list"><li style="list-style-type:disc">Состояние объекта</li></ul></div><div style="display:contents" dir="auto"><ul id="103e7173-7c9d-4564-9b44-a89cfca9224f" class="bulleted-list"><li style="list-style-type:disc">Замечания для следующей смены</li></ul></div></div></li></ul></div><div style="display:contents" dir="auto"><ul id="5b769042-c167-4456-9d20-0c75dc374839" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked">Подпись администратора</span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><hr id="c71e305a-158e-4da5-92dd-0b02360d40fb"/></div><div style="display:contents" dir="auto"><h1 id="4d500d3c-d706-4ea4-89ca-7c9232242809" class="">ЧАСТЬ 3. ПРОВЕРКА ОБОРУДОВАНИЯ ПРИ ОТКРЫТИИ</h1></div><div style="display:contents" dir="auto"><blockquote id="b45b5f9a-7d03-4a84-a2af-8e87702ff7a8" class="">Более детальная техническая проверка. Выполняется при открытии или при обнаружении неисправности.</blockquote></div><div style="display:contents" dir="auto"><h2 id="9a0de784-c4a7-48a0-adbe-c451ac720d85" class="">Таблица проверки оборудования</h2></div><div style="display:contents" dir="ltr"><table id="e8feb390-6b21-4acf-b681-9f7279d01efc" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="44c43694-e991-40c2-b836-0ae4d527cc65"><th id="j|N&lt;" class="simple-table-header-color simple-table-header">Зона</th><th id="ULwL" class="simple-table-header-color simple-table-header">Что проверяется</th><th id="QABY" class="simple-table-header-color simple-table-header">Статус</th><th id="zL_^" class="simple-table-header-color simple-table-header">Замечание</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1537eae1-5e63-4913-a8c1-c45c25220930"><td id="j|N&lt;" class=""><strong>Поле</strong></td><td id="ULwL" class="">Целостность покрытия</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="9025ea4f-b035-4a25-ae2d-60e7257077a5"><td id="j|N&lt;" class=""><strong>Поле</strong></td><td id="ULwL" class="">Ворота: крепление, сетки</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="92d5e8e7-afa3-4497-8ec8-844824fca9e2"><td id="j|N&lt;" class=""><strong>Поле</strong></td><td id="ULwL" class="">Ограждение</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="c062aafd-ac88-4250-9473-a9e851cb3e28"><td id="j|N&lt;" class=""><strong>Освещение</strong></td><td id="ULwL" class="">Все прожекторы на поле</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="4dbc0119-f5f1-4cb6-96ac-1984be2a7d8f"><td id="j|N&lt;" class=""><strong>Освещение</strong></td><td id="ULwL" class="">Раздевалки</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="008b5dc3-2c92-4074-83dd-4fc53119702d"><td id="j|N&lt;" class=""><strong>Освещение</strong></td><td id="ULwL" class="">Туалеты</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3708f569-e6e2-4025-aad8-7c961e934c0f"><td id="j|N&lt;" class=""><strong>Освещение</strong></td><td id="ULwL" class="">Коридоры / входная зона</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="60d08192-cf6d-45c0-a1ec-194a7316edcc"><td id="j|N&lt;" class=""><strong>Водоснабжение</strong></td><td id="ULwL" class="">Горячая вода (душевые)</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="22f3d6c2-a934-474c-9c86-cfa75bcd229e"><td id="j|N&lt;" class=""><strong>Водоснабжение</strong></td><td id="ULwL" class="">Холодная вода (душевые, туалеты)</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="2266c745-f573-48aa-b554-92456e1c43c4"><td id="j|N&lt;" class=""><strong>Водоснабжение</strong></td><td id="ULwL" class="">Слив и канализация</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="63c41e83-3c12-4a38-b0f7-1530c9cec610"><td id="j|N&lt;" class=""><strong>Раздевалки</strong></td><td id="ULwL" class="">Замки на шкафчиках</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3939edac-7587-4733-999e-c0f75ef06af2"><td id="j|N&lt;" class=""><strong>Раздевалки</strong></td><td id="ULwL" class="">Скамейки, крючки</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="13e0eb6d-0d63-401a-a884-f93494da9db6"><td id="j|N&lt;" class=""><strong>Туалеты</strong></td><td id="ULwL" class="">Смыв</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="dde0969e-c643-466b-9ada-5d3e5e61c5b6"><td id="j|N&lt;" class=""><strong>Безопасность</strong></td><td id="ULwL" class="">Аптечка на месте</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="77c08860-265a-4846-9d20-65d512c2d103"><td id="j|N&lt;" class=""><strong>Безопасность</strong></td><td id="ULwL" class="">Огнетушитель</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="20b4f5b9-9131-4899-9b84-c5dba2d89cdb"><td id="j|N&lt;" class=""><strong>Безопасность</strong></td><td id="ULwL" class="">Камеры видеонаблюдения</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="9cd01b3f-8883-4791-b383-71171095e20f"><td id="j|N&lt;" class=""><strong>IT</strong></td><td id="ULwL" class="">Рабочий компьютер / планшет</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3093e4e9-b44c-4be1-b9aa-004360ed2192"><td id="j|N&lt;" class=""><strong>IT</strong></td><td id="ULwL" class="">Интернет / связь</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="eb65fc92-2d28-4c04-848d-c86ad2554d9e"><td id="j|N&lt;" class=""><strong>IT</strong></td><td id="ULwL" class="">Система бронирования</td><td id="QABY" class="">✅ / ⚠️ / ❌</td><td id="zL_^" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="4ee411d4-7757-4c3b-ae65-005faa9d876b" class="">Обозначения</h2></div><div style="display:contents" dir="auto"><ul id="7173d42a-bfae-4d80-b2ec-047535b6cb3b" class="bulleted-list"><li style="list-style-type:disc">✅ Исправно</li></ul></div><div style="display:contents" dir="auto"><ul id="9f79579c-c20b-4190-ac26-111730481da4" class="bulleted-list"><li style="list-style-type:disc">⚠️ Есть замечания (указать в колонке «Замечание»)</li></ul></div><div style="display:contents" dir="auto"><ul id="82a40100-7781-4a2b-8f03-b99757774a6b" class="bulleted-list"><li style="list-style-type:disc">❌ Неисправно (обязательно сообщить управляющему)</li></ul></div><div style="display:contents" dir="auto"><h2 id="36d1d6d8-98c9-471d-9925-d6a7d90b5752" class="">Порядок действий при неисправности</h2></div><div style="display:contents" dir="ltr"><table id="52f80186-6860-4ea5-bf7f-585e49e61707" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="ede51e59-9e1d-46af-9186-e3218c0fd3e4"><th id="_vil" class="simple-table-header-color simple-table-header">Тип</th><th id="|rU|" class="simple-table-header-color simple-table-header">Действие</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="44e0ef43-e3d7-41ec-a7fd-17fc518b3ed1"><td id="_vil" class="">Не работает свет на поле</td><td id="|rU|" class="">Сообщить управляющему. Если критично — клиентов не принимать</td></tr></div><div style="display:contents" dir="ltr"><tr id="c57a4952-ac9a-4475-ae9e-3b6a35550138"><td id="_vil" class="">Не работает горячая вода</td><td id="|rU|" class="">Сообщить управляющему. Предупредить клиентов при заезде</td></tr></div><div style="display:contents" dir="ltr"><tr id="e8a72cb1-bd38-4f59-b882-2b9153733129"><td id="_vil" class="">Поврежден газон</td><td id="|rU|" class="">Сфотографировать. Записать в журнал. Управляющий принимает решение</td></tr></div><div style="display:contents" dir="ltr"><tr id="69027379-c0f2-4b71-afa3-006e9af9cf5d"><td id="_vil" class="">Сломан шкафчик</td><td id="|rU|" class="">Заклеить / убрать из использования. Записать в журнал</td></tr></div><div style="display:contents" dir="ltr"><tr id="7d75da9d-c467-4304-8d23-be3956559c45"><td id="_vil" class="">Неисправность электрики</td><td id="|rU|" class="">Не трогать самостоятельно. Немедленно сообщить управляющему</td></tr></div><div style="display:contents" dir="ltr"><tr id="0ff0f45d-8665-4552-98d4-246e8f4a0e26"><td id="_vil" class="">Не работает интернет</td><td id="|rU|" class="">Попробовать резервный канал. Сообщить IT-ответственному</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="5de67562-ed4d-42b0-ad83-ee6df79415e6"/></div><div style="display:contents" dir="auto"><h1 id="c47ca48e-0398-4a42-8b25-b3eefcc55ec7" class="">ЧАСТЬ 4. ПРОВЕРКА ОБОРУДОВАНИЯ ПРИ ЗАКРЫТИИ</h1></div><div style="display:contents" dir="auto"><blockquote id="538d52dc-2b72-4ad1-bbe4-b0a362bc72ee" class="">Выполняется при закрытии для фиксации состояния объекта после рабочего дня.</blockquote></div><div style="display:contents" dir="auto"><h2 id="e979af8a-9573-4913-a837-3fe2657b62d6" class="">Таблица проверки при закрытии</h2></div><div style="display:contents" dir="ltr"><table id="c5145ad9-00e7-4afb-be88-fcd07dd2b666" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="424f466a-7b78-40fb-93f1-64f580cae403"><th id="w~RU" class="simple-table-header-color simple-table-header">Зона</th><th id="fBSU" class="simple-table-header-color simple-table-header">Что проверяется</th><th id="Nbfv" class="simple-table-header-color simple-table-header">Статус</th><th id="FeCD" class="simple-table-header-color simple-table-header">Замечание</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="edf01791-a6f3-4654-bb93-dc1ba12c1bec"><td id="w~RU" class=""><strong>Поле</strong></td><td id="fBSU" class="">Мусор убран</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="a8c65eee-4e41-4f03-b301-b3fe2e517c9c"><td id="w~RU" class=""><strong>Поле</strong></td><td id="fBSU" class="">Повреждения покрытия</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="dc00528a-ad1d-48e1-b952-2e6a2606593c"><td id="w~RU" class=""><strong>Поле</strong></td><td id="fBSU" class="">Ворота закрыты / убраны</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1e3300b5-48c5-4809-a005-e338350492f5"><td id="w~RU" class=""><strong>Освещение</strong></td><td id="fBSU" class="">Всё выключено</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="94cf805a-df51-4a61-ac62-85b0b4af03be"><td id="w~RU" class=""><strong>Водоснабжение</strong></td><td id="fBSU" class="">Краны перекрыты</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="9f2fd465-f431-4ddb-8a08-9120e3c7a092"><td id="w~RU" class=""><strong>Раздевалки</strong></td><td id="fBSU" class="">Чистые, пустые, заперты</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="52819157-0a26-4107-8205-2fb90038a0a6"><td id="w~RU" class=""><strong>Раздевалки</strong></td><td id="fBSU" class="">Забытые вещи — зафиксированы</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="72689aac-b878-4003-a1af-1299c7ceb4e5"><td id="w~RU" class=""><strong>Туалеты</strong></td><td id="fBSU" class="">Убраны, заперты</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="c5e5320d-dc00-4c4b-9b66-e4605240fcb4"><td id="w~RU" class=""><strong>Безопасность</strong></td><td id="fBSU" class="">Аптечка пополнена (если использовалась)</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="60e59184-107c-431d-802d-e26194aabf0d"><td id="w~RU" class=""><strong>Касса</strong></td><td id="fBSU" class="">Закрыта, выручка передана</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="40a24194-9588-4890-b7d5-31adfc1ce04b"><td id="w~RU" class=""><strong>Доступы</strong></td><td id="fBSU" class="">Все двери заперты</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="461012aa-1922-4985-a420-5496b37779c4"><td id="w~RU" class=""><strong>Доступы</strong></td><td id="fBSU" class="">Ворота периметра заперты</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="204d5d1f-60d1-4dd8-9000-429c7537d4fa"><td id="w~RU" class=""><strong>Ключи</strong></td><td id="fBSU" class="">Переданы / сохранены по схеме</td><td id="Nbfv" class="">✅ / ⚠️ / ❌</td><td id="FeCD" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="c50ccc56-916c-43a9-8aad-5c8ac45e9d40" class="">Что делать с забытыми вещами</h2></div><div style="display:contents" dir="auto"><ol type="1" id="b46ca86a-385f-4d8e-9a4a-4b6ca2e3cbae" class="numbered-list" start="1"><li>Зафиксировать в журнале: описание вещи, где найдена, дата/время</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="ca22b0ce-ed81-4508-a784-362ce2a76fee" class="numbered-list" start="2"><li>Сфотографировать</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="22fb219e-7b14-4de0-92ee-37bd61126071" class="numbered-list" start="3"><li>Положить в бокс находок (место хранения: [указать])</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="e5d0d13a-4818-45f3-9b99-e5a0d2eb859d" class="numbered-list" start="4"><li>Хранится 30 дней</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="048c2bd4-533b-4470-889d-de4456e9420d" class="numbered-list" start="5"><li>По истечении 30 дней — утилизация или передача по решению управляющего</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="b8940a82-bdb1-451f-8bf3-d740f3f41b35" class="numbered-list" start="6"><li>Если клиент обратился за вещью — выдать после описания / по фото</li></ol></div><div style="display:contents" dir="auto"><hr id="a66cc679-359c-4cf9-be5f-82b6edbbf8bc"/></div><div style="display:contents" dir="auto"><h1 id="a334643c-cf41-4f54-b368-380efb89e446" class="">ЧАСТЬ 5. ПЕРЕДАЧА СМЕНЫ</h1></div><div style="display:contents" dir="auto"><blockquote id="5088cace-d94c-4902-8047-27458d626577" class="">Применяется, когда в течение дня происходит смена администраторов.</blockquote></div><div style="display:contents" dir="auto"><h2 id="43f7a6d2-25a3-46af-b0b3-804cd3507462" class="">Порядок передачи</h2></div><div style="display:contents" dir="auto"><p id="c493c24f-a7dc-4a5f-b894-53055fb6b1bc" class=""><strong>Сдающий:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="7ebf6075-10ae-4ad2-b44b-0e4b1a388b27" class="numbered-list" start="1"><li>Заполнить журнал смены до момента передачи (загрузка, выручка, инциденты)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="4bf3511e-0b3a-4635-a484-a559012bbd74" class="numbered-list" start="2"><li>Устно передать принимающему:<div style="display:contents" dir="auto"><ul id="14683674-ea08-48b3-9370-452ca0ed2e55" class="bulleted-list"><li style="list-style-type:disc">Кто следующий клиент и на какое время</li></ul></div><div style="display:contents" dir="auto"><ul id="93c598af-a799-42aa-8f15-b0da1f765812" class="bulleted-list"><li style="list-style-type:disc">Были ли нестандартные ситуации</li></ul></div><div style="display:contents" dir="auto"><ul id="51e471d9-aaf7-406b-8dbd-8171a383c9c3" class="bulleted-list"><li style="list-style-type:disc">Состояние объекта (что работает, что нет)</li></ul></div><div style="display:contents" dir="auto"><ul id="f9afb0cd-32fe-4fe3-92cb-33d7b3e642fb" class="bulleted-list"><li style="list-style-type:disc">Есть ли незакрытые вопросы</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="beedd5d2-30d2-42b0-b91c-12e7b22bb002" class="numbered-list" start="3"><li>Передать ключи по счёту</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="abd2c8f2-272c-413e-8c59-5127d845da07" class="numbered-list" start="4"><li>Передать кассу: пересчитать наличные совместно</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="26f28560-41e6-40e5-9c14-73ef7c431437" class="numbered-list" start="5"><li>Подписать журнал</li></ol></div><div style="display:contents" dir="auto"><p id="60815f4a-90be-4916-8838-348d79989e09" class=""><strong>Принимающий:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="916e7a2b-c9dd-422a-bfd4-79782e733bfd" class="numbered-list" start="1"><li>Ознакомиться с записями в журнале</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="f266e267-502e-43a2-8a95-0433c1ab2105" class="numbered-list" start="2"><li>Быстро пройти по объекту — осмотреть ключевые зоны</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="87a23d66-7d80-46ee-b8f6-723ac8d12243" class="numbered-list" start="3"><li>Подтвердить приём: подпись в журнале</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2c8457c3-1032-4d57-8c14-f2f759362705" class="numbered-list" start="4"><li>Внести время начала своей смены</li></ol></div><div style="display:contents" dir="auto"><h2 id="943b739a-35dc-4d82-bc1f-8a9b99dbddb4" class="">Шаблон записи о передаче смены</h2></div><div style="display:contents" dir="auto"><hr id="479df5b9-0345-4e8d-b7f2-88fd5d42dfe9"/></div><div style="display:contents" dir="auto"><p id="01e1c768-3110-4c99-898b-2302a3eead4a" class=""><strong>ПЕРЕДАЧА СМЕНЫ</strong></p></div><div style="display:contents" dir="auto"><p id="bedc4b52-126d-4cbd-b3a3-73469b5154ed" class="">Дата:  | Время: </p></div><div style="display:contents" dir="auto"><p id="2bb9168a-450e-42f7-a322-87c87831a1ac" class="">Сдал: <em><strong>_ | Принял: </strong></em>_</p></div><div style="display:contents" dir="auto"><p id="bd0d9dfc-e4b6-4220-a0c4-142d7d21d33f" class="">Загрузка до момента передачи: <em><strong> из </strong></em> слотов</p></div><div style="display:contents" dir="auto"><p id="ec526f75-efcb-4185-9957-c62d19b0d06d" class="">Выручка до момента передачи: _ руб.</p></div><div style="display:contents" dir="auto"><p id="76a7293b-b639-4587-93ec-194117149115" class="">Инциденты: ☐ нет / ☐ да (см. журнал инцидентов)</p></div><div style="display:contents" dir="auto"><p id="de448f69-5db2-4091-a591-3b7d2794f113" class="">Состояние объекта: ☐ норма / ☐ замечания: __</p></div><div style="display:contents" dir="auto"><p id="b15c27eb-2910-4837-8cc2-8310095361d5" class="">Следующий клиент: <em><strong>_ в </strong></em>___</p></div><div style="display:contents" dir="auto"><p id="487d1846-34b3-49c6-ba93-a28e9217d8ee" class="">Подписи: Сдал <em><strong>_ Принял </strong></em>_</p></div><div style="display:contents" dir="auto"><hr id="e95f8282-154a-4abf-9ebd-6d0973c45839"/></div><div style="display:contents" dir="auto"><hr id="a42fe40a-44b2-4212-a6aa-480ff23f2a65"/></div><div style="display:contents" dir="auto"><h1 id="8c7428a8-4cba-4fdf-b195-6a48894c1303" class="">ЧАСТЬ 6. НЕСТАНДАРТНЫЕ СИТУАЦИИ ПРИ ОТКРЫТИИ / ЗАКРЫТИИ</h1></div><div style="display:contents" dir="ltr"><table id="5895529d-f698-4f26-8553-e708938ec2f1" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="985d3850-3087-46af-88ea-03ce14e95467"><th id="&lt;Qf|" class="simple-table-header-color simple-table-header">Ситуация</th><th id=":KT@" class="simple-table-header-color simple-table-header">Действие</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="0285a1de-75b1-4020-9d20-ceb148dad33b"><td id="&lt;Qf|" class="">Не можешь попасть в объект (потеря ключа)</td><td id=":KT@" class="">Позвонить управляющему немедленно. Не взламывать самостоятельно</td></tr></div><div style="display:contents" dir="ltr"><tr id="cdae62c3-82cf-48b4-8454-db401a2c78e5"><td id="&lt;Qf|" class="">Клиент уже у входа до открытия</td><td id=":KT@" class="">Попросить подождать. Объяснить: «Открываемся в [время], ещё [X] минут»</td></tr></div><div style="display:contents" dir="ltr"><tr id="6ede2479-f15f-4225-b76e-ae7c957d49e6"><td id="&lt;Qf|" class="">Кто-то остался на объекте после закрытия</td><td id=":KT@" class="">Попросить покинуть. Если отказывается — звонок управляющему</td></tr></div><div style="display:contents" dir="ltr"><tr id="fc22fadc-f1a0-4028-b142-445c1d3b4a2f"><td id="&lt;Qf|" class="">Обнаружено повреждение при открытии</td><td id=":KT@" class="">Сфотографировать, записать в журнал, сообщить управляющему до открытия</td></tr></div><div style="display:contents" dir="ltr"><tr id="7cedaaf6-3afc-4a8e-a05d-ef243c728cfe"><td id="&lt;Qf|" class="">Не работает система бронирования при открытии</td><td id=":KT@" class="">Перейти на резервный учёт (бумажный журнал). Сообщить IT-ответственному</td></tr></div><div style="display:contents" dir="ltr"><tr id="0a9b3882-4ca0-45be-bcf2-d7aa3597bbf5"><td id="&lt;Qf|" class="">Отключили электричество</td><td id=":KT@" class="">Сообщить управляющему. До восстановления клиентов не принимать</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="d9853840-5400-4926-87ca-1777aa7bcc08"/></div><div style="display:contents" dir="auto"><h1 id="2e93a774-f57a-4b4f-bc3c-60a70956c597" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="d7d32938-4f09-4b24-b693-86062f44040b" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="cfec83b8-b3c2-40d5-b02e-b389a3322b7a"><th id="]LNQ" class="simple-table-header-color simple-table-header">Дата</th><th id="&lt;s\L" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="NqXd" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="e0fb70cd-419e-4adc-aa11-def573278c53"><td id="]LNQ" class="">12.03.2026</td><td id="&lt;s\L" class="">Создание документа</td><td id="NqXd" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

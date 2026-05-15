@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>🔒 4.5 Персональные данные и конфиденциальность — требует уточнения у юриста</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="32fbeaa8-6364-8122-92a6-d545b133c0d1" class="page sans"><header><h1 class="page-title" dir="auto">🔒 4.5 Персональные данные и конфиденциальность — требует уточнения у юриста</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><blockquote id="91fa5bfd-3d27-42ad-ad94-4863db54a008" class="">💡 Политика и документы по обработке персональных данных (152-ФЗ). <strong>Требует проверки юриста и регистрации в Роскомнадзоре.</strong></blockquote></div><div style="display:contents" dir="auto"><p id="5dcde1de-7434-4fae-8641-1271fd35ac32" class=""><strong>Версия:</strong> 1.0 (рыба) | <strong>Статус:</strong> Требует проверки юриста | <strong>Ответственный:</strong> Юрист / Управляющий</p></div><div style="display:contents" dir="auto"><hr id="0e62ad53-25d7-4dd1-bbe2-f620f2a6130e"/></div><div style="display:contents" dir="auto"><p id="bd88e6de-4062-4c1e-bb55-fbca3478a6e4" class="block-color-red">⚠️ <strong>ОБРАБОТКА ПЕРСОНАЛЬНЫХ ДАННЫХ РЕГУЛИРУЕТСЯ 152-ФЗ. НЕСОБЛЮДЕНИЕ — ШТРАФЫ ДО 300 000 РУБ. ВСЕ ДОКУМЕНТЫ ТРЕБУЮТ ПРОВЕРКИ ЮРИСТА</strong></p></div><div style="display:contents" dir="auto"><hr id="bca7cf68-dff5-49ac-a0ac-68e51538c766"/></div><div style="display:contents" dir="auto"><h2 id="cf2e5191-1b0c-4d5f-9696-6e2f29d17359" class="">ОГЛАВЛЕНИЕ</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2b6b98b8-41c4-4b67-8381-d501a859cee0" class="numbered-list" start="1"><li><a href="https://www.notion.so#политика-пд">Политика обработки персональных данных</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9d50b2da-cf13-4b52-8858-465f121e2789" class="numbered-list" start="2"><li><a href="https://www.notion.so#согласие-на-обработку">Согласие на обработку ПД</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="14540b09-40ce-4120-ae53-ba3e4cc609b8" class="numbered-list" start="3"><li><a href="https://www.notion.so#регламент-хранения">Регламент хранения данных</a></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="a0b47c54-c627-41a8-81cd-0473e6cba274" class="numbered-list" start="4"><li><a href="https://www.notion.so#инструктаж-персонала">Инструктаж персонала</a></li></ol></div><div style="display:contents" dir="auto"><hr id="6bf098fd-0c17-45f6-bc98-607941f1da12"/></div><div style="display:contents" dir="auto"><h1 id="5aa6441c-e229-4a38-a698-0a9938233066" class="">ПОЛИТИКА ОБРАБОТКИ ПЕРСОНАЛЬНЫХ ДАННЫХ</h1></div><div style="display:contents" dir="auto"><hr id="304e5cd5-2926-480f-862e-6063900ec512"/></div><div style="display:contents" dir="auto"><p id="b5ec745c-99b2-4ac2-828d-0195d8684236" class=""><strong>ПОЛИТИКА ОБРАБОТКИ ПЕРСОНАЛЬНЫХ ДАННЫХ</strong></p></div><div style="display:contents" dir="auto"><p id="b9eff70a-5ab4-47f2-8d58-c92306d2b9a5" class="block-color-red"><strong>[УТОЧНИТЬ: юридическое наименование организации]</strong></p></div><div style="display:contents" dir="auto"><p id="693c83f9-63b2-43d1-a7dd-378bd9d5b2bf" class="block-color-red"><strong>Дата утверждения:</strong> <strong>[УТОЧНИТЬ]</strong></p></div><div style="display:contents" dir="auto"><h2 id="fc893ad3-4937-4dbb-af7e-3abf602dcfd8" class="">1. ОБЩИЕ ПОЛОЖЕНИЯ</h2></div><div style="display:contents" dir="auto"><p id="9eface39-8756-4091-b96d-480cceb0ea8b" class="">1.1. Настоящая Политика определяет порядок обработки персональных данных в <strong>[наименование]</strong> в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p></div><div style="display:contents" dir="auto"><p id="d8868f79-8d8a-470f-a62e-a5562a235948" class="block-color-red">1.2. <strong>[УТОЧНИТЬ: необходимость регистрации в качестве оператора ПД в Роскомнадзоре]</strong></p></div><div style="display:contents" dir="auto"><h2 id="af261b89-384c-4a9c-8aa7-7ac50e1f9db4" class="">2. КАТЕГОРИИ ОБРАБАТЫВАЕМЫХ ДАННЫХ</h2></div><div style="display:contents" dir="ltr"><table id="e8fab694-402e-4416-b910-cea6221969e8" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="ad8ab45d-b893-4664-9735-f61f1bff91a2"><th id="ACQU" class="simple-table-header-color simple-table-header">Категория</th><th id="&lt;}p=" class="simple-table-header-color simple-table-header">Данные</th><th id="[U~}" class="simple-table-header-color simple-table-header">Цель</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="6b7d1982-0b36-4a62-a506-e02b5d31376f"><td id="ACQU" class="">Клиенты</td><td id="&lt;}p=" class="">ФИО, телефон, email</td><td id="[U~}" class="">Бронирование, уведомления</td></tr></div><div style="display:contents" dir="ltr"><tr id="5d98fc24-1806-42eb-ae30-849dc261394e"><td id="ACQU" class="">Клиенты</td><td id="&lt;}p=" class="">Дата рождения</td><td id="[U~}" class=""><strong>[УТОЧНИТЬ: нужна ли для детей]</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="f7945b76-f8dd-46a8-974c-9bb217c8bf5b"><td id="ACQU" class="">Фото/видео</td><td id="&lt;}p=" class="">Изображение лица</td><td id="[U~}" class="">Контент-маркетинг (при наличии согласия)</td></tr></div><div style="display:contents" dir="ltr"><tr id="f924aadd-838f-4cc2-babe-6f3ab5fc6f12"><td id="ACQU" class="">Персонал</td><td id="&lt;}p=" class="">ФИО, паспорт, ИНН, СНИЛС</td><td id="[U~}" class="">Трудовые/гражданско-правовые отношения</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="3c3260d1-cdc6-4a93-a7b8-8a102ab49c36" class="block-color-red">2.2. <strong>[УТОЧНИТЬ: обрабатываете ли вы биометрические данные (фото лица) — особый режим обработки по 152-ФЗ]</strong></p></div><div style="display:contents" dir="auto"><h2 id="b3effc2e-8201-47e3-b7e0-fab45877d570" class="">3. ПРАВА СУБЪЕКТОВ ПД</h2></div><div style="display:contents" dir="auto"><p id="df23d8e6-0d16-404b-a0f5-dff0eb2d344c" class="">3.1. Каждый субъект персональных данных вправе:</p></div><div style="display:contents" dir="auto"><ul id="1d277435-09da-446b-b074-bfdd01683aaa" class="bulleted-list"><li style="list-style-type:disc">Получить информацию об обработке своих данных</li></ul></div><div style="display:contents" dir="auto"><ul id="38b2dca8-92a0-4fec-93b6-5fb15061664d" class="bulleted-list"><li style="list-style-type:disc">Потребовать исправления неточных данных</li></ul></div><div style="display:contents" dir="auto"><ul id="4311a325-6f11-4112-8000-e3f34f681015" class="bulleted-list"><li style="list-style-type:disc">Потребовать удаления данных</li></ul></div><div style="display:contents" dir="auto"><ul id="a141404d-fdce-4ba1-a138-a1dc4d8c632c" class="bulleted-list"><li style="list-style-type:disc">Отозвать согласие на обработку</li></ul></div><div style="display:contents" dir="auto"><p id="aac6e565-176e-4cce-a658-6f863729d02f" class="block-color-red">3.2. <strong>[УТОЧНИТЬ: порядок реагирования на запросы субъектов ПД — сроки и форма ответа по 152-ФЗ]</strong></p></div><div style="display:contents" dir="auto"><h2 id="0f7c9590-aa06-4297-93d7-54e00b8d2b2e" class="">4. ПЕРЕДАЧА ДАННЫХ ТРЕТЬИМ ЛИЦАМ</h2></div><div style="display:contents" dir="auto"><p id="f3753a61-5439-482c-97aa-11bf7af506ba" class="block-color-red">4.1. <strong>[УТОЧНИТЬ: передаёте ли вы данные в CRM-систему (Yclients), платёжные сервисы, мессенджеры? Каждый получатель требует упоминания в политике]</strong></p></div><div style="display:contents" dir="auto"><p id="a5509d30-4e94-45f6-9a2a-5f80904da705" class="block-color-red">4.2. <strong>[УТОЧНИТЬ: хранение данных на серверах за рубежом — требования локализации ПД]</strong></p></div><div style="display:contents" dir="auto"><h2 id="4e5c4325-7c79-4699-92c5-46b341474ee7" class="">5. ЗАЩИТА ДАННЫХ</h2></div><div style="display:contents" dir="auto"><p id="47168766-cf80-405a-93f6-d7728bca3d91" class="block-color-red">5.1. <strong>[УТОЧНИТЬ: технические меры защиты ПД — пароли, шифрование, ограничение доступа]</strong></p></div><div style="display:contents" dir="auto"><hr id="2ebac7d8-3dee-444d-8a40-b716bce36a03"/></div><div style="display:contents" dir="auto"><h1 id="3aec7433-518d-4199-ac89-f18c5fd69b1b" class="">СОГЛАСИЕ НА ОБРАБОТКУ ПЕРСОНАЛЬНЫХ ДАННЫХ</h1></div><div style="display:contents" dir="auto"><hr id="38a1672a-a165-468f-850a-72b29fb83d83"/></div><div style="display:contents" dir="auto"><p id="2f613e77-2b4c-4bb3-a7d9-ebd7926ff297" class="block-color-red">Я, _ (ФИО), даю согласие <strong>[наименование организации]</strong>  на обработку следующих моих персональных данных:</p></div><div style="display:contents" dir="auto"><ul id="8614df3c-21fa-4e91-87fa-a91eee801efc" class="bulleted-list"><li style="list-style-type:disc">Фамилия, имя, отчество</li></ul></div><div style="display:contents" dir="auto"><ul id="cb6e5583-834c-4312-9c62-3d10542dd344" class="bulleted-list"><li style="list-style-type:disc">Номер телефона</li></ul></div><div style="display:contents" dir="auto"><ul id="f06c5135-3bdc-458b-8ea9-ac9f30e5bf54" class="bulleted-list"><li style="list-style-type:disc">Адрес электронной почты</li></ul></div><div style="display:contents" dir="auto"><p id="fc16c4d8-6e32-41f0-a2a7-bf75d85c8f20" class=""><strong>Цели обработки:</strong></p></div><div style="display:contents" dir="auto"><ul id="ad5848c3-1ca6-42a4-adf5-df658889e2ab" class="bulleted-list"><li style="list-style-type:disc">Оформление бронирования и учёт посещений</li></ul></div><div style="display:contents" dir="auto"><ul id="51f8e2a8-df11-44ac-8223-e17d65310cc5" class="bulleted-list"><li style="list-style-type:disc">Отправка уведомлений о бронировании</li></ul></div><div style="display:contents" dir="auto"><ul id="c223ffab-3c0c-4c97-a04a-7bd5e4a4410c" class="block-color-red bulleted-list"><li style="list-style-type:disc"><strong>[УТОЧНИТЬ: маркетинговые рассылки — требуют отдельного согласия]</strong></li></ul></div><div style="display:contents" dir="auto"><p id="8eb67912-31ce-4de4-bf40-9e4e43605ade" class=""><strong>Способы обработки:</strong> сбор, запись, хранение, уточнение, использование, передача (в CRM), удаление.</p></div><div style="display:contents" dir="auto"><p id="d67ddf9b-e122-4e8f-bb96-4189685b6e98" class="block-color-red"><strong>Срок действия согласия:</strong> <strong>[УТОЧНИТЬ: до отзыва / 3 года / иное]</strong></p></div><div style="display:contents" dir="auto"><p id="f24dfde8-21cb-4900-ba4a-494a3ba5e74a" class="block-color-red">Я уведомлен(а) о праве отозвать данное согласие, направив письменное заявление по адресу: <strong>[адрес]</strong></p></div><div style="display:contents" dir="auto"><p id="19223ade-66a4-4a02-9779-a0ba89cd2994" class="">Дата: <em><strong>_ Подпись: </strong></em>_</p></div><div style="display:contents" dir="auto"><hr id="f4718448-6f05-4144-ae12-cddfcbf0e7e0"/></div><div style="display:contents" dir="auto"><h1 id="4707063b-8462-43ff-ba92-45b2ab6612d8" class="">РЕГЛАМЕНТ ХРАНЕНИЯ ДАННЫХ</h1></div><div style="display:contents" dir="auto"><blockquote id="e97a0752-669e-43c3-ac67-d07e31077de7" class="block-color-red">⚠️ Конкретные сроки хранения разных категорий данных устанавливает юрист с учётом 152-ФЗ и отраслевых требований</blockquote></div><div style="display:contents" dir="ltr"><table id="0557d7db-f63f-4599-be43-6c18b2c841c9" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="a5a1f802-4521-4fa4-8638-f9c0e9f862e6"><th id="dEyS" class="simple-table-header-color simple-table-header">Категория данных</th><th id="QpgE" class="simple-table-header-color simple-table-header">Срок хранения</th><th id="D^Ne" class="simple-table-header-color simple-table-header">Место хранения</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="f94e33e5-a271-48e4-bbcb-498ef3c24f4d"><td id="dEyS" class="">Данные о бронированиях</td><td id="QpgE" class=""><strong>[УТОЧНИТЬ]</strong></td><td id="D^Ne" class="">CRM (Yclients)</td></tr></div><div style="display:contents" dir="ltr"><tr id="c4210654-7c48-4184-9727-e3a3a679f7b0"><td id="dEyS" class="">Договоры с клиентами</td><td id="QpgE" class=""><strong>[УТОЧНИТЬ]</strong></td><td id="D^Ne" class="">Архив / облако</td></tr></div><div style="display:contents" dir="ltr"><tr id="c367325b-3f18-469f-9950-55a5f022a0db"><td id="dEyS" class="">Акты о травмах</td><td id="QpgE" class=""><strong>[УТОЧНИТЬ]</strong></td><td id="D^Ne" class="">Бумажный архив</td></tr></div><div style="display:contents" dir="ltr"><tr id="61bb6feb-16d1-4b21-90c5-0391ba16a900"><td id="dEyS" class="">Данные персонала</td><td id="QpgE" class=""><strong>[УТОЧНИТЬ]</strong></td><td id="D^Ne" class="">Кадровый архив</td></tr></div><div style="display:contents" dir="ltr"><tr id="dc9381b4-c474-46f3-a1a0-83fc929092b9"><td id="dEyS" class="">Видеозаписи с камер</td><td id="QpgE" class=""><strong>[УТОЧНИТЬ: типовой срок 30 дней]</strong></td><td id="D^Ne" class="">Локальный NVR</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="361d874e-5452-4b54-819c-74c5859c3986"/></div><div style="display:contents" dir="auto"><h1 id="57147f8b-40d6-4624-9a77-23d224ed35b3" class="">ИНСТРУКТАЖ ПЕРСОНАЛА ПО РАБОТЕ С ПД</h1></div><div style="display:contents" dir="auto"><h2 id="627754af-ab17-4ac9-b534-678ee8cf302e" class="">Что должен знать каждый сотрудник:</h2></div><div style="display:contents" dir="auto"><ul id="cfeaf2dc-ab63-41ca-a101-18920d59fdee" class="bulleted-list"><li style="list-style-type:disc">Не передавать данные клиентов третьим лицам без разрешения управляющего</li></ul></div><div style="display:contents" dir="auto"><ul id="ef96f143-ef09-4e12-8fdf-fa4229bf91b4" class="bulleted-list"><li style="list-style-type:disc">Не хранить данные на личных устройствах</li></ul></div><div style="display:contents" dir="auto"><ul id="78ca8682-8b0f-474c-8275-ac8d0aec3d9a" class="bulleted-list"><li style="list-style-type:disc">При запросе клиента на удаление данных — немедленно сообщить управляющему</li></ul></div><div style="display:contents" dir="auto"><ul id="4e98be39-46dc-4657-aa37-4fdd9dbfa63c" class="block-color-red bulleted-list"><li style="list-style-type:disc"><strong>[УТОЧНИТЬ: ответственность сотрудника за нарушение 152-ФЗ]</strong></li></ul></div><div style="display:contents" dir="auto"><hr id="fdbaff75-52f7-4c4d-85a4-03726fff9532"/></div><div style="display:contents" dir="auto"><h1 id="09fbaf4e-8313-4a03-ac37-5990dea8e69f" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="2d765f5b-097c-4b51-a747-138540b0b89a" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="34b7a0ca-c02a-4504-ab09-ee3511ea05fa"><th id="|ZRd" class="simple-table-header-color simple-table-header">Дата</th><th id="_^bb" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="c&gt;Hf" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="b27860bf-89b5-4fe0-8fc1-aaa98a64e282"><td id="|ZRd" class="">26.03.2026</td><td id="_^bb" class="">Создание документа (рыба)</td><td id="c&gt;Hf" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

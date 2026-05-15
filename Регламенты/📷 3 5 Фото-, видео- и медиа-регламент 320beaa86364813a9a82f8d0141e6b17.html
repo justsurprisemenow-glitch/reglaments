@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>📷 3.5 Фото-, видео- и медиа-регламент</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="320beaa8-6364-813a-9a82-f8d0141e6b17" class="page sans"><header><h1 class="page-title" dir="auto">📷 3.5 Фото-, видео- и медиа-регламент</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="f14c1b3d-7bc8-4d30-831b-dc2e44ac432a" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="0fede2bd-084f-4ce9-a986-4c29b037b786" class="">💡 Документ регулирует правила проведения съёмки, использования контента и проведения трансляций на территории стадиона «Арена».</blockquote></div><div style="display:contents" dir="auto"><p id="6d054b55-a24f-47cc-89ca-b6201aace161" class=""><strong>Версия:</strong> 1.0  </p></div><div style="display:contents" dir="auto"><p id="15d36061-57f4-4540-8671-c5ac50936b1c" class=""><strong>Статус:</strong> Действующий  </p></div><div style="display:contents" dir="auto"><p id="afec7e90-1868-4d95-b23e-86cf4013750c" class=""><strong>Ответственный:</strong> Маркетинг и коммуникации</p></div><div style="display:contents" dir="auto"><hr id="e27b2ec5-91f3-48ca-a068-ce931b864bb0"/></div><div style="display:contents" dir="auto"><h1 id="df761f8b-6e06-4aa1-a286-998aa3304a38" class="">ЧАСТЬ 1. ОБЩИЕ ПРАВИЛА СЪЁМКИ</h1></div><div style="display:contents" dir="auto"><h2 id="5142f400-7a2c-41b0-8be2-6e3c653fa389" class="">1.1 Кто и что может снимать</h2></div><div style="display:contents" dir="auto"><p id="c8401265-c1a1-42dc-826b-2fb2cb36b05f" class=""><strong>Разрешено без согласования:</strong></p></div><div style="display:contents" dir="auto"><ul id="f4dfafae-d39f-4b57-bf7d-fa323905068e" class="bulleted-list"><li style="list-style-type:disc">Игроки снимают себя и свою команду для личного использования</li></ul></div><div style="display:contents" dir="auto"><ul id="cb78b9c0-83fc-4de6-b316-747e80aa612d" class="bulleted-list"><li style="list-style-type:disc">Тренеры снимают тренировку для разбора</li></ul></div><div style="display:contents" dir="auto"><ul id="268e769c-0e61-4fc6-ad24-c87de5cd8ef7" class="bulleted-list"><li style="list-style-type:disc">Болельщики снимают игру в личных целях из зрительской зоны</li></ul></div><div style="display:contents" dir="auto"><p id="63e63019-7585-4ceb-b68d-ecf72ca1c9b0" class=""><strong>Требует согласования с администратором:</strong></p></div><div style="display:contents" dir="auto"><ul id="fc73f380-2331-4246-bd5c-1cd9d3a82250" class="bulleted-list"><li style="list-style-type:disc">Съёмка для публикации в коммерческих целях</li></ul></div><div style="display:contents" dir="auto"><ul id="4c38f415-d9e1-4851-8fab-c39ba4e2d5a8" class="bulleted-list"><li style="list-style-type:disc">Профессиональная съёмка с оборудованием (штатив, дрон, профессиональная камера)</li></ul></div><div style="display:contents" dir="auto"><ul id="828d263a-9f5b-4c15-8940-0e1ebb06eac1" class="bulleted-list"><li style="list-style-type:disc">Съёмка для сторонних медиа, YouTube-каналов с монетизацией</li></ul></div><div style="display:contents" dir="auto"><ul id="9ef38106-9d02-4f10-9fc9-e1a297dde523" class="bulleted-list"><li style="list-style-type:disc">Съёмка командами лиг для официальных страниц лиги</li></ul></div><div style="display:contents" dir="auto"><p id="6061ad3a-00dd-4fff-a8f4-aec85ca07ec3" class=""><strong>Запрещено:</strong></p></div><div style="display:contents" dir="auto"><ul id="5b95556b-106a-462c-a4d4-6c1b3b211f7c" class="bulleted-list"><li style="list-style-type:disc">Съёмка в раздевалках и душевых — <strong>категорически запрещена</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="ca458f3d-d97f-4f78-9efc-d3c0b18d662e" class="bulleted-list"><li style="list-style-type:disc">Съёмка персонала без его согласия</li></ul></div><div style="display:contents" dir="auto"><ul id="20681317-6a7e-4e54-b76f-1f852482b4cc" class="bulleted-list"><li style="list-style-type:disc">Использование дрона без разрешения администрации и необходимых разрешений</li></ul></div><div style="display:contents" dir="auto"><h2 id="f74d44c5-7c6d-498a-8fc5-842356121889" class="">1.2 Съёмка детей</h2></div><div style="display:contents" dir="auto"><blockquote id="51dac1d1-e49e-4433-b5ff-1903e9774a09" class="">⚠️ Съёмка несовершеннолетних участников — зона особого внимания.</blockquote></div><div style="display:contents" dir="auto"><ul id="205a1bba-9166-4d5a-9090-bd958b45e2af" class="bulleted-list"><li style="list-style-type:disc">Публикация фото и видео с детьми допускается только при наличии <strong>согласия родителей</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="4ee3e8d6-8241-4042-9ebf-f01f732bd64b" class="bulleted-list"><li style="list-style-type:disc">Организаторы детских групп и школ обязаны получать согласие самостоятельно</li></ul></div><div style="display:contents" dir="auto"><ul id="b3c76232-7e0e-4c62-aee9-ed21d531d931" class="bulleted-list"><li style="list-style-type:disc">Стадион не несёт ответственности за публикации, сделанные третьими лицами</li></ul></div><div style="display:contents" dir="auto"><hr id="8c96116d-f541-43b6-a6f3-e018807d7cbd"/></div><div style="display:contents" dir="auto"><h1 id="2ac4c6df-2953-42a9-8dc8-abe1e97c6b98" class="">ЧАСТЬ 2. ИСПОЛЬЗОВАНИЕ КОНТЕНТА СТАДИОНОМ</h1></div><div style="display:contents" dir="auto"><h2 id="b4e1ab52-d45c-4183-b893-337b8235ad7e" class="">2.1 Что стадион снимает</h2></div><div style="display:contents" dir="auto"><p id="5ab84f73-2ab5-40d9-b3d9-296ecbab5fe4" class="">Стадион «Арена» ведёт фото- и видеосъёмку в целях маркетинга и продвижения. Съёмка может проводиться на:</p></div><div style="display:contents" dir="auto"><ul id="fd4e7d80-9e86-471e-a114-d3dcb1971895" class="bulleted-list"><li style="list-style-type:disc">Играх, тренировках, турнирах</li></ul></div><div style="display:contents" dir="auto"><ul id="5e5dd2fd-b4f4-471b-94c2-e5ddf892f850" class="bulleted-list"><li style="list-style-type:disc">Мероприятиях и событиях</li></ul></div><div style="display:contents" dir="auto"><h2 id="baf52508-5743-41f2-a429-51e28a7c1279" class="">2.2 Согласие посетителей</h2></div><div style="display:contents" dir="auto"><p id="04464aba-0a76-4e93-9b5c-fac91f45e310" class="">Посещая стадион и принимая участие в играх, клиент <strong>автоматически соглашается</strong> на съёмку и использование материалов стадионом в некоммерческих маркетинговых целях (соцсети, сайт, презентации), <strong>если не заявил об ином</strong>.</p></div><div style="display:contents" dir="auto"><p id="686f6043-6bd4-436c-84a4-871f0505b2c2" class="">Отказ от съёмки: клиент должен уведомить администратора <strong>до начала посещения</strong>.</p></div><div style="display:contents" dir="auto"><h2 id="a12a86d6-f765-48f9-abfd-764b0b22af3c" class="">2.3 Что стадион не делает</h2></div><div style="display:contents" dir="auto"><ul id="0605a6f0-c30f-4449-b9cc-b9409828e786" class="bulleted-list"><li style="list-style-type:disc">Не продаёт фото клиентов третьим лицам</li></ul></div><div style="display:contents" dir="auto"><ul id="069a3ae2-684f-40d0-b505-d9ff7b3ebf66" class="bulleted-list"><li style="list-style-type:disc">Не публикует материалы с несовершеннолетними без согласия родителей</li></ul></div><div style="display:contents" dir="auto"><ul id="3d4644b2-38a9-47c0-8c17-d9d6601a341e" class="bulleted-list"><li style="list-style-type:disc">Не использует фото в рекламных кампаниях без отдельного согласия</li></ul></div><div style="display:contents" dir="auto"><hr id="f1734d4b-1b69-4777-9bfa-c311976f3f73"/></div><div style="display:contents" dir="auto"><h1 id="84d32444-b784-4d0a-ac2c-43ab422cd4cf" class="">ЧАСТЬ 3. ТРАНСЛЯЦИИ</h1></div><div style="display:contents" dir="auto"><h2 id="35defbda-7e2e-493c-a78b-57b88efbcfc1" class="">3.1 Трансляции в прямом эфире</h2></div><div style="display:contents" dir="auto"><p id="34e0ad37-e8df-43cf-b871-104531ec8639" class="">Допускаются <strong>только с письменного согласования</strong> управляющего. Заявка подаётся <strong>не менее чем за 48 часов</strong>.</p></div><div style="display:contents" dir="auto"><p id="b1de5e12-2cb9-4a5e-a234-efb323734b78" class="">В заявке указывается:</p></div><div style="display:contents" dir="auto"><ul id="e3845df7-3b08-41c3-9439-7c3527de12fc" class="bulleted-list"><li style="list-style-type:disc">Организатор трансляции</li></ul></div><div style="display:contents" dir="auto"><ul id="8c4dc27b-c6fb-47e8-b1e0-bfc92482e0cf" class="bulleted-list"><li style="list-style-type:disc">Платформа (VK, YouTube и т.д.)</li></ul></div><div style="display:contents" dir="auto"><ul id="b8d82b15-5491-4b79-871a-fbbdca092358" class="bulleted-list"><li style="list-style-type:disc">Коммерческая / некоммерческая цель</li></ul></div><div style="display:contents" dir="auto"><ul id="7a7b94da-d8fe-40dc-b2d0-66a20baf13dd" class="bulleted-list"><li style="list-style-type:disc">Наличие логотипов третьих лиц в кадре</li></ul></div><div style="display:contents" dir="auto"><h2 id="a70b161a-389c-4639-86ba-4ec0eb923a1e" class="">3.2 Условия трансляции</h2></div><div style="display:contents" dir="auto"><ul id="0f8065ef-be0a-4876-b10d-a79afa3f14f6" class="bulleted-list"><li style="list-style-type:disc">Трансляция не должна мешать проведению игры</li></ul></div><div style="display:contents" dir="auto"><ul id="da3286a5-d399-427c-87bd-48f37879df52" class="bulleted-list"><li style="list-style-type:disc">Оборудование размещается в согласованных местах</li></ul></div><div style="display:contents" dir="auto"><ul id="094da0ac-b84d-4f1a-8ca2-0cc0affc984f" class="bulleted-list"><li style="list-style-type:disc">Запрещено транслировать рекламу конкурентов стадиона</li></ul></div><div style="display:contents" dir="auto"><h2 id="dbb83f1f-3aa6-42fb-b8c8-e50913ef0311" class="">3.3 Логотип стадиона</h2></div><div style="display:contents" dir="auto"><p id="6f2b36e1-f84d-4de6-86ee-4405b16ee879" class="">При трансляции, если в кадре виден логотип «Арены», стадион вправе запросить отметку / упоминание.</p></div><div style="display:contents" dir="auto"><hr id="3fbff7de-5171-45b1-9eb6-fd4b2ac99131"/></div><div style="display:contents" dir="auto"><h1 id="d850c227-35ca-48b4-8c21-4e31c6eb7d00" class="">ЧАСТЬ 4. КОММЕРЧЕСКОЕ ИСПОЛЬЗОВАНИЕ МАТЕРИАЛОВ</h1></div><div style="display:contents" dir="auto"><p id="04f3b0af-921a-4442-9ed4-baa2b72f2685" class="">Любое коммерческое использование фото и видео, снятых на территории стадиона, требует <strong>письменного согласования</strong> с управляющим.</p></div><div style="display:contents" dir="auto"><p id="6f20ef87-a669-4d01-b71e-283c8d4e62cd" class="">Это включает:</p></div><div style="display:contents" dir="auto"><ul id="e137d6f3-fc5f-43ae-90a3-b5303b034cbb" class="bulleted-list"><li style="list-style-type:disc">Рекламные кампании</li></ul></div><div style="display:contents" dir="auto"><ul id="d384839e-ca1e-4336-a918-5cae0978820f" class="bulleted-list"><li style="list-style-type:disc">Использование в пресс-материалах</li></ul></div><div style="display:contents" dir="auto"><ul id="d820323a-bf50-4b25-8d34-57ef4c0da9b9" class="bulleted-list"><li style="list-style-type:disc">Продажа контента</li></ul></div><div style="display:contents" dir="auto"><ul id="4447c844-81b5-44e3-a96e-856f358fca2a" class="bulleted-list"><li style="list-style-type:disc">Использование в брендинге третьих лиц</li></ul></div><div style="display:contents" dir="auto"><p id="1f2227a8-928c-40ad-a3c1-59ef79d8cea2" class="">Нарушение условий — основание для запрета дальнейшего посещения и/или компенсации.</p></div><div style="display:contents" dir="auto"><hr id="94ad0266-eddd-4951-b49f-79b69fcfb4c8"/></div><div style="display:contents" dir="auto"><h1 id="8e239832-678a-490f-9b1c-a7356d15df75" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="f0971585-7f08-4176-a44a-1abb43904992" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="b769e12d-f8c3-4947-8f97-c6b10bc3cc2c"><th id="KYD\" class="simple-table-header-color simple-table-header">Дата</th><th id="C}Aq" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="XTCA" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="6a6437b0-8199-40e8-b2bb-e1a20e5dbfb2"><td id="KYD\" class="">11.03.2026</td><td id="C}Aq" class="">Создание документа</td><td id="XTCA" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

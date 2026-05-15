@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>⚡ 2.7 Травмы, конфликты и инциденты</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="32fbeaa8-6364-81fa-9233-d92d056fd636" class="page sans"><header><h1 class="page-title" dir="auto">⚡ 2.7 Травмы, конфликты и инциденты</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="2524b644-c599-47e9-8baa-ff5c1a5329ee" class=""><a href="%F0%9F%97%BA%EF%B8%8F%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%E2%80%94%20%D1%81%20%D1%87%D0%B5%D0%B3%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20320beaa863648185855bd9fee92ed6df.html">← Навигация по регламентам</a></p></div><div style="display:contents" dir="auto"><blockquote id="bea01233-14f1-46f6-9657-f2549ef14f47" class="">💡 Сводный операционный документ. Описывает алгоритмы действий администратора при травме, конфликте и любом нестандартном инциденте на объекте. Подробные процедуры — в разделах 3.6 и 3.9.</blockquote></div><div style="display:contents" dir="auto"><p id="10141e84-aade-4bb5-8c85-634ff92b884b" class=""><strong>Версия:</strong> 1.0 | <strong>Статус:</strong> Действующий | <strong>Ответственный:</strong> Администратор стадиона</p></div><div style="display:contents" dir="auto"><hr id="83310b19-d4d2-4c3d-afb8-372371e14702"/></div><div style="display:contents" dir="auto"><h2 id="a5530962-1727-4bce-8f3a-53aeb4bd247f" class="">ОГЛАВЛЕНИЕ</h2></div><div style="display:contents" dir="auto"><ol type="1" id="fa0e6ba3-ea80-40c7-bc79-b141235d1853" class="numbered-list" start="1"><li>Травма на объекте</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="983312d9-4e03-411f-a07a-9e92b798b0d1" class="numbered-list" start="2"><li>Конфликт между клиентами</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7be046d0-9220-483b-ade9-5fa2e8f3bf0f" class="numbered-list" start="3"><li>Конфликт клиента с персоналом</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="f95e8af0-276c-4973-9be2-192f687a2142" class="numbered-list" start="4"><li>Прочие инциденты</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7f78d6ed-d788-484a-8961-4eaba9a84826" class="numbered-list" start="5"><li>Критерии эскалации</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1fa01a01-cf04-4f8a-a47c-e50492389551" class="numbered-list" start="6"><li>Форма фиксации инцидента</li></ol></div><div style="display:contents" dir="auto"><hr id="2d1bfdeb-e340-4fb8-9f4f-0cf003733fa5"/></div><div style="display:contents" dir="auto"><h1 id="6da007eb-be36-4c85-8967-bcf077002cd9" class="">ЧАСТЬ 1. ТРАВМА НА ОБЪЕКТЕ</h1></div><div style="display:contents" dir="auto"><blockquote id="ba9d5025-3642-41ac-bf2f-2df683ca5835" class="">⚠️ Полная процедура — в документе <strong>3.6 Процедура при травме</strong>. Здесь — краткий алгоритм для быстрого ориентирования.</blockquote></div><div style="display:contents" dir="auto"><h2 id="ebf09882-9ee4-4297-b3e0-8226c2cba3d1" class="">Краткий алгоритм</h2></div><div style="display:contents" dir="auto"><ol type="1" id="0110b838-e5f5-4c60-b276-bd08662ff36b" class="numbered-list" start="1"><li>Остановить игру</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="908c6a01-1ea4-45f0-adef-1cb0486e9ab8" class="numbered-list" start="2"><li>Подойти к пострадавшему немедленно</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="19175285-2025-4392-b6e1-23c4756a0836" class="numbered-list" start="3"><li>Оценить тяжесть:<div style="display:contents" dir="auto"><ul id="f49ecba2-065e-44ea-a9ce-e15f52790096" class="bulleted-list"><li style="list-style-type:disc">Лёгкая (ушиб, растяжение) → оказать первую помощь из аптечки</li></ul></div><div style="display:contents" dir="auto"><ul id="cec1d4af-c8da-4a91-bcdb-e54d5b07b28f" class="bulleted-list"><li style="list-style-type:disc">Серьёзная (перелом, потеря сознания, сильное кровотечение) → вызвать 103, не перемещать пострадавшего</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7c95686d-09b1-4be0-a073-82b83ba78ff9" class="numbered-list" start="4"><li>Уведомить управляющего</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="82ba30c1-555d-4036-a724-bea5540c23c6" class="numbered-list" start="5"><li>Уведомить тренера / сопровождающего (если есть)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="4ce9a238-6309-45a5-82b0-08cce9a1d62c" class="numbered-list" start="6"><li>Заполнить акт о травме (шаблон в 3.6)</li></ol></div><div style="display:contents" dir="auto"><blockquote id="ca575888-cc35-469e-ad76-6416938a40e5" class="">🚑 Аптечка находится: <strong>[указать место]</strong></blockquote></div><div style="display:contents" dir="auto"><blockquote id="a089391d-8a1d-46d9-9f04-c22d2469f5d7" class="">📞 Скорая помощь: <strong>103</strong> | Единый экстренный: <strong>112</strong></blockquote></div><div style="display:contents" dir="auto"><hr id="953f9d02-2596-4564-97af-7c1211148be8"/></div><div style="display:contents" dir="auto"><h1 id="c82e5e1b-e4d0-4c67-89e3-4e5b2b3a2897" class="">ЧАСТЬ 2. КОНФЛИКТ МЕЖДУ КЛИЕНТАМИ</h1></div><div style="display:contents" dir="auto"><h2 id="373bf28f-e795-4371-8660-7d3f9a8ae4ea" class="">Алгоритм деэскалации</h2></div><div style="display:contents" dir="auto"><ol type="1" id="608b9f41-80cb-41c7-a51d-dfd706b0f7ba" class="numbered-list" start="1"><li><strong>Подойти немедленно</strong> — не ждать, пока ситуация обострится</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="64bc9f53-0e18-4fa5-8fd7-61d78f3dc2be" class="numbered-list" start="2"><li><strong>Встать между сторонами</strong> — физически разделить</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="c78cc4ea-f7d1-4e1b-976e-eb3ed32c71c9" class="numbered-list" start="3"><li><strong>Говорить спокойно и уверенно:</strong> «Прошу остановиться, разберёмся вместе»</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="672e446a-b1d5-49bb-9f51-e8d4989559e0" class="numbered-list" start="4"><li><strong>Выслушать обе стороны</strong> по очереди — не перебивать</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="0d47824b-7c1d-4b0b-846d-32996c507ab4" class="numbered-list" start="5"><li><strong>Не принимать сторону</strong> — роль администратора: нейтральный посредник</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="f5b1a292-fe6f-4b87-ad49-a9bf169e295d" class="numbered-list" start="6"><li><strong>Если ситуация нормализовалась</strong> — предупредить о последствиях при повторении</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1602d4a2-22b5-424c-bf5c-5cf3246ac288" class="numbered-list" start="7"><li><strong>Если ситуация не нормализовалась</strong> — попросить покинуть объект, уведомить управляющего</li></ol></div><div style="display:contents" dir="auto"><h2 id="79282393-6bae-49d7-af64-0f0a9709d03c" class="">Санкции</h2></div><div style="display:contents" dir="ltr"><table id="0993bf1d-75d1-4b58-a104-adced45adbba" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="ecf7b599-68b1-4e4f-b533-bf7e4d139338"><th id="NRof" class="simple-table-header-color simple-table-header">Нарушение</th><th id="hqXa" class="simple-table-header-color simple-table-header">Реакция</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="041bb551-74eb-47e0-81e2-7d6d7b5bf80a"><td id="NRof" class="">Словесная перепалка</td><td id="hqXa" class="">Устное предупреждение</td></tr></div><div style="display:contents" dir="ltr"><tr id="4f9efcc9-1ed3-45c0-ad68-d324142b7614"><td id="NRof" class="">Угрозы</td><td id="hqXa" class="">Требование покинуть объект, фиксация</td></tr></div><div style="display:contents" dir="ltr"><tr id="76fafe42-34e4-41ea-ad58-90149066f21e"><td id="NRof" class="">Физический контакт</td><td id="hqXa" class="">Немедленное удаление, вызов полиции при необходимости (102)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="879ff86b-419b-45ec-86c3-913e11bd18dd"/></div><div style="display:contents" dir="auto"><h1 id="8f58438b-ca45-479a-8f43-8190ba1a3e81" class="">ЧАСТЬ 3. КОНФЛИКТ КЛИЕНТА С ПЕРСОНАЛОМ</h1></div><div style="display:contents" dir="auto"><h2 id="8609de25-568d-427a-a3c2-118e9667809c" class="">Принципы</h2></div><div style="display:contents" dir="auto"><ul id="6e865509-5c65-433d-867a-a9f860c57fdb" class="bulleted-list"><li style="list-style-type:disc">Администратор не вступает в спор и не повышает голос</li></ul></div><div style="display:contents" dir="auto"><ul id="fab928ee-f11e-4147-9d91-fcf216e341a9" class="bulleted-list"><li style="list-style-type:disc">Позиция: «Я понимаю вашу ситуацию, давайте найдём решение»</li></ul></div><div style="display:contents" dir="auto"><ul id="9adeaed2-8d8d-4f36-a898-bc994a286ada" class="bulleted-list"><li style="list-style-type:disc">Если клиент требует невозможного — объяснить правила и предложить связаться с управляющим</li></ul></div><div style="display:contents" dir="auto"><h2 id="877a93f1-daff-4848-ad99-28ae4eb08f06" class="">Алгоритм</h2></div><div style="display:contents" dir="auto"><ol type="1" id="4880a1e6-567a-4f79-8f51-c6e60a1a303c" class="numbered-list" start="1"><li>Выслушать претензию до конца, не перебивать</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="47c32911-5d84-4ceb-add7-9901af948900" class="numbered-list" start="2"><li>Уточнить суть: «Правильно ли я понимаю, что...»</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16ec3da0-9130-465c-bb85-78dfdca0fd92" class="numbered-list" start="3"><li>Если в рамках полномочий — решить на месте</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="c1175d66-4c75-47d7-b464-a9b6821ce627" class="numbered-list" start="4"><li>Если вне полномочий — «Это решает управляющий. Я передам информацию и с вами свяжутся»</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="efc48fc8-2488-4048-9dc4-a8dca6a18068" class="numbered-list" start="5"><li>Зафиксировать в журнале</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="0af5466a-af61-45ab-838a-e0066b27cbfd" class="numbered-list" start="6"><li>Уведомить управляющего в тот же день</li></ol></div><div style="display:contents" dir="auto"><hr id="dda98a0c-02ae-41d0-943e-6fa4d4f0e7c3"/></div><div style="display:contents" dir="auto"><h1 id="3779a903-4293-431d-b963-b226380a72af" class="">ЧАСТЬ 4. ПРОЧИЕ ИНЦИДЕНТЫ</h1></div><div style="display:contents" dir="ltr"><table id="2b6c12d8-0cc7-48ed-935a-eba867875fa6" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="5b3e35c4-d662-424a-8ed4-75721672ce8f"><th id="`[?L" class="simple-table-header-color simple-table-header">Тип инцидента</th><th id="Sguk" class="simple-table-header-color simple-table-header">Первые действия</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="52bdc40d-bc58-40e5-8f93-0e35a1ea148f"><td id="`[?L" class="">Повреждение имущества клиентом</td><td id="Sguk" class="">Зафиксировать фото, составить акт, уведомить управляющего</td></tr></div><div style="display:contents" dir="ltr"><tr id="7f495d81-20af-4204-9a13-797a7d29b769"><td id="`[?L" class="">Обнаружено повреждение объекта</td><td id="Sguk" class="">Сфотографировать, зафиксировать в журнале, уведомить управляющего</td></tr></div><div style="display:contents" dir="ltr"><tr id="57867f69-7501-4e54-9c8b-715976ecef78"><td id="`[?L" class="">Забытые ценные вещи</td><td id="Sguk" class="">В бокс находок, запись в журнал, попытаться связаться с клиентом</td></tr></div><div style="display:contents" dir="ltr"><tr id="01529930-27c1-4030-88f6-246601b26328"><td id="`[?L" class="">Посторонний на объекте</td><td id="Sguk" class="">Попросить представиться, при отказе — попросить покинуть территорию, при сопротивлении — 102</td></tr></div><div style="display:contents" dir="ltr"><tr id="56ab5c07-a048-4d5e-8d2e-50230b704715"><td id="`[?L" class="">Технический сбой (свет, вода)</td><td id="Sguk" class="">Уведомить управляющего, при необходимости — предупредить клиентов или перенести слот</td></tr></div><div style="display:contents" dir="ltr"><tr id="42f8bca6-05b8-4754-894a-764517da87c8"><td id="`[?L" class="">Подозрительный предмет</td><td id="Sguk" class="">Не трогать, эвакуировать людей, вызвать 112</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="fe9d82a4-d9a0-4ead-b3f7-968313d91ec1"/></div><div style="display:contents" dir="auto"><h1 id="53736824-1e93-4fee-8f5d-c1ad1ca3377c" class="">ЧАСТЬ 5. КРИТЕРИИ ЭСКАЛАЦИИ</h1></div><div style="display:contents" dir="auto"><h2 id="dc49fb9a-113c-406a-9770-e9adfe6856ae" class="">Когда администратор действует самостоятельно</h2></div><div style="display:contents" dir="auto"><ul id="9cb02d7b-f360-4fac-9c31-0e69a76fa397" class="bulleted-list"><li style="list-style-type:disc">Лёгкая травма без угрозы жизни</li></ul></div><div style="display:contents" dir="auto"><ul id="1d4b3375-e370-40d7-8542-3fa0afee9b8f" class="bulleted-list"><li style="list-style-type:disc">Небольшой конфликт, который удалось нормализовать</li></ul></div><div style="display:contents" dir="auto"><ul id="90c3f236-b8a8-4bc0-a6f7-be2368635703" class="bulleted-list"><li style="list-style-type:disc">Незначительное нарушение правил (первое предупреждение)</li></ul></div><div style="display:contents" dir="auto"><h2 id="d923359d-b696-4027-afb5-79ff78144c51" class="">Когда немедленно уведомить управляющего</h2></div><div style="display:contents" dir="auto"><ul id="bddaaafe-b906-4dbc-ae05-f8a140101beb" class="bulleted-list"><li style="list-style-type:disc">Любая серьёзная травма (вызов 103)</li></ul></div><div style="display:contents" dir="auto"><ul id="af8f8b4f-b701-4957-9ebb-0c52327645e4" class="bulleted-list"><li style="list-style-type:disc">Конфликт не удалось остановить</li></ul></div><div style="display:contents" dir="auto"><ul id="83aa8725-f6f4-451b-a110-01a6eb00a9e7" class="bulleted-list"><li style="list-style-type:disc">Клиент отказывается покидать объект</li></ul></div><div style="display:contents" dir="auto"><ul id="2294ef25-ad36-4ab8-95a6-26d9f75dcabb" class="bulleted-list"><li style="list-style-type:disc">Повреждение имущества</li></ul></div><div style="display:contents" dir="auto"><ul id="7c6e4e54-3e70-4400-a51f-d7e4f040964e" class="bulleted-list"><li style="list-style-type:disc">Любой инцидент, требующий вызова экстренных служб</li></ul></div><div style="display:contents" dir="auto"><ul id="6b1a2a0d-0031-48e8-bd7f-9baf896bff35" class="bulleted-list"><li style="list-style-type:disc">Нестандартная ситуация, которая не описана в регламентах</li></ul></div><div style="display:contents" dir="auto"><h2 id="f6154d29-330f-4e90-b5ba-83d159703cc1" class="">Когда вызвать экстренные службы</h2></div><div style="display:contents" dir="ltr"><table id="3cffe69c-6f49-49bc-9460-ab6ca3d7312c" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="2e6860f9-cdee-47ae-925d-3244dcec87a3"><th id="_e{C" class="simple-table-header-color simple-table-header">Ситуация</th><th id="ksV;" class="simple-table-header-color simple-table-header">Номер</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="0e700517-0a3a-4368-9d6a-dca23e402ee2"><td id="_e{C" class="">Угроза жизни, серьёзная травма</td><td id="ksV;" class="">103</td></tr></div><div style="display:contents" dir="ltr"><tr id="2cdcc622-db9d-479d-8093-a84604325014"><td id="_e{C" class="">Пожар</td><td id="ksV;" class="">101</td></tr></div><div style="display:contents" dir="ltr"><tr id="870abe31-1cd0-4f4f-b215-9a9d3c64b087"><td id="_e{C" class="">Угроза безопасности, насилие</td><td id="ksV;" class="">102</td></tr></div><div style="display:contents" dir="ltr"><tr id="9abd378d-c091-4a8c-89f4-3ef6b725cca7"><td id="_e{C" class="">Любая экстренная ситуация</td><td id="ksV;" class="">112</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="dfb7d91d-f89c-4466-af6e-3a8096370456"/></div><div style="display:contents" dir="auto"><h1 id="5aed5381-63de-421e-8dca-92acb3e9e663" class="">ЧАСТЬ 6. ФОРМА ФИКСАЦИИ</h1></div><div style="display:contents" dir="auto"><blockquote id="1fd4f102-867e-4a29-a1dd-df92da23f72c" class="">Полный шаблон журнала инцидентов — в документе <strong>3.9 Журнал смены и журнал инцидентов</strong>.</blockquote></div><div style="display:contents" dir="auto"><p id="29eaa117-2009-42b0-8c39-ddcdb50652a9" class="">Минимальные данные, которые фиксируются по любому инциденту:</p></div><div style="display:contents" dir="auto"><ul id="19e10af4-d794-4a75-9732-46805069d7d2" class="bulleted-list"><li style="list-style-type:disc">Дата и время</li></ul></div><div style="display:contents" dir="auto"><ul id="c3c8f9b2-ba62-4a3c-bc03-d502cfdb4bf8" class="bulleted-list"><li style="list-style-type:disc">Тип инцидента (травма / конфликт / повреждение / технический сбой / другое)</li></ul></div><div style="display:contents" dir="auto"><ul id="50fbaf36-a697-4ed2-bc14-ef9131f383fb" class="bulleted-list"><li style="list-style-type:disc">Краткое описание</li></ul></div><div style="display:contents" dir="auto"><ul id="e940f2fb-fd7e-47d4-822c-5dd2e065c93f" class="bulleted-list"><li style="list-style-type:disc">Участники (команды, имена при возможности)</li></ul></div><div style="display:contents" dir="auto"><ul id="c4c610cc-c4fc-4c85-80a5-dfef8eea229e" class="bulleted-list"><li style="list-style-type:disc">Принятые меры</li></ul></div><div style="display:contents" dir="auto"><ul id="ccb3ebf2-0dd3-48de-9557-04a758488119" class="bulleted-list"><li style="list-style-type:disc">Была ли эскалация и кому</li></ul></div><div style="display:contents" dir="auto"><ul id="53bb9e08-6506-4824-8530-887515216c2b" class="bulleted-list"><li style="list-style-type:disc">Подпись администратора</li></ul></div><div style="display:contents" dir="auto"><hr id="f30918b6-36e8-4614-9881-e39e9e15efb3"/></div><div style="display:contents" dir="auto"><h1 id="0ea3daba-3d46-4e8a-ae06-2c32a8d8de0c" class="">ЛОГ ИЗМЕНЕНИЙ</h1></div><div style="display:contents" dir="ltr"><table id="679b03d7-b159-44f8-b75b-a22db56eecd6" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="86188382-e40b-4048-8300-320c5f35c5a3"><th id="K&gt;tE" class="simple-table-header-color simple-table-header">Дата</th><th id="aTv^" class="simple-table-header-color simple-table-header">Что изменилось</th><th id="&lt;r{C" class="simple-table-header-color simple-table-header">Кто внёс</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="6de829ac-638d-4e37-90e8-5b3cc195e5da"><td id="K&gt;tE" class="">26.03.2026</td><td id="aTv^" class="">Создание документа</td><td id="&lt;r{C" class="">Управляющий</td></tr></div></tbody></table></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
